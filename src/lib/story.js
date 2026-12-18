@@ -194,36 +194,7 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    // 3 people decide: accepted rows stay, rejected fall away
-    const colW = Math.min(w * 0.17, 2.2);
-    const gap = colW * 0.28;
-    const x0 = small ? 0 : -w * 0.14;
-    const rows = 11;
-    const rowH = Math.min(h * 0.055, 0.42);
-    sh.push(
-      shape((i) => {
-        const col = i % 3;
-        const cx = x0 + (col - 1) * (colW + gap);
-        if (i % 6 === 2)
-          return [
-            cx + (R() - 0.5) * colW * 1.2,
-            -h * 0.38 - R() * h * 0.22,
-            (R() - 0.5) * 2,
-            C.dim,
-          ];
-        const r = Math.floor(R() * rows);
-        const len = colW * (0.55 + ((r * 37 + col * 11) % 10) / 22);
-        const y = h * 0.3 - r * rowH * 1.35;
-        const mark = R() < 0.07;
-        return [
-          mark ? cx - colW / 2 - 0.22 : cx - colW / 2 + R() * len,
-          y + (R() - 0.5) * rowH * 0.35,
-          (R() - 0.5) * 0.1,
-          mark ? C.acc : [C.peach, C.sky, C.acc][col],
-        ];
-      })
-    );
-    // 4 result
+    // 3 result
     const oc = sampleText(['99%'], small ? 0.6 : 0.3, -h * 0.02);
     sh.push(
       shape((i) => {
@@ -236,7 +207,7 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    OFF = [0, 0, small ? 0 : w * 0.14, 0, 0];
+    OFF = [0, 0, small ? 0 : w * 0.14, 0];
     return sh;
   };
 

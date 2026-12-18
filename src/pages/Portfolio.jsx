@@ -6,15 +6,13 @@ const chapters = [
   { id: 'top', label: 'Shafiq Imtiaz' },
   { id: 's1', label: 'The problem' },
   { id: 's2', label: 'Agents' },
-  { id: 's3', label: 'People decide' },
-  { id: 's4', label: 'Result' },
+  { id: 's3', label: 'Result' },
 ];
 
 const links = [
-  ['#s1', 'Case study'],
-  ['#work', 'Work'],
-  ['#projects', 'Projects'],
-  ['#experience', 'Experience'],
+  ['#s1', 'What I did'],
+  ['#do', 'What I do'],
+  ['#am', 'Who I am'],
   ['#contact', 'Contact'],
 ];
 
@@ -30,67 +28,41 @@ const heroStats = [
   { text: '−50%', label: 'manual review time', color: 'var(--sky)' },
 ];
 
-const migration = [
+const does = [
   {
-    title: 'The service',
-    text: 'Node.js and PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code and an audit log.',
+    title: 'Agent systems',
+    text: 'Multi-agent systems that plan, build and check their own work, while specialists make the calls.',
+    proof: [
+      ['2 wks → 2 hrs', 'integration setup with the agentic integration builder'],
+      [null, 'LangChain agent server that plans in segments (R&D, paused)'],
+    ],
   },
   {
-    title: 'AI auto-mapping',
-    text: 'One action maps source fields to the target with AI, and an AI kill-switch can turn it off.',
+    title: 'Production AI',
+    text: 'Guardrails, cost control and evaluation, so AI can run on live client data.',
+    proof: [
+      [
+        null,
+        'Data migration platform: AI auto-mapping behind a kill-switch, masking, prompt-injection tests',
+      ],
+      [null, 'Model routing that starts each feature on the cheapest model that can build it'],
+    ],
   },
   {
-    title: 'Guardrails',
-    text: 'File-flow guardrails, masking of sensitive values, and prompt-injection test cases with model evaluation.',
+    title: 'Retrieval and review',
+    text: 'Embeddings, reranking and LLM review over messy, real-world integration data.',
+    proof: [
+      ['−50%', 'manual review time with AI field recommendations'],
+      ['50,000+', 'integrations reviewed by AI on Amazon Bedrock'],
+    ],
   },
   {
-    title: 'Shipped',
-    text: 'Role and feature-flag access, load results with reconciliation, observability. Staging, then production hand-off.',
-  },
-];
-
-const work = [
-  {
-    title: 'Cost-aware model routing',
-    text: 'Scores each feature’s complexity and starts on the cheapest model, moving up only when needed.',
-    stat: '2026',
-    note: 'integration builder',
-  },
-  {
-    title: 'AI-assisted data mapping',
-    text: 'Built v1, then the overhaul: inline AI recommendations, sign-off with edit locks, an audit trail.',
-    stat: '2026',
-    note: 'v1 and overhaul',
-  },
-  {
-    title: 'AI field recommendations',
-    text: 'Embeddings and reranking that suggest data mappings with confidence scores.',
-    stat: '−50%',
-    note: 'manual review time',
-  },
-  {
-    title: 'AI integration review',
-    text: 'Persona-based review on Amazon Bedrock that blocks sensitive data.',
-    stat: '50,000+',
-    note: 'integrations reviewed',
-  },
-  {
-    title: 'Claude Code team plugin',
-    text: 'Team agents, an MCP server for staging logs, and skills for PR review and testing.',
-    stat: 'days → hours',
-    note: 'to set up a new agent',
-  },
-  {
-    title: 'Dev-stack CLI and terminal UI',
-    text: 'The whole platform from one command, with saved profiles and live toggles.',
-    stat: '1 command',
-    note: 'used by the whole team',
-  },
-  {
-    title: 'LangChain agent server',
-    text: 'Prototype that plans and validates process models in segments.',
-    stat: 'R&D',
-    note: 'paused',
+    title: 'Tools for engineers',
+    text: 'Claude Code plugins, MCP servers and developer tooling my team builds with.',
+    proof: [
+      ['days → hours', 'to set up a new agent with the team plugin'],
+      ['1 command', 'dev stack and terminal UI, used by the whole team'],
+    ],
   },
 ];
 
@@ -305,18 +277,28 @@ export default function Portfolio() {
               </div>
               <div className="scroll">scroll</div>
             </div>
-            <div className="hstats">
-              {heroStats.map((s) => (
-                <div key={s.label}>
-                  <b
-                    {...(s.to != null ? { 'data-to': s.to, 'data-suf': s.suf } : {})}
-                    style={{ color: s.color }}
-                  >
-                    {s.text}
-                  </b>
-                  <small>{s.label}</small>
-                </div>
-              ))}
+            <div className="hfoot">
+              <div className="hstats">
+                {heroStats.map((s) => (
+                  <div key={s.label}>
+                    <b
+                      {...(s.to != null ? { 'data-to': s.to, 'data-suf': s.suf } : {})}
+                      style={{ color: s.color }}
+                    >
+                      {s.text}
+                    </b>
+                    <small>{s.label}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="cta">
+                <a className="btn p" href={RESUME} target="_blank" rel="noreferrer">
+                  Résumé
+                </a>
+                <a className="btn" href="mailto:shafiqimtiaz@gmail.com">
+                  Email me
+                </a>
+              </div>
             </div>
           </div>
 
@@ -358,48 +340,25 @@ export default function Portfolio() {
               </div>
               <h2>So I built a team of agents that reads all of it.</h2>
               <p>
-                It turns everything a client shares into searchable knowledge and structured
-                requirements. One agent plans, others each build a piece, and the work is checked
-                and repaired before a person sees it.
+                It turns everything a client shares into structured requirements. A specialist
+                accepts or rejects each one; then one agent plans, others build the credentials,
+                mappings and process, and the work is checked and repaired before anyone sees it.
               </p>
               <Chips
                 items={[
+                  ['specialist decides', 'var(--peach)'],
                   ['planner', 'var(--acc)'],
                   ['builders', 'var(--sky)'],
                   ['checks', 'var(--butter)'],
-                  ['repair', 'var(--peach)'],
                 ]}
               />
             </div>
           </div>
 
-          <div className="stage r" id="s3" data-s="3">
-            <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>03 / people stay in control</span>
-              </div>
-              <h2>Specialists decide. Agents build.</h2>
-              <p>
-                A person accepts or rejects every proposed requirement. The accepted ones become the
-                plan, and the system generates the credentials, data mappings, lookups and
-                integration process from it.
-              </p>
-              <Chips
-                items={[
-                  ['credentials', 'var(--rose)'],
-                  ['mappings', 'var(--sky)'],
-                  ['lookups', 'var(--butter)'],
-                  ['process', 'var(--acc)'],
-                ]}
-              />
-            </div>
-          </div>
-
-          <div className="result" id="s4" data-s="4">
+          <div className="result" id="s3" data-s="3">
             <div className="k">
               <b>Case study</b>
-              <span>04 / result</span>
+              <span>03 / result</span>
             </div>
             <div className="big">
               2 weeks
@@ -419,56 +378,55 @@ export default function Portfolio() {
         </section>
 
         <div className="solid" ref={solidRef}>
-          <section className="sec wrap" id="migration">
+          <section className="sec wrap" id="do">
             <header>
-              <h2>Case study 02: AI on live client data</h2>
-              <p>
-                My largest build of 2026: a data migration platform and the screens that run it,
-                from MVP to production hand-off.
-              </p>
+              <h2>What I do</h2>
+              <p>AI that ships: agents, guardrails, retrieval, and the tools around them.</p>
             </header>
             <div className="why">
-              {migration.map((m) => (
-                <div key={m.title}>
-                  <h3>{m.title}</h3>
-                  <p>{m.text}</p>
+              {does.map((d) => (
+                <div key={d.title}>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                  <ul className="proof">
+                    {d.proof.map(([stat, text]) => (
+                      <li key={text}>
+                        {stat && <b>{stat}</b>}
+                        {text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="sec wrap" id="work">
+          <section className="sec wrap" id="am">
             <header>
-              <h2>Selected work</h2>
-              <p>Production AI first, then the tools my team builds with.</p>
+              <h2>Who I am</h2>
+              <p>
+                Principal Software Engineer at Flexspring in Toronto. Shipping software since 2019,
+                MEng from Concordia, AWS Certified AI Practitioner.
+              </p>
             </header>
-            <div className="list">
-              {work.map((w) => (
-                <div key={w.title} className="row">
-                  <span className="t">{w.title}</span>
-                  <span className="d">{w.text}</span>
-                  <span className="m">
-                    {w.stat}
-                    <small>{w.note}</small>
-                  </span>
+            <div className="xp">
+              {experience.map((x) => (
+                <div key={x.when}>
+                  <time>{x.when}</time>
+                  <h3>{x.title}</h3>
+                  <p>{x.text}</p>
                 </div>
               ))}
             </div>
-          </section>
-
-          <section className="sec wrap" id="projects">
-            <header>
-              <h2>Side projects</h2>
-              <p>Built and run on my own time.</p>
-            </header>
-            <div className="duo">
+            <h3 className="sub">On my own time</h3>
+            <div className="duo four">
               {projects.map((p) => (
                 <article key={p.title}>
                   <div className="k">
                     <b>{p.title}</b>
                     <span>{p.stack}</span>
                   </div>
-                  <h3>{p.head}</h3>
+                  <h4>{p.head}</h4>
                   <p>{p.text}</p>
                   <div className="ms">
                     {p.ms.map(([b, small]) => (
@@ -482,22 +440,6 @@ export default function Portfolio() {
                     </a>
                   </div>
                 </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="sec wrap" id="experience">
-            <header>
-              <h2>Experience</h2>
-              <p>Flexspring since 2023, after building enterprise tools in Bangladesh.</p>
-            </header>
-            <div className="xp">
-              {experience.map((x) => (
-                <div key={x.when}>
-                  <time>{x.when}</time>
-                  <h3>{x.title}</h3>
-                  <p>{x.text}</p>
-                </div>
               ))}
             </div>
           </section>
