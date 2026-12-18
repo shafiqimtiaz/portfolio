@@ -56,13 +56,13 @@ test('buildAssistantInstructions includes the public resume context', () => {
   const instructions = buildAssistantInstructions(sources);
 
   assert.match(instructions, /Published resume:/);
-  assert.match(instructions, /Senior Software Engineer - Principal \| Flexspring/);
+  assert.match(instructions, /Principal Software Engineer \| Remote \| Toronto, ON/);
   assert.match(instructions, /2,500\+/);
   assert.match(instructions, /KemonPoray - Professor and University Ratings for Bangladesh/);
 });
 
 test('timeline publishes the current Flexspring role titles', () => {
-  assert.equal(timeline[0].title, 'Senior Software Engineer - Principal');
+  assert.equal(timeline[0].title, 'Principal Software Engineer');
   assert.equal(timeline[1].title, 'Software Engineer - R&D and AI');
   assert.equal(timeline[0].org, 'Flexspring | Remote | Toronto, ON');
   assert.equal(timeline[1].org, 'Flexspring | Remote | Ottawa, ON');
@@ -77,22 +77,14 @@ test('timeline publishes the current Flexspring role titles', () => {
   );
 });
 
-test('Nexus AI publishes its Kaggle write-up', () => {
-  const nexus = publicRepositories.find(({ title }) => title === 'nexus-ai');
-
-  assert.ok(nexus);
-  assert.equal(
-    nexus.writeUpUrl,
-    'https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/new-writeup-1783377933664'
-  );
-});
-
 test('public repositories are ordered by portfolio impact', () => {
   assert.deepEqual(
     publicRepositories.map(({ title }) => title),
     [
       'KemonPoray',
-      'nexus-ai',
+      'SolarSync',
+      'BRICKS',
+      'herdr-omarchy',
       'dash-reader',
       'portfolio',
       'ctx-handoff',

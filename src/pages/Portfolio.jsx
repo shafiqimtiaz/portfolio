@@ -5,103 +5,122 @@ const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 const chapters = [
   { id: 'top', label: 'Shafiq Imtiaz' },
   { id: 's1', label: 'The problem' },
-  { id: 's2', label: 'Understanding' },
-  { id: 's3', label: 'Agentic' },
-  { id: 's4', label: 'People decide' },
-  { id: 's5', label: 'Build' },
-  { id: 's6', label: 'Result' },
+  { id: 's2', label: 'Agents' },
+  { id: 's3', label: 'Result' },
+];
+
+const links = [
+  ['#s1', 'What I did'],
+  ['#do', 'What I do'],
+  ['#am', 'Who I am'],
+  ['#contact', 'Contact'],
 ];
 
 const heroStats = [
   { to: 99, suf: '%', text: '99%', label: 'less setup time', color: 'var(--acc)' },
-  { to: 2500, suf: '+', text: '2,500+', label: 'client configurations', color: 'var(--butter)' },
   {
     to: 50000,
     suf: '+',
     text: '50,000+',
-    label: 'integrations analysed by AI',
+    label: 'integrations reviewed by AI',
     color: 'var(--peach)',
   },
-  { to: 8000, suf: '+', text: '8,000+', label: 'integrations secured', color: 'var(--sky)' },
+  { text: '−50%', label: 'manual review time', color: 'var(--sky)' },
 ];
 
-const why = [
+const does = [
   {
     title: 'Agent systems',
-    text: 'Multi-agent orchestration, tool use, MCP, Claude Code plugins.',
-    stat: '2 wks → 2 hrs',
-    note: 'agentic integration builder',
-  },
-  {
-    title: 'Retrieval',
-    text: 'RAG, embeddings and reranking over messy, real-world data.',
-    stat: '−50%',
-    note: 'manual review time',
+    text: 'Multi-agent systems that plan, build and check their own work, while specialists make the calls.',
+    proof: [
+      ['2 wks → 2 hrs', 'integration setup with the agentic integration builder'],
+      [null, 'LangChain agent server that plans in segments (R&D, paused)'],
+    ],
   },
   {
     title: 'Production AI',
-    text: 'Model choice per task, cost tracking, guardrails for sensitive data.',
-    stat: '50,000+',
-    note: 'integrations analysed by AI',
+    text: 'Guardrails, cost control and evaluation, so AI can run on live client data.',
+    proof: [
+      [
+        null,
+        'Data migration platform: AI auto-mapping behind a kill-switch, masking, prompt-injection tests',
+      ],
+      [null, 'Model routing that starts each feature on the cheapest model that can build it'],
+    ],
   },
   {
-    title: 'Full stack',
-    text: 'TypeScript, React, Java and Spring Boot, Node.js, AWS.',
-    stat: '2,500+',
-    note: 'client configurations served',
+    title: 'Retrieval and review',
+    text: 'Embeddings, reranking and LLM review over messy, real-world integration data.',
+    proof: [
+      ['−50%', 'manual review time with AI field recommendations'],
+      ['50,000+', 'integrations reviewed by AI on Amazon Bedrock'],
+    ],
+  },
+  {
+    title: 'Tools for engineers',
+    text: 'Claude Code plugins, MCP servers and developer tooling my team builds with.',
+    proof: [
+      ['days → hours', 'to set up a new agent with the team plugin'],
+      ['1 command', 'dev stack and terminal UI, used by the whole team'],
+    ],
   },
 ];
 
-const work = [
-  {
-    title: 'AI Field Recommendations',
-    text: 'Embeddings and reranking that suggest data mappings with confidence scores.',
-    stat: '−50%',
-    note: 'manual review time',
-  },
-  {
-    title: 'AI integration review',
-    text: 'Persona-based AI review of integrations that blocks sensitive data.',
-    stat: '50,000+',
-    note: 'integrations reviewed',
-  },
-  {
-    title: 'Credentials Manager',
-    text: 'Secure credential management, from API to UI.',
-    stat: '8,000+',
-    note: 'active integrations',
-  },
-  {
-    title: 'Platform modernisation',
-    text: 'Core services moved to Java 17 and Spring Boot 3.',
-    stat: '−20%',
-    note: 'API latency, 5 services',
-  },
+const projects = [
   {
     title: 'KemonPoray',
-    text: 'Anonymous professor ratings for students in Bangladesh. My own product.',
-    stat: '21,000+',
-    note: 'professors, 180+ universities',
+    stack: 'Next.js, PostgreSQL, OpenRouter',
+    head: 'Professor ratings for Bangladesh.',
+    text: 'Anonymous ratings with Google sign-in. An LLM screens every written review before it publishes.',
+    ms: [
+      ['21,000+', 'professors'],
+      ['180+', 'universities'],
+    ],
     href: 'https://www.kemonporay.com/',
+    go: 'kemonporay.com',
   },
   {
-    title: 'RAG chatbot',
-    text: 'Internal hackathon build on company data.',
-    stat: '$1,000',
-    note: 'runner-up prize',
+    title: 'SolarSync',
+    stack: 'Kotlin, Jetpack Compose, Bluetooth LE',
+    head: 'Reverse-engineering a smartwatch’s Bluetooth protocol.',
+    text: 'Mapped the watch’s BLE commands with an in-app packet log, then built the Android app that syncs heart rate, steps and sleep to the phone.',
+    ms: [['18', 'BLE commands mapped']],
+    href: 'https://github.com/shafiqimtiaz/SolarSync',
+    go: 'GitHub',
+  },
+  {
+    title: 'BRICKS',
+    stack: 'Cloudflare Workers, PWA',
+    head: 'A brick-breaker that never repeats a level.',
+    text: 'Every board is generated from a seed, with a global leaderboard and live multiplayer on one shared board.',
+    ms: [['4 players', 'on one live board']],
+    href: 'https://bricks.shafq.dev',
+    go: 'bricks.shafq.dev',
+  },
+  {
+    title: 'herdr-omarchy',
+    stack: 'Herdr layout, open source',
+    head: 'The Omarchy desktop, built for coding agents.',
+    text: 'Every agent’s status, AI quota and Git changes on one screen, in Omarchy’s themes and keys.',
+    ms: [
+      ['33', 'GitHub stars'],
+      ['13', 'forks'],
+    ],
+    href: 'https://github.com/shafiqimtiaz/herdr-omarchy',
+    go: 'GitHub',
   },
 ];
 
 const experience = [
   {
     when: '2026 to now',
-    title: 'Principal engineer',
-    text: 'Flexspring, Toronto. Agentic integration builder, Claude Code team plugin, dev stack.',
+    title: 'Principal Software Engineer',
+    text: 'Flexspring, Toronto. Agentic integration builder, model routing, data migration, team tooling.',
   },
   {
     when: '2024 to 2026',
     title: 'R&D and AI',
-    text: 'Flexspring, Ottawa. AI integration review, AI recommendations, agent foundation.',
+    text: 'Flexspring, Ottawa. AI integration review, AI field recommendations, agent library, File Manager.',
   },
   {
     when: '2023 to 2024',
@@ -146,8 +165,6 @@ export default function Portfolio() {
   const menuRef = useRef(null);
   const lenisRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [loading, setLoading] = useState(0);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     let ff = null;
@@ -178,23 +195,6 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setLoaded(true);
-      return undefined;
-    }
-    let n = 0;
-    const iv = setInterval(() => {
-      n = Math.min(100, n + Math.ceil(Math.random() * 9));
-      setLoading(n);
-      if (n >= 100) {
-        clearInterval(iv);
-        setTimeout(() => setLoaded(true), 200);
-      }
-    }, 40);
-    return () => clearInterval(iv);
-  }, []);
-
-  useEffect(() => {
     const lenis = lenisRef.current;
     if (lenis) menuOpen ? lenis.stop() : lenis.start();
     if (!menuOpen) return undefined;
@@ -212,26 +212,19 @@ export default function Portfolio() {
     <div className="ff" ref={rootRef}>
       <canvas id="gl" ref={canvasRef} aria-hidden="true" />
       <div className="vig" aria-hidden="true" />
-      {loading < 101 && (
-        <div
-          className={`pre${loaded ? ' done' : ''}`}
-          aria-hidden="true"
-          onTransitionEnd={() => setLoading(101)}
-        >
-          <div className="c">{loading}</div>
-          <div className="l">loading</div>
-        </div>
-      )}
-
       <header className="nav">
         <a className="brand" href="#top">
           <b>SI</b>Shafiq Imtiaz
         </a>
         <nav aria-label="Primary">
-          <a href="#s1">Case study</a>
-          <a href="#why">Why me</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
+          {links.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+          <a className="pill" href={RESUME} target="_blank" rel="noreferrer">
+            Résumé
+          </a>
         </nav>
         <button
           ref={menuRef}
@@ -246,12 +239,14 @@ export default function Portfolio() {
       </header>
       <div className="sheet" id="sheet" hidden={!menuOpen}>
         <nav aria-label="Mobile" onClickCapture={() => setMenuOpen(false)}>
-          <a href="#s1">Case study</a>
-          <a href="#why">Why me</a>
-          <a href="#more">Also built</a>
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+          {links.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+          <a href={RESUME} target="_blank" rel="noreferrer">
+            Résumé
+          </a>
         </nav>
         <p>shafiqimtiaz@gmail.com</p>
       </div>
@@ -268,12 +263,15 @@ export default function Portfolio() {
       <main>
         <section className="story" ref={storyRef}>
           <div className="hero" id="top" data-s="0">
-            <h1>Shafiq Imtiaz, AI and agentic engineer</h1>
+            <h1>Shafiq Imtiaz, AI engineer in Toronto</h1>
             <div className="row">
               <div>
-                <div className="role">AI and agentic engineer, Principal at Flexspring</div>
+                <div className="role">
+                  AI engineer · Principal Software Engineer at Flexspring · Toronto
+                </div>
                 <p>
-                  I design agent systems that do weeks of expert work in hours.{' '}
+                  I build agent systems that do weeks of expert work in hours, and the guardrails
+                  that make them safe in production.{' '}
                   <span>
                     Most recently an agentic integration builder: two weeks of integration setup,
                     now two hours.
@@ -282,15 +280,28 @@ export default function Portfolio() {
               </div>
               <div className="scroll">scroll</div>
             </div>
-            <div className="hstats">
-              {heroStats.map((s) => (
-                <div key={s.label}>
-                  <b data-to={s.to} data-suf={s.suf} style={{ color: s.color }}>
-                    {s.text}
-                  </b>
-                  <small>{s.label}</small>
-                </div>
-              ))}
+            <div className="hfoot">
+              <div className="hstats">
+                {heroStats.map((s) => (
+                  <div key={s.label}>
+                    <b
+                      {...(s.to != null ? { 'data-to': s.to, 'data-suf': s.suf } : {})}
+                      style={{ color: s.color }}
+                    >
+                      {s.text}
+                    </b>
+                    <small>{s.label}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="cta">
+                <a className="btn p" href={RESUME} target="_blank" rel="noreferrer">
+                  Résumé
+                </a>
+                <a className="btn" href="mailto:shafiqimtiaz@gmail.com">
+                  Email me
+                </a>
+              </div>
             </div>
           </div>
 
@@ -328,99 +339,29 @@ export default function Portfolio() {
             <div className="copy">
               <div className="k">
                 <b>Case study</b>
-                <span>02 / understanding</span>
+                <span>02 / agentic by design</span>
               </div>
-              <h2>So I built a system that reads all of it.</h2>
+              <h2>So I built a team of agents that reads all of it.</h2>
               <p>
-                It takes in everything a client shares, organises it into searchable knowledge, and
-                turns it into structured requirements.
-              </p>
-              <Stat
-                to={2500}
-                suf="+"
-                text="2,500+"
-                note="client configurations on the platform it serves"
-                color="var(--butter)"
-              />
-            </div>
-          </div>
-
-          <div className="stage r" id="s3" data-s="3">
-            <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>03 / agentic by design</span>
-              </div>
-              <h2>Too big for one prompt, so it works as a team.</h2>
-              <p>
-                I designed it as a multi-agent system: one agent plans, others each build a piece,
-                and the work is checked and repaired before a person ever sees it.
-              </p>
-              <Stat text="1 click" note="from approved requirements to a built integration" />
-            </div>
-          </div>
-
-          <div className="stage" id="s4" data-s="4">
-            <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>04 / people stay in control</span>
-              </div>
-              <h2>Specialists decide. Agents do the rest.</h2>
-              <p>
-                Every proposed requirement is accepted or rejected by a person. What&apos;s accepted
-                becomes the plan for the integration.
+                It turns everything a client shares into structured requirements. A specialist
+                accepts or rejects each one; then one agent plans, others build the credentials,
+                mappings and process, and the work is checked and repaired before anyone sees it.
               </p>
               <Chips
                 items={[
-                  ['business', 'var(--peach)'],
-                  ['data', 'var(--sky)'],
-                  ['functional', 'var(--acc)'],
-                  ['rejected', '#3c403d'],
+                  ['specialist decides', 'var(--peach)'],
+                  ['planner', 'var(--acc)'],
+                  ['builders', 'var(--sky)'],
+                  ['checks', 'var(--butter)'],
                 ]}
-              />
-              <Stat
-                to={100}
-                suf="%"
-                text="100%"
-                note="of requirements reviewed by a specialist"
-                color="var(--sky)"
               />
             </div>
           </div>
 
-          <div className="stage r" id="s5" data-s="5">
-            <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>05 / build</span>
-              </div>
-              <h2>Then it builds the integration.</h2>
-              <p>
-                Credentials, data mappings and the integration process itself, generated from those
-                decisions and ready to run.
-              </p>
-              <Chips
-                items={[
-                  ['credentials', 'var(--rose)'],
-                  ['mappings', 'var(--sky)'],
-                  ['lookups', 'var(--butter)'],
-                  ['process', 'var(--acc)'],
-                ]}
-              />
-              <Stat
-                to={4}
-                text="4"
-                note="parts of every integration, generated together"
-                color="var(--rose)"
-              />
-            </div>
-          </div>
-
-          <div className="result" id="s6" data-s="6">
+          <div className="result" id="s3" data-s="3">
             <div className="k">
               <b>Case study</b>
-              <span>06 / result</span>
+              <span>03 / result</span>
             </div>
             <div className="big">
               2 weeks
@@ -433,120 +374,43 @@ export default function Portfolio() {
                 </span>{' '}
                 less setup time
               </strong>{' '}
-              per integration, on a platform serving 2,500+ client configurations. I designed it and
-              drive it end to end.
+              per integration, on a platform serving 2,500+ client configurations. Each feature
+              starts on the cheapest model that can build it. I designed it and drive it end to end.
             </p>
           </div>
         </section>
 
         <div className="solid" ref={solidRef}>
-          <section className="sec wrap" id="why">
+          <section className="sec wrap" id="do">
             <header>
-              <h2>Why I fit agentic AI work</h2>
-              <p>
-                Shipping software since 2019, from enterprise tools in Bangladesh to production AI
-                that teams at Flexspring rely on.
-              </p>
+              <h2>What I do</h2>
+              <p>AI that ships: agents, guardrails, retrieval, and the tools around them.</p>
             </header>
             <div className="why">
-              {why.map((w) => (
-                <div key={w.title}>
-                  <h3>{w.title}</h3>
-                  <p>{w.text}</p>
-                  <b>
-                    {w.stat}
-                    <small>{w.note}</small>
-                  </b>
+              {does.map((d) => (
+                <div key={d.title}>
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                  <ul className="proof">
+                    {d.proof.map(([stat, text]) => (
+                      <li key={text}>
+                        {stat && <b>{stat}</b>}
+                        {text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
           </section>
 
-          <section className="sec wrap" id="more">
+          <section className="sec wrap" id="am">
             <header>
-              <h2>Also built</h2>
-              <p>Two tools I built for my team.</p>
-            </header>
-            <div className="duo">
-              <article>
-                <div className="k">
-                  <b>Claude Code team plugin</b>
-                  <span>Claude Code plugin</span>
-                </div>
-                <h3>Claude Code, fluent in Flexspring.</h3>
-                <p>
-                  Agents, MCP servers and skills in one plugin. Install it and Claude Code knows how
-                  Flexspring builds software.
-                </p>
-                <div className="ms">
-                  <div>
-                    <b>days → hours</b>
-                    <small>to set up a new agent</small>
-                  </div>
-                  <div>
-                    <b>+63%</b>
-                    <small>tests, 81 → 132, with CI/CD</small>
-                  </div>
-                </div>
-              </article>
-              <article>
-                <div className="k">
-                  <b>One-command dev stack</b>
-                  <span>Docker, OpenTUI</span>
-                </div>
-                <h3>The whole platform, one command.</h3>
-                <p>
-                  Replaced hand-built Docker setups with one stack and a terminal UI my teammates
-                  like using.
-                </p>
-                <div className="ms">
-                  <div>
-                    <b>1 command</b>
-                    <small>laptop to running platform</small>
-                  </div>
-                  <div>
-                    <b>1 file</b>
-                    <small>one compose file for every service</small>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section className="sec wrap" id="work">
-            <header>
-              <h2>More work</h2>
-              <p>Each with the number that mattered.</p>
-            </header>
-            <div className="list">
-              {work.map((w) => {
-                const body = (
-                  <>
-                    <span className="t">{w.title}</span>
-                    <span className="d">{w.text}</span>
-                    <span className="m">
-                      {w.stat}
-                      <small>{w.note}</small>
-                    </span>
-                  </>
-                );
-                return w.href ? (
-                  <a key={w.title} className="row" href={w.href} target="_blank" rel="noreferrer">
-                    {body}
-                  </a>
-                ) : (
-                  <div key={w.title} className="row">
-                    {body}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="sec wrap" id="experience">
-            <header>
-              <h2>Experience</h2>
-              <p>Flexspring since 2023, after building enterprise tools in Bangladesh.</p>
+              <h2>Who I am</h2>
+              <p>
+                Principal Software Engineer at Flexspring in Toronto. Shipping software since 2019,
+                MEng from Concordia, AWS Certified AI Practitioner.
+              </p>
             </header>
             <div className="xp">
               {experience.map((x) => (
@@ -555,6 +419,36 @@ export default function Portfolio() {
                   <h3>{x.title}</h3>
                   <p>{x.text}</p>
                 </div>
+              ))}
+            </div>
+            <h3 className="sub">On my own time</h3>
+            <div className="duo">
+              {projects.map((p) => (
+                <article key={p.title}>
+                  <div className="k">
+                    <b>{p.title}</b>
+                    <span>{p.stack}</span>
+                  </div>
+                  <h4>{p.head}</h4>
+                  <p>{p.text}</p>
+                  <div className="ms">
+                    {p.ms.map(([b, small]) => (
+                      <div key={small}>
+                        <b>{b}</b>
+                        <small>{small}</small>
+                      </div>
+                    ))}
+                    <a
+                      className="go"
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${p.title} on ${p.go}`}
+                    >
+                      {p.go} ↗
+                    </a>
+                  </div>
+                </article>
               ))}
             </div>
           </section>

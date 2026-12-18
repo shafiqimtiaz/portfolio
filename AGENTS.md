@@ -17,7 +17,7 @@ Single-page site. `src/pages/Portfolio.jsx` holds all sections; `src/lib/story.j
 
 #### Update page copy and metrics
 
-Edit `src/pages/Portfolio.jsx` (case study chapters, `heroStats`, `why`, `work`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
+Edit `src/pages/Portfolio.jsx` (case study chapters, `heroStats`, `does`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
 
 #### Update the particle film
 
