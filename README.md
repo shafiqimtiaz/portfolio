@@ -54,9 +54,9 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 | Project                                                                                  | Stack                                   |           |
 | ---------------------------------------------------------------------------------------- | --------------------------------------- | --------- |
-| [flexspring-agent-core](https://portfolio.shafiqimtiaz.workers.dev/#projects)                       | TypeScript · Node.js · LiteLLM · MCP    | `private` |
-| [Data Mapping](https://portfolio.shafiqimtiaz.workers.dev/#projects)                                | LiteLLM · Embeddings · Redisson · React | `private` |
-| [flexspring-file-manager](https://portfolio.shafiqimtiaz.workers.dev/#projects)                     | Quarkus · AWS S3 · MongoDB · React      | `private` |
+| [flexspring-agent-core](https://portfolio.shafiqimtiaz.workers.dev/#projects)            | TypeScript · Node.js · LiteLLM · MCP    | `private` |
+| [Data Mapping](https://portfolio.shafiqimtiaz.workers.dev/#projects)                     | LiteLLM · Embeddings · Redisson · React | `private` |
+| [flexspring-file-manager](https://portfolio.shafiqimtiaz.workers.dev/#projects)          | Quarkus · AWS S3 · MongoDB · React      | `private` |
 | [RecycleVision](https://github.com/shafiqimtiaz/RecycleVision)                           | Python · TensorFlow · Computer Vision   |           |
 | [GenAI4SE](https://github.com/shafiqimtiaz/GenAI4SE)                                     | Python · LLMs · Prompt Engineering      |           |
 | [Medical Appointment System](https://github.com/shafiqimtiaz/Medical-Appointment-System) | MERN · MongoDB · React                  |           |

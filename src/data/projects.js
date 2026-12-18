@@ -5,11 +5,11 @@ export const caseStudies = [
     highlights: 'Claude Code Team Plugin',
     title: 'Claude Code Team Plugin',
     description:
-      "Designed and built my team's base library for AI agents, packaged as a shared Claude Code plugin with agents, MCP servers and skills. New-agent setup went from days to hours, with a model chosen per agent role.",
+      "Designed and built my team's base library for AI agents, packaged as a shared Claude Code plugin with agents, MCP servers and skills. New-agent setup went from days to hours, with a model chosen per agent role. Releases 1.3 to 1.5 added team agents, an MCP server for staging logs, and skills for PR review and testing.",
     details: [
       'Claude Code orchestration with a model per agent role',
       'Tests grown from 81 to 132 (+63%)',
-      'CI/CD and versioned releases',
+      'Team agents, staging-log MCP server, PR review and testing skills',
     ],
     tags: ['Claude Code', 'LiteLLM', 'MCP', 'Spec Driven Development'],
   },
@@ -33,13 +33,55 @@ export const caseStudies = [
     highlights: 'One-Command Dev Stack',
     title: 'One-Command Dev Stack',
     description:
-      'A one-command local development environment for the whole platform, with per-service logs and a terminal UI built on OpenTUI with guided onboarding and saved service profiles. Replaced hand-built Docker setups for new engineers.',
+      'A one-command local development environment for the whole platform, with per-service logs and a terminal UI built on OpenTUI with themes, live toggles, guided onboarding and saved service profiles, plus a profiles CLI and optional integrated-GPU offload. Replaced hand-built Docker setups; the whole team uses it.',
     details: [
       'One command starts the platform locally',
       'Terminal UI with saved service profiles',
       'Per-service logs and guided onboarding',
     ],
     tags: ['Docker Compose', 'Terminal UI', 'Developer Tooling', 'Onboarding'],
+  },
+  {
+    code: '014',
+    label: 'Production AI',
+    highlights: 'Data Migration Platform',
+    title: 'Data Migration Platform',
+    description:
+      'My largest build of 2026: a data migration platform and the screens that run it, built from MVP through staging to production hand-off. A Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code, an audit log, observability and security hardening.',
+    details: [
+      'AI auto-mapping of source fields, behind an AI kill-switch',
+      'File-flow guardrails, masking of sensitive values, prompt-injection test cases with model evaluation',
+      'Role and feature-flag access, load results with reconciliation',
+    ],
+    tags: ['Node.js', 'PostgreSQL', 'AWS S3', 'AI Guardrails'],
+  },
+  {
+    code: '015',
+    label: 'Production AI',
+    highlights: 'Cost-Aware Model Routing',
+    title: 'Cost-Aware Model Routing',
+    description:
+      "An engine selector for the agentic integration builder: it scores each feature's complexity and starts on the cheapest model, moving up a model ladder only when needed. Also fixed timeouts, dead ends, parse failures and empty subprocesses in AI-generated process models.",
+    details: [
+      'Complexity scoring per feature',
+      'Cheapest model first, escalating only when needed',
+      'Reliability fixes for AI-generated process models',
+    ],
+    tags: ['LLM Routing', 'Cost Control', 'Reliability'],
+  },
+  {
+    code: '016',
+    label: 'R&D',
+    highlights: 'LangChain Agent Server',
+    title: 'LangChain Agent Server (R&D, paused)',
+    description:
+      'An R&D prototype of an agent server on LangChain: a kit of model, tools and helpers that plans and validates process models in segments and extracts lookups and data maps. The project is paused.',
+    details: [
+      'Agent kit of model, tools and helpers',
+      'Process models planned and validated in segments',
+      'Paused R&D, not shipped',
+    ],
+    tags: ['LangChain', 'Agents', 'R&D'],
   },
   {
     code: '004',
@@ -192,14 +234,26 @@ export const publicRepositories = [
     techStack: ['Next.js 16', 'PostgreSQL', 'Drizzle ORM', 'Upstash Redis'],
   },
   {
-    title: 'nexus-ai',
+    title: 'SolarSync',
     description:
-      'Agent-first academic workspace unifying Google Classroom, Discord, Slack, and Google Calendar.',
-    demoUrl: 'https://nexus-ai-tool.vercel.app/',
-    writeUpUrl:
-      'https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/writeups/new-writeup-1783377933664',
-    repoUrl: 'https://github.com/shafiqimtiaz/nexus-ai',
-    techStack: ['Gemini', 'Vercel AI SDK', 'MCP', 'Google Calendar'],
+      'Android app for the Haylou Solar LS05-1 smartwatch. I reverse engineered its Bluetooth LE protocol, building on community notes: 18 commands mapped (heart rate, steps, sleep, notifications, weather, watch faces), with an in-app packet log, a raw-send tool, and guards that never send factory-reset or power-off. The app syncs, stores and backs up the data offline and has JVM and screenshot tests.',
+    repoUrl: 'https://github.com/shafiqimtiaz/SolarSync',
+    techStack: ['Kotlin', 'Jetpack Compose', 'Room', 'Bluetooth LE', 'Reverse Engineering'],
+  },
+  {
+    title: 'BRICKS',
+    description:
+      'A browser brick-breaker where every board is procedurally generated from a seed, with a global leaderboard and live multiplayer for up to four players on one shared board.',
+    demoUrl: 'https://bricks.shafq.dev',
+    repoUrl: 'https://github.com/shafiqimtiaz/bricks',
+    techStack: ['Cloudflare Workers', 'PWA', 'Multiplayer', 'Procedural Generation'],
+  },
+  {
+    title: 'herdr-omarchy',
+    description:
+      'Open-source Herdr layout in the style of the Omarchy desktop: every coding agent’s status, AI quota and Git changes on one screen, with Omarchy’s themes and keys.',
+    repoUrl: 'https://github.com/shafiqimtiaz/herdr-omarchy',
+    techStack: ['Herdr', 'Layouts and Mods', 'Open Source'],
   },
   {
     title: 'dash-reader',
@@ -212,8 +266,7 @@ export const publicRepositories = [
   },
   {
     title: 'portfolio',
-    description:
-      'Personal portfolio with an AI assistant, animated case studies, and a terminal-inspired interface.',
+    description: 'Personal portfolio with an AI assistant and a scroll-driven three.js case study.',
     demoUrl: 'https://portfolio.shafiqimtiaz.workers.dev/',
     repoUrl: 'https://github.com/shafiqimtiaz/portfolio',
     techStack: ['React', 'Vite', 'Tailwind CSS', 'AI Assistant'],

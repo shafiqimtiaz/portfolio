@@ -52,7 +52,6 @@ export function initStory({ canvas, root, solid, index }) {
     }
     return { p, c };
   };
-  const gauss = () => (R() + R() + R() - 1.5) / 1.5;
   const sampleText = (lines, widthFrac, yOff = 0) => {
     const W = 1600;
     const lh = 300;
@@ -145,41 +144,7 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    // 2 understanding: knowledge clusters around a lit core
-    const K = 8;
-    const cl = [...Array(K)].map((_, k) => {
-      const a = (k / K) * Math.PI * 2 + 0.3;
-      const rr = Math.min(h * 0.27, 2.6);
-      return {
-        x: Math.cos(a) * rr,
-        y: Math.sin(a) * rr * 0.75,
-        z: (R() - 0.5) * 2.4,
-        s: 0.22 + R() * 0.3,
-        c: PAL[k % 5],
-      };
-    });
-    sh.push(
-      shape((i) => {
-        if (i % 14 === 0) {
-          const y = 1 - 2 * R();
-          const r = Math.sqrt(1 - y * y);
-          const a = R() * Math.PI * 2;
-          return [Math.cos(a) * r * 0.42, y * 0.42, Math.sin(a) * r * 0.42, C.acc];
-        }
-        const k = cl[i % K];
-        if (i % 7 === 0) {
-          const t = R();
-          return [k.x * t, k.y * t, k.z * t, C.dim];
-        }
-        return [
-          k.x + gauss() * k.s * 1.5,
-          k.y + gauss() * k.s * 1.5,
-          k.z + gauss() * k.s,
-          i % 4 === 0 ? C.ink : k.c,
-        ];
-      })
-    );
-    // 3 agentic: an orchestrator, sub-agents, a review loop
+    // 2 agentic: an orchestrator, sub-agents, a review loop
     const AR = Math.min(h * 0.26, 2.4);
     const M = 6;
     const agentColors = [C.sky, C.butter, C.peach, C.rose, C.sky, C.butter];
@@ -229,10 +194,10 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    // 4 people decide: accepted rows stay, rejected fall away
+    // 3 people decide: accepted rows stay, rejected fall away
     const colW = Math.min(w * 0.17, 2.2);
     const gap = colW * 0.28;
-    const x0 = small ? 0 : w * 0.14;
+    const x0 = small ? 0 : -w * 0.14;
     const rows = 11;
     const rowH = Math.min(h * 0.055, 0.42);
     sh.push(
@@ -258,96 +223,7 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    // 5 build: a process diagram
-    const u = small ? w * 0.095 : Math.min(w / 16, h / 9) * 0.82;
-    const ox = small ? (-0.4 * u) / 1.6 : -w * 0.2;
-    const oy = small ? h * 0.2 : 0;
-    const els = [
-      { t: 'c', x: -7, y: 0, r: 0.45, c: C.ink },
-      { t: 'r', x: -4.6, y: 0, w: 2, h: 1.1, c: C.ink },
-      { t: 'd', x: -2.2, y: 0, s: 0.75, c: C.ink },
-      { t: 'r', x: 0.4, y: 2, w: 2.2, h: 1.1, c: C.rose },
-      { t: 'r', x: 0.4, y: 0, w: 2.2, h: 1.1, c: C.sky },
-      { t: 'r', x: 0.4, y: -2, w: 2.2, h: 1.1, c: C.butter },
-      { t: 'd', x: 3, y: 0, s: 0.75, c: C.ink },
-      { t: 'r', x: 5.4, y: 0, w: 2.2, h: 1.1, c: C.ink },
-      { t: 'c', x: 7.8, y: 0, r: 0.45, c: C.acc, bold: 1 },
-    ];
-    const flows = [
-      [-6.55, 0, -5.6, 0],
-      [-3.6, 0, -2.95, 0],
-      [-2.2, 0.75, -2.2, 2],
-      [-2.2, 2, -0.7, 2],
-      [-1.45, 0, -0.7, 0],
-      [-2.2, -0.75, -2.2, -2],
-      [-2.2, -2, -0.7, -2],
-      [1.5, 2, 3, 2],
-      [3, 2, 3, 0.75],
-      [1.5, 0, 2.25, 0],
-      [1.5, -2, 3, -2],
-      [3, -2, 3, -0.75],
-      [3.75, 0, 4.3, 0],
-      [6.5, 0, 7.35, 0],
-    ];
-    sh.push(
-      shape((i) => {
-        let x;
-        let y;
-        let col;
-        if (i % 5 === 0) {
-          const f = flows[i % flows.length];
-          const t = R();
-          x = f[0] + (f[2] - f[0]) * t;
-          y = f[1] + (f[3] - f[1]) * t;
-          col = C.dim;
-        } else {
-          const e = els[i % els.length];
-          col = e.c;
-          if (e.t === 'c') {
-            const a = R() * Math.PI * 2;
-            const rr = e.r * (e.bold ? 0.82 + R() * 0.18 : 1);
-            x = e.x + Math.cos(a) * rr;
-            y = e.y + Math.sin(a) * rr;
-          } else if (e.t === 'd') {
-            const k = R() * 4;
-            const q = k % 1;
-            const s = e.s;
-            const P = [
-              [0, s],
-              [s, 0],
-              [0, -s],
-              [-s, 0],
-              [0, s],
-            ];
-            const A = P[Math.floor(k)];
-            const B = P[Math.floor(k) + 1];
-            x = e.x + A[0] + (B[0] - A[0]) * q;
-            y = e.y + A[1] + (B[1] - A[1]) * q;
-          } else if (R() < 0.7) {
-            const k = R() * 2 * (e.w + e.h);
-            if (k < e.w) {
-              x = e.x - e.w / 2 + k;
-              y = e.y + e.h / 2;
-            } else if (k < e.w + e.h) {
-              x = e.x + e.w / 2;
-              y = e.y + e.h / 2 - (k - e.w);
-            } else if (k < 2 * e.w + e.h) {
-              x = e.x + e.w / 2 - (k - e.w - e.h);
-              y = e.y - e.h / 2;
-            } else {
-              x = e.x - e.w / 2;
-              y = e.y - e.h / 2 + (k - 2 * e.w - e.h);
-            }
-          } else {
-            x = e.x - e.w * 0.32 + R() * e.w * 0.64;
-            y = e.y + (R() < 0.5 ? 0.12 : -0.12);
-            col = C.mid;
-          }
-        }
-        return [ox + (x * u) / 1.6, (y * u) / 1.6 + oy, (R() - 0.5) * 0.08, col];
-      })
-    );
-    // 6 result
+    // 4 result
     const oc = sampleText(['99%'], small ? 0.6 : 0.3, -h * 0.02);
     sh.push(
       shape((i) => {
@@ -360,7 +236,7 @@ export function initStory({ canvas, root, solid, index }) {
         ];
       })
     );
-    OFF = [0, 0, small ? 0 : w * 0.12, small ? 0 : -w * 0.14, 0, 0, 0];
+    OFF = [0, 0, small ? 0 : w * 0.14, 0, 0];
     return sh;
   };
 
