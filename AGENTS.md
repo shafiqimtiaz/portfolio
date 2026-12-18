@@ -25,7 +25,7 @@ Each chapter in `Portfolio.jsx` carries `data-s="<n>"`; `build()` in `src/lib/st
 
 #### Update Resume
 
-Update `public/docs/Resume-Shafiq-Imtiaz.pdf` (and its `.md` source) — the site links the PDF from the navbar and hero.
+Edit `public/docs/Resume-Shafiq-Imtiaz.md`, then run `npm run resume` to reprint the one-page PDF with headless Chrome (set `CHROME` if the binary is not `google-chrome`). Check it is still one page. The site links the PDF from the navbar and hero.
 
 #### Update Avatar
 
