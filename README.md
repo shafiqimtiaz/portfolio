@@ -2,7 +2,7 @@
 
 # Shafiq Imtiaz
 
-Senior Software Engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&nbsp; Toronto, ON
+AI Engineer &nbsp;·&nbsp; Principal Software Engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&nbsp; Toronto, ON
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-000000?style=flat-square&logo=cloudflare&logoColor=white)](https://portfolio.shafiqimtiaz.workers.dev/)
 [![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/shafiqimtiaz)
@@ -16,14 +16,14 @@ Senior Software Engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&n
 
 ### Current Role
 
-**Senior Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`May 2026 – Present` &nbsp;·&nbsp; Toronto, ON
+**Principal Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`Aug 2026 – Present` &nbsp;·&nbsp; Toronto, ON
 _B2B HR integration platform serving 2,500+ client configurations_
 
-- **Data Mapping (AI)**: built an AI-driven field recommendation system with embedding-based reranking, cosine-similarity matching, Redisson caching, and LiteLLM fallback. Shipped as a self-service spec tool that replaced manual spreadsheet workflows.
-- **LLM integration hardening**: productionized platform-wide LLM use (unit tests, SonarQube fixes, secret removal → secure config layer) into a reusable service adopted across the platform's apps, and shared libraries.
-- **`flexspring-agent-core`**: sole architect of the platform's foundational AI agent library (TypeScript/Node.js + LiteLLM, Spec-Driven Development). Overhauled the installer with MCP setup and skill-registry config.
-- **Platform modernisation**: led Spring Boot 3 / Java 17 migrations and modernised the customer app's front-end (React 18.3, React Router v7, Vite).
-- **Hackathon Runner-Up**: won a $1,000 prize with a RAG-powered chatbot that seeded the company's ongoing AI initiative.
+- **Agentic integration builder**: designed and drive a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours (99%)**.
+- **Cost-aware model routing**: each feature is scored for complexity and starts on the cheapest model, moving up only when needed.
+- **Data migration platform**: built from MVP to production hand-off, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.
+- **AI-assisted data mapping**: v1 and its overhaul, with inline AI recommendations, approval sign-off and an audit trail.
+- **Team tooling**: a Claude Code team plugin (agents, MCP servers, skills) and a one-command dev stack with a terminal UI, used by the whole team.
 
 ---
 
@@ -42,24 +42,22 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 ### Selected Achievements
 
-- **AI Platform Foundation**: designed `flexspring-agent-core`, the platform's AI agent framework with model-agnostic LLM orchestration, Spec-Driven Development, and MCP server integration for safe, scalable tool use.
-- **AI Productionization**: hardened platform-wide LLM integration (caching, fallback, gating) and shipped Data Mapping, replacing manual spreadsheet workflows with AI field recommendations.
-- **Microservice Ownership**: sole engineer on `flexspring-file-manager`, a Quarkus service with multi-region AWS S3 (US/EU), MongoDB metadata, per-item permissions, SQS reconciliation, and a React UI. Built from greenfield to production.
-- **Platform Modernisation**: Spring Boot 2→3 migrations across two production services (Java 8→17) plus a full customer-app front-end upgrade (React 18.3, React Router v7, Vite).
-- **Production Incident Resolution**: diagnosed corrupted DB records blocking client integrations and authored idempotent correction scripts across PostgreSQL and MongoDB under live conditions.
+- **AI field recommendations**: embeddings and reranking with an LLM fallback, cutting manual review time by **50%**.
+- **AI integration review**: persona-based review on Amazon Bedrock that evaluated **50,000+** integrations and blocks sensitive data.
+- **Agent library**: the team's base library for AI agents; new-agent setup from days to hours, tests grown from 81 to 132.
+- **Sole-engineer services**: File Manager (multi-region file sync on Node.js, PostgreSQL and AWS S3) and Credentials Manager for **8,000+** active integrations.
+- **Platform modernisation**: 5 core microservices moved to Spring Boot 3, improving API latency by **20%**.
 
 ---
 
 ### Featured Projects
 
-| Project                                                                                  | Stack                                   |           |
-| ---------------------------------------------------------------------------------------- | --------------------------------------- | --------- |
-| [flexspring-agent-core](https://portfolio.shafiqimtiaz.workers.dev/#projects)            | TypeScript · Node.js · LiteLLM · MCP    | `private` |
-| [Data Mapping](https://portfolio.shafiqimtiaz.workers.dev/#projects)                     | LiteLLM · Embeddings · Redisson · React | `private` |
-| [flexspring-file-manager](https://portfolio.shafiqimtiaz.workers.dev/#projects)          | Quarkus · AWS S3 · MongoDB · React      | `private` |
-| [RecycleVision](https://github.com/shafiqimtiaz/RecycleVision)                           | Python · TensorFlow · Computer Vision   |           |
-| [GenAI4SE](https://github.com/shafiqimtiaz/GenAI4SE)                                     | Python · LLMs · Prompt Engineering      |           |
-| [Medical Appointment System](https://github.com/shafiqimtiaz/Medical-Appointment-System) | MERN · MongoDB · React                  |           |
+| Project                                                        | Stack                                   |
+| -------------------------------------------------------------- | --------------------------------------- |
+| [KemonPoray](https://www.kemonporay.com/)                      | Next.js · PostgreSQL · OpenRouter       |
+| [SolarSync](https://github.com/shafiqimtiaz/SolarSync)         | Kotlin · Jetpack Compose · Bluetooth LE |
+| [BRICKS](https://bricks.shafq.dev)                             | Cloudflare Workers · PWA · Multiplayer  |
+| [herdr-omarchy](https://github.com/shafiqimtiaz/herdr-omarchy) | Herdr layout · open source              |
 
 ---
 
@@ -74,7 +72,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 ### About This Repository
 
-This repo is the source of my portfolio at **[portfolio.shafiqimtiaz.workers.dev](https://portfolio.shafiqimtiaz.workers.dev/)**: a single-page site that tells an agentic AI case study as a scroll-driven three.js particle film, followed by my work, each with its number.
+This repo is the source of my portfolio at **[portfolio.shafiqimtiaz.workers.dev](https://portfolio.shafiqimtiaz.workers.dev/)**: a single-page site that tells an agentic AI case study as a scroll-driven three.js particle film, then what I do and who I am.
 
 **Built with** ![React 18](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind v4](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white) · deployed on **Cloudflare Workers**.
 
