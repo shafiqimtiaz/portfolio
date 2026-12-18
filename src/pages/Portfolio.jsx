@@ -102,7 +102,10 @@ const projects = [
     stack: 'Herdr layout, open source',
     head: 'The Omarchy desktop, built for coding agents.',
     text: 'Every agent’s status, AI quota and Git changes on one screen, in Omarchy’s themes and keys.',
-    ms: [['30+', 'GitHub stars']],
+    ms: [
+      ['33', 'GitHub stars'],
+      ['13', 'forks'],
+    ],
     href: 'https://github.com/shafiqimtiaz/herdr-omarchy',
     go: 'GitHub',
   },
@@ -419,7 +422,7 @@ export default function Portfolio() {
               ))}
             </div>
             <h3 className="sub">On my own time</h3>
-            <div className="duo four">
+            <div className="duo">
               {projects.map((p) => (
                 <article key={p.title}>
                   <div className="k">
@@ -435,7 +438,13 @@ export default function Portfolio() {
                         <small>{small}</small>
                       </div>
                     ))}
-                    <a className="go" href={p.href} target="_blank" rel="noreferrer">
+                    <a
+                      className="go"
+                      href={p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${p.title} on ${p.go}`}
+                    >
                       {p.go} ↗
                     </a>
                   </div>

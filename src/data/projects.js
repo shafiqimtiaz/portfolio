@@ -251,14 +251,14 @@ export const publicRepositories = [
   {
     title: 'herdr-omarchy',
     description:
-      'Open-source Herdr layout in the style of the Omarchy desktop: every coding agent’s status, AI quota and Git changes on one screen, with Omarchy’s themes and keys.',
+      'Open-source Herdr layout in the style of the Omarchy desktop: every coding agent’s status, AI quota and Git changes on one screen, with Omarchy’s themes and keys. 33 GitHub stars and 13 forks (December 2026).',
     repoUrl: 'https://github.com/shafiqimtiaz/herdr-omarchy',
     techStack: ['Herdr', 'Layouts and Mods', 'Open Source'],
   },
   {
     title: 'dash-reader',
     description:
-      'Chrome extension for RSVP speed reading: one word at a time at a fixed point, with punctuation-aware timing, multi-word chunks, and read-aloud.',
+      'Chrome extension for RSVP speed reading: one word at a time at a fixed point, with punctuation-aware timing, multi-word chunks, and read-aloud. 6 Chrome Web Store users (December 2026).',
     demoUrl: 'https://shafiqimtiaz.github.io/dash-reader/',
     storeUrl: 'https://chromewebstore.google.com/detail/mbbngcffdgincdjlpkekhhppeaappaee',
     repoUrl: 'https://github.com/shafiqimtiaz/dash-reader',
@@ -279,7 +279,8 @@ export const publicRepositories = [
   },
   {
     title: 'clean-bookmarks',
-    description: 'Chrome extension organizing bookmark trees with on-device AI.',
+    description:
+      'Chrome extension organizing bookmark trees with on-device AI. 8 GitHub stars and 16 Chrome Web Store users (December 2026).',
     demoUrl: 'https://shafiqimtiaz.github.io/clean-bookmarks/',
     storeUrl: 'https://chromewebstore.google.com/detail/akjmeddnbohjephmppkmifnljehfhkpb',
     repoUrl: 'https://github.com/shafiqimtiaz/clean-bookmarks',
@@ -295,7 +296,7 @@ export const publicRepositories = [
   {
     title: 'fetch-markdown',
     description:
-      'Chrome extension turning a page, selection, link, or image into clean Markdown, processed entirely on-device.',
+      'Chrome extension turning a page, selection, link, or image into clean Markdown, processed entirely on-device. 10 Chrome Web Store users (December 2026).',
     demoUrl: 'https://shafiqimtiaz.github.io/fetch-markdown/',
     storeUrl: 'https://chromewebstore.google.com/detail/akijdplhjdijpcjkgkhhnlhhjopldoml',
     repoUrl: 'https://github.com/shafiqimtiaz/fetch-markdown',
