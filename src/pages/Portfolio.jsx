@@ -10,44 +10,53 @@ const chapters = [
 ];
 
 const links = [
-  ['#do', 'What I do'],
-  ['#am', 'Who I am'],
+  ['#work', 'Work'],
+  ['#experience', 'Experience'],
+  ['#projects', 'Projects'],
   ['#contact', 'Contact'],
 ];
 
-const does = [
+const work = [
   {
-    title: 'Agent systems',
-    text: 'Agents that read a client’s documents, plan the work, build it and check it. A specialist approves each requirement.',
-    proof: [['2 wks → 2 hrs', 'integration setup with the agentic integration builder']],
+    title: 'AI integration review',
+    text: 'Reviews every integration on Amazon Bedrock with reviewer personas, and blocks sensitive data before it reaches the model.',
+    stat: '50,000+',
+    note: 'integrations reviewed',
   },
   {
-    title: 'Production AI',
-    text: 'Guardrails, evaluation and cost limits, so AI can run on live client data.',
-    proof: [
-      [
-        null,
-        'Data migration platform: AI auto-mapping behind a kill-switch, masking, prompt-injection tests',
-      ],
-      [null, 'Model routing that starts each feature on the cheapest model that can build it'],
-    ],
+    title: 'AI field recommendations',
+    text: 'Embeddings and reranking suggest data mappings, with a model fallback and caching. Confidence threshold raised from 0.55 to 0.80.',
+    stat: '−50%',
+    note: 'manual review time',
   },
   {
-    title: 'Retrieval and review',
-    text: 'Embeddings, reranking and LLM review that flag problems in integrations before people look.',
-    proof: [
-      ['−50%', 'manual review time with AI field recommendations'],
-      ['50,000+', 'integrations reviewed by AI on Amazon Bedrock'],
-    ],
+    title: 'Claude Code team plugin',
+    text: 'Shared agents, an MCP server for staging logs, and skills for PR review and testing.',
+    stat: 'days → hours',
+    note: 'to set up a new agent',
   },
   {
-    title: 'Tools for engineers',
-    text: 'The Claude Code plugin, MCP servers and dev stack my team uses every day.',
-    proof: [
-      ['days → hours', 'to set up a new agent with the team plugin'],
-      ['1 command', 'dev stack and terminal UI, used by the whole team'],
-    ],
+    title: 'Data migration platform',
+    text: 'Node.js, PostgreSQL and S3 with a durable job queue. AI auto-mapping runs behind a kill-switch, with masking and prompt-injection tests.',
+    stat: 'MVP → prod',
+    note: 'built end to end',
   },
+  {
+    title: 'One-command dev stack',
+    text: 'The whole platform running locally from one command, with a terminal UI and saved profiles.',
+    stat: '1 command',
+    note: 'used by the whole team',
+  },
+];
+
+const skills = [
+  [
+    'AI',
+    'Multi-agent systems, MCP, RAG, embeddings, reranking, model routing, guardrails, evaluation, LangChain, LangGraph, Amazon Bedrock, Claude Code',
+  ],
+  ['Languages', 'TypeScript, Python, Java, Kotlin, SQL'],
+  ['Backend', 'Node.js, Spring Boot, PostgreSQL, Redis, REST, GraphQL'],
+  ['Cloud', 'AWS (S3, SQS, Bedrock), Docker, Kubernetes, GitHub Actions'],
 ];
 
 const projects = [
@@ -99,22 +108,26 @@ const experience = [
   {
     when: '2026 to now',
     title: 'Principal Software Engineer',
-    text: 'Flexspring, Toronto. Lead the agentic integration builder and the team’s AI tooling.',
+    where: 'Flexspring, Toronto',
+    text: 'Agentic integration builder, data migration platform, team AI tooling. Mentor interns and new developers.',
   },
   {
     when: '2024 to 2026',
-    title: 'R&D and AI',
-    text: 'Flexspring, Ottawa. AI integration review, AI field recommendations, agent library, File Manager.',
+    title: 'Software Engineer, R&D and AI',
+    where: 'Flexspring, Ottawa',
+    text: 'AI integration review, AI field recommendations, the team’s agent library. Moved 5 services to Spring Boot 3, 20% faster APIs.',
   },
   {
     when: '2023 to 2024',
-    title: 'Intern',
-    text: 'Flexspring, Montreal. 20+ UI components, 40% better rendering.',
+    title: 'Software Engineer Intern',
+    where: 'Flexspring, Montreal',
+    text: '20+ reusable UI components, 40% faster rendering.',
   },
   {
     when: '2019 to 2021',
-    title: 'Full stack developer',
-    text: 'BSRM, Chittagong. 89% more efficient planning, 40+ vendors.',
+    title: 'Full Stack Developer',
+    where: 'BSRM, Chittagong',
+    text: 'Procurement dashboard with 89% more efficient planning, and a supplier platform for 40+ vendors.',
   },
 ];
 
@@ -150,6 +163,7 @@ export default function Portfolio() {
   const lenisRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [demo, setDemo] = useState(false);
+  const openDemo = () => (demo ? storyRef.current.scrollIntoView() : setDemo(true));
 
   useEffect(() => {
     if (!demo) return undefined;
@@ -261,14 +275,10 @@ export default function Portfolio() {
             <a className="btn p" href={RESUME} download>
               Download résumé
             </a>
-            <button
-              className="btn"
-              type="button"
-              onClick={() => (demo ? storyRef.current.scrollIntoView() : setDemo(true))}
-            >
+            <button className="btn" type="button" onClick={openDemo}>
               Watch demo
             </button>
-            <a className="btn" href="#do">
+            <a className="btn" href="#work">
               See the work
             </a>
           </div>
@@ -283,7 +293,7 @@ export default function Portfolio() {
                   <span>the agentic integration builder</span>
                 </div>
                 <h2>Scroll to see how it works.</h2>
-                <a className="skip" href="#do">
+                <a className="skip" href="#work">
                   Skip to the work
                 </a>
               </div>
@@ -368,48 +378,99 @@ export default function Portfolio() {
         )}
 
         <div className="solid" ref={solidRef}>
-          <section className="sec wrap" id="do">
+          <section className="sec wrap" id="work">
             <header>
-              <h2>What I do</h2>
-              <p>
-                AI that runs on client data in production, and the tools my team builds it with.
-              </p>
+              <h2>Work</h2>
+              <p>Production AI at Flexspring, where client HR and payroll systems connect.</p>
             </header>
-            <div className="why">
-              {does.map((d) => (
-                <div key={d.title}>
-                  <h3>{d.title}</h3>
-                  <p>{d.text}</p>
-                  <ul className="proof">
-                    {d.proof.map(([stat, text]) => (
-                      <li key={text}>
-                        {stat && <b>{stat}</b>}
-                        {text}
-                      </li>
-                    ))}
-                  </ul>
+            <div className="work">
+              <article className="feat">
+                <div className="k">
+                  <b>Featured</b>
+                  <span>Agentic integration builder</span>
                 </div>
+                <h3>A team of agents that sets up a client integration in two hours.</h3>
+                <ul>
+                  <li>
+                    Reads every document a client shares and turns it into requirements a specialist
+                    approves.
+                  </li>
+                  <li>Builds the credentials, lookups, mapping tables and integration process.</li>
+                  <li>Starts each feature on the cheapest model that can build it.</li>
+                </ul>
+                <div className="ms">
+                  <div>
+                    <b>2 wks → 2 hrs</b>
+                    <small>setup per integration</small>
+                  </div>
+                  <div>
+                    <b>2,500+</b>
+                    <small>client configurations</small>
+                  </div>
+                  <button className="btn" type="button" onClick={openDemo}>
+                    Watch demo
+                  </button>
+                </div>
+              </article>
+              {work.map((w) => (
+                <article key={w.title}>
+                  <h3>{w.title}</h3>
+                  <p>{w.text}</p>
+                  <div className="ms">
+                    <div>
+                      <b>{w.stat}</b>
+                      <small>{w.note}</small>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </section>
 
-          <section className="sec wrap" id="am">
+          <section className="sec wrap" id="experience">
             <header>
-              <h2>Who I am</h2>
+              <h2>Experience</h2>
               <p>
-                Shipping software since 2019. MEng from Concordia, AWS Certified AI Practitioner.
+                Shipping software since 2019. Three roles at Flexspring, from intern to principal.
               </p>
             </header>
-            <div className="xp">
-              {experience.map((x) => (
-                <div key={x.when}>
-                  <time>{x.when}</time>
-                  <h3>{x.title}</h3>
-                  <p>{x.text}</p>
+            <div className="about">
+              <ol className="xp">
+                {experience.map((x) => (
+                  <li key={x.when}>
+                    <time>{x.when}</time>
+                    <div>
+                      <h3>{x.title}</h3>
+                      <small>{x.where}</small>
+                      <p>{x.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <dl className="skills">
+                {skills.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>Education</dt>
+                  <dd>MEng Software Engineering, Concordia. BSc EEE, IUT.</dd>
                 </div>
-              ))}
+                <div>
+                  <dt>Certified</dt>
+                  <dd>AWS Certified AI Practitioner</dd>
+                </div>
+              </dl>
             </div>
-            <h3 className="sub">On my own time</h3>
+          </section>
+
+          <section className="sec wrap" id="projects">
+            <header>
+              <h2>Side projects</h2>
+              <p>Built on my own time. All live or open source.</p>
+            </header>
             <div className="duo">
               {projects.map((p) => (
                 <article key={p.title}>
