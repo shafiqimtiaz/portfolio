@@ -1,6 +1,6 @@
 // Runs before `vite build`: gathers public material about Shafiq into one Markdown file
-// that the assistant reads with the résumé. A source that cannot be reached is skipped,
-// so a GitHub or website outage never breaks a deploy.
+// that the assistant reads with the résumé. GitHub is required: if it cannot be read the build
+// fails, so a deploy never ships an assistant that has lost the projects. Web pages are optional.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -46,6 +46,13 @@ export function htmlToText(html) {
   );
 }
 
+function githubError(what, status) {
+  const hint = [403, 429].includes(status)
+    ? ' (probably the API rate limit: retry later or set GITHUB_TOKEN)'
+    : '';
+  return new Error(`${what} returned ${status}${hint}`);
+}
+
 async function fetchRepositories(fetchImpl, token) {
   const headers = {
     Accept: 'application/vnd.github+json',
@@ -56,7 +63,7 @@ async function fetchRepositories(fetchImpl, token) {
     `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`,
     { headers }
   );
-  if (!response.ok) throw new Error(`GitHub repository list returned ${response.status}`);
+  if (!response.ok) throw githubError('GitHub repository list', response.status);
 
   const repositories = (await response.json()).filter((repo) => !repo.fork && !repo.private);
 
@@ -65,6 +72,10 @@ async function fetchRepositories(fetchImpl, token) {
       const readme = await fetchImpl(`https://api.github.com/repos/${repo.full_name}/readme`, {
         headers: { ...headers, Accept: 'application/vnd.github.raw+json' },
       });
+      // 404 only means the repository has no README.
+      if (!readme.ok && readme.status !== 404) {
+        throw githubError(`README of ${repo.full_name}`, readme.status);
+      }
       const details = [
         repo.description,
         repo.language && `Main language: ${repo.language}`,
@@ -93,17 +104,11 @@ async function fetchPage(fetchImpl, { title, url }) {
 }
 
 export async function collectKnowledge({ fetchImpl = fetch, token, log = console } = {}) {
-  const sections = [];
-
-  try {
-    const repositories = await fetchRepositories(fetchImpl, token);
-    sections.push(
-      `## Public GitHub repositories (github.com/${GITHUB_USER})\n\n${repositories.join('\n\n')}`
-    );
-    log.info(`knowledge: ${repositories.length} GitHub repositories`);
-  } catch (error) {
-    log.warn(`knowledge: skipped GitHub (${error.message})`);
-  }
+  const repositories = await fetchRepositories(fetchImpl, token);
+  const sections = [
+    `## Public GitHub repositories (github.com/${GITHUB_USER})\n\n${repositories.join('\n\n')}`,
+  ];
+  log.info(`knowledge: ${repositories.length} GitHub repositories`);
 
   const pages = [];
   for (const page of WEB_PAGES) {
@@ -121,6 +126,6 @@ export async function collectKnowledge({ fetchImpl = fetch, token, log = console
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const knowledge = await collectKnowledge({ token: process.env.GITHUB_TOKEN });
-  writeFileSync(OUTPUT, knowledge ? `${knowledge}\n` : '');
+  writeFileSync(OUTPUT, `${knowledge}\n`);
   console.info(`knowledge: wrote ${knowledge.length} characters`);
 }

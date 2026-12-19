@@ -45,5 +45,6 @@ Replace `public/docs/developer-avatar.jpg`.
 
 ### Notes
 
+- The build fails if GitHub cannot be read, because the assistant's knowledge comes from there. Anonymous requests are limited to 60 an hour (about one build uses half); use `GITHUB_TOKEN=$(gh auth token) npm run deploy` to avoid the limit.
 - The particle engine is lazy-loaded from `Portfolio.jsx` so three.js never blocks first paint.
 - `src/styles/theme.css` still supplies the `--theme-*` variables the assistant chat uses.
