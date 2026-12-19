@@ -3,10 +3,11 @@ import Lenis from 'lenis';
 
 // Scroll-driven particle film for the case study. Each [data-s] marker in `root`
 // is a stage; particles morph between one shape per stage as its marker crosses mid-screen.
-export function initStory({ canvas, root, solid, index }) {
+export function initStory({ canvas, root, area, solid, index }) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const small = innerWidth < 900;
-  const N = small ? 5000 : 8500;
+  // Narrow or upright screens put the shapes above the copy instead of beside it.
+  const small = innerWidth < 900 || innerWidth < innerHeight;
+  const N = small ? 8000 : 11000;
   const R = Math.random;
   let disposed = false;
   let raf = 0;
@@ -81,21 +82,62 @@ export function initStory({ canvas, root, solid, index }) {
     return out.map((o) => [(o[0] - W / 2) * s, -(o[1] - H / 2) * s + yOff]);
   };
 
+  // Samples the name on an even grid, stretched to fill `area`, in world units.
+  let nameSize = 0;
+  const sampleName = () => {
+    const W = area.clientWidth;
+    const H = area.clientHeight;
+    const lines = W / H > 2 ? ['SHAFIQ IMTIAZ'] : ['SHAFIQ', 'IMTIAZ'];
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const font = (size) => `800 ${size}px "Bricolage Grotesque", sans-serif`;
+    x.font = font(100);
+    const box = lines.map((l) => x.measureText(l));
+    const cap = x.measureText('H').actualBoundingBoxAscent;
+    const line = cap + 24; // leaves room for the tail of the Q
+    const unit = line * lines.length;
+    const size = Math.min(W / Math.max(...box.map((b) => b.width)), H / unit);
+    const stretch = Math.min(H / (unit * size), 2.2);
+    x.font = font(100 * size);
+    x.setTransform(1, 0, 0, stretch, 0, (H - unit * size * stretch) / 2);
+    lines.forEach((l, i) => x.fillText(l, 0, (line * i + cap) * size));
+    const d = x.getImageData(0, 0, W, H).data;
+    const lit = (X, Y) => d[((Y | 0) * W + (X | 0)) * 4 + 3] > 128;
+    let ink = 0;
+    for (let Y = 0; Y < H; Y += 2) for (let X = 0; X < W; X += 2) if (lit(X, Y)) ink += 4;
+    const step = Math.sqrt(ink / N);
+    const k = view().h / innerHeight;
+    const left = area.offsetLeft - innerWidth / 2;
+    const top = innerHeight / 2 - area.offsetTop;
+    const points = [];
+    for (let Y = step / 2; Y < H; Y += step)
+      for (let X = step / 2; X < W; X += step)
+        if (lit(X, Y)) {
+          const jx = X + (R() - 0.5) * step * 0.7;
+          const jy = Y + (R() - 0.5) * step * 0.7;
+          points.push([(left + jx) * k, (top - jy) * k, X / W]);
+        }
+    return { points, step: step * k };
+  };
+
   let OFF = [];
   const build = () => {
     const { w, h } = view();
     const sh = [];
-    // 0 name
-    const nm = sampleText(['SHAFIQ', 'IMTIAZ'], small ? 0.8 : 0.5, small ? h * 0.25 : h * 0.16);
+    // 0 name, sized to the free space above the pitch
+    const name = sampleName();
+    // three.js draws a point at tan(fov / 2) of its world size, so undo that here.
+    nameSize = (name.step * 1.6) / Math.tan((camera.fov * Math.PI) / 360);
     sh.push(
       shape((i) => {
-        const q = nm[(i * 7919) % nm.length];
-        return [
-          q[0] + (R() - 0.5) * 0.02,
-          q[1] + (R() - 0.5) * 0.02,
-          (R() - 0.5) * 0.2,
-          i % 9 === 0 ? PAL[i % 5] : i % 4 === 0 ? C.acc : C.ink,
-        ];
+        const q = name.points[(i * 7919) % name.points.length];
+        const hue = q[2] * (PAL.length - 1);
+        const a = PAL[Math.floor(hue)];
+        const b = PAL[Math.min(Math.floor(hue) + 1, PAL.length - 1)];
+        const c = a.map((v, k) => v + (b[k] - v) * (hue % 1));
+        return [q[0], q[1], (R() - 0.5) * 0.25, i % 3 === 0 ? C.ink : c];
       })
     );
     // 1 the pile of documents
@@ -201,7 +243,7 @@ export function initStory({ canvas, root, solid, index }) {
         const q = oc[(i * 7919) % oc.length];
         return [
           q[0] + (small ? 0 : w * 0.22),
-          q[1] + (small ? h * 0.32 : 0),
+          q[1] + (small ? h * 0.08 : 0),
           (R() - 0.5) * 0.25,
           i % 3 === 0 ? C.butter : C.acc,
         ];
@@ -228,8 +270,9 @@ export function initStory({ canvas, root, solid, index }) {
   sx.fillRect(0, 0, 64, 64);
   const sprite = new THREE.CanvasTexture(spriteCanvas);
   sprite.colorSpace = THREE.SRGBColorSpace;
+  const baseSize = small ? 0.095 : 0.068;
   const mat = new THREE.PointsMaterial({
-    size: small ? 0.095 : 0.068,
+    size: baseSize,
     map: sprite,
     vertexColors: true,
     transparent: true,
@@ -248,11 +291,19 @@ export function initStory({ canvas, root, solid, index }) {
   let tmy = 0;
   let mx = 0;
   let my = 0;
+  let touching = 0;
+  let push = 0;
   const onMove = (e) => {
     tmx = e.clientX / innerWidth - 0.5;
     tmy = e.clientY / innerHeight - 0.5;
+    touching = 1;
   };
   addEventListener('pointermove', onMove);
+  addEventListener('pointerdown', onMove);
+  const onRelease = () => {
+    touching = 0;
+  };
+  for (const type of ['pointerup', 'pointercancel', 'blur']) addEventListener(type, onRelease);
 
   const lenis = reduce ? null : new Lenis({ lerp: 0.085 });
   const onAnchor = (e) => {
@@ -263,7 +314,11 @@ export function initStory({ canvas, root, solid, index }) {
     e.preventDefault();
     if (lenis) {
       lenis.start();
-      lenis.scrollTo(el);
+      // Demo chapters settle mid-screen, where their shape is fully formed.
+      // Lenis subtracts the scroll padding meant for section headings, so add it back.
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const centre = el.matches('.stage, .result') ? (el.offsetHeight - innerHeight) / 2 + pad : 0;
+      lenis.scrollTo(el, { offset: centre });
     } else el.scrollIntoView();
   };
   document.addEventListener('click', onAnchor);
@@ -281,7 +336,7 @@ export function initStory({ canvas, root, solid, index }) {
   };
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let smooth = 0;
-  const t0 = performance.now();
+  let t0 = 0;
   const frame = (now) => {
     if (disposed) return;
     if (lenis) lenis.raf(now);
@@ -292,6 +347,20 @@ export function initStory({ canvas, root, solid, index }) {
     const A = shapes[i];
     const B = shapes[i + 1];
     const t = (now - t0) / 1000;
+    const fade = Math.min(Math.max(solid.getBoundingClientRect().top / innerHeight, 0), 1);
+    canvas.style.opacity = fade;
+    if (index) {
+      // The chapter markers belong to the demo, not to the name.
+      index.style.opacity = fade * Math.min(Math.max(smooth * 3 - 1, 0), 1);
+      index.style.visibility = index.style.opacity > 0 ? 'visible' : 'hidden';
+    }
+    raf = requestAnimationFrame(frame);
+    if (fade === 0) return; // the film is scrolled away: skip the work
+    const v = view();
+    push += ((reduce ? 0 : touching * Math.max(0, 1 - smooth * 2)) - push) * 0.1;
+    const reach = Math.min(v.w, v.h) * 0.17;
+    const hx = tmx * v.w;
+    const hy = -tmy * v.h;
     const wob = reduce ? 0 : 0.02 + 0.2 * Math.sin(f * Math.PI);
     for (let k = 0; k < N; k++) {
       const s = seed[k];
@@ -300,12 +369,32 @@ export function initStory({ canvas, root, solid, index }) {
       pos[j] = A.p[j] + (B.p[j] - A.p[j]) * g + Math.sin(t * 0.9 + s) * wob;
       pos[j + 1] = A.p[j + 1] + (B.p[j + 1] - A.p[j + 1]) * g + Math.cos(t * 0.8 + s * 1.3) * wob;
       pos[j + 2] = A.p[j + 2] + (B.p[j + 2] - A.p[j + 2]) * g + Math.sin(t * 0.7 + s * 0.7) * wob;
+      if (push > 0.01) {
+        const dx = pos[j] - hx;
+        const dy = pos[j + 1] - hy;
+        const dist = Math.hypot(dx, dy) || 1;
+        if (dist < reach) {
+          const shove = ((push * (reach - dist)) / dist) * 0.6;
+          pos[j] += dx * shove;
+          pos[j + 1] += dy * shove;
+          pos[j + 2] += push * (1 - dist / reach);
+        }
+      }
+      // Arrival: every particle flies in from its own direction.
+      const late = Math.min(Math.max((t - (s / 6.283) * 0.7) / 1.5, 0), 1);
+      if (late < 1 && !reduce) {
+        const away = Math.pow(1 - late, 3);
+        pos[j] += Math.cos(s * 37) * v.w * away;
+        pos[j + 1] += Math.sin(s * 53) * v.h * away;
+        pos[j + 2] += Math.sin(s * 91) * 6 * away;
+      }
       col[j] = A.c[j] + (B.c[j] - A.c[j]) * g;
       col[j + 1] = A.c[j + 1] + (B.c[j + 1] - A.c[j + 1]) * g;
       col[j + 2] = A.c[j + 2] + (B.c[j + 2] - A.c[j + 2]) * g;
     }
     geo.attributes.position.needsUpdate = true;
     geo.attributes.color.needsUpdate = true;
+    mat.size = nameSize + (baseSize - nameSize) * Math.min(smooth, 1);
     mx += (tmx - mx) * 0.05;
     my += (tmy - my) * 0.05;
     const near = (n) => Math.max(0, 1 - Math.abs(smooth - n));
@@ -316,15 +405,13 @@ export function initStory({ canvas, root, solid, index }) {
       pts.position.y = view().h * 0.2 * lift;
       pts.scale.setScalar(1 - 0.18 * lift);
     }
-    pts.rotation.y = mx * 0.28 + (reduce ? 0 : near(2) * t * 0.16 + near(3) * t * 0.22);
-    pts.rotation.x = my * 0.18 + near(3) * 0.3;
+    pts.rotation.y =
+      mx * 0.16 +
+      (reduce ? 0 : near(2) * Math.sin(t * 0.35) * 0.55 + near(3) * Math.sin(t * 0.5) * 0.22);
+    pts.rotation.x = my * 0.1 + near(3) * 0.12;
     renderer.render(scene, camera);
-    const fade = Math.min(Math.max(solid.getBoundingClientRect().top / innerHeight, 0), 1);
-    canvas.style.opacity = fade;
-    if (index) index.style.opacity = fade;
     const cur = Math.round(smooth);
     idxLinks.forEach((a) => a.classList.toggle('on', +a.dataset.i === cur));
-    raf = requestAnimationFrame(frame);
   };
 
   let rt;
@@ -346,6 +433,7 @@ export function initStory({ canvas, root, solid, index }) {
       shapes = build();
       pos.set(shapes[0].p);
       col.set(shapes[0].c);
+      t0 = performance.now();
       raf = requestAnimationFrame(frame);
     });
 
@@ -356,6 +444,9 @@ export function initStory({ canvas, root, solid, index }) {
       cancelAnimationFrame(raf);
       clearTimeout(rt);
       removeEventListener('pointermove', onMove);
+      removeEventListener('pointerdown', onMove);
+      for (const type of ['pointerup', 'pointercancel', 'blur'])
+        removeEventListener(type, onRelease);
       removeEventListener('resize', onResize);
       document.removeEventListener('click', onAnchor);
       if (lenis) lenis.destroy();
