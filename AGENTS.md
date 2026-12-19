@@ -38,13 +38,13 @@ Replace `public/docs/developer-avatar.jpg`.
 
 ### Styling conventions
 
-- Page styles live in `src/styles/portfolio.css`; tokens are the `:root` variables at its top (`--acc` brand green, `--peach`, `--butter`, `--sky`, `--rose`).
-- Bricolage Grotesque for headings and body, JetBrains Mono for numbers and labels.
-- Colour carries meaning (data types, agents, requirement kinds); avoid purple or indigo, cyan glows and decorative gradients. Gradient text is used only on "2 hours" and the email.
+- Page styles live in `src/styles/portfolio.css`; tokens are the `:root` variables at its top: near-black, brand green `--acc`, and the pastels `--peach`, `--butter`, `--sky`, `--rose`, which are also the particle colours.
+- Bricolage Grotesque throughout, heavy and tight for headings. JetBrains Mono is only for the assistant's small labels.
+- The hero name is drawn by the particles, sized to the empty `.area` above the pitch. Upright screens (any width) use the stacked layout, so check 980×1860 as well as 390×780 and 1440×900.
 - Every animation has a `prefers-reduced-motion` fallback.
 
 ### Notes
 
 - The build fails if GitHub cannot be read, because the assistant's knowledge comes from there. Anonymous requests are limited to 60 an hour (about one build uses half); use `GITHUB_TOKEN=$(gh auth token) npm run deploy` to avoid the limit.
-- The particle engine is lazy-loaded from `Portfolio.jsx` so three.js never blocks first paint.
+- The particle engine is lazy-loaded from `Portfolio.jsx` so three.js never blocks first paint. Without WebGL the page gets the `flat` class and shows the name as text.
 - `src/styles/theme.css` still supplies the `--theme-*` variables the assistant chat uses.
