@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
+const ROLE_MS = 2800;
+const roles = [
+  'AI engineer',
+  'Full stack developer',
+  'Principal Software Engineer',
+  'Solutions architect',
+];
 
 const chapters = [
   { id: 'film', label: 'Demo' },
@@ -163,7 +170,14 @@ export default function Portfolio() {
   const lenisRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [demo, setDemo] = useState(false);
+  const [role, setRole] = useState(0);
   const openDemo = () => (demo ? storyRef.current.scrollIntoView() : setDemo(true));
+
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const t = setInterval(() => setRole((r) => (r + 1) % roles.length), ROLE_MS);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     if (!demo) return undefined;
@@ -266,10 +280,16 @@ export default function Portfolio() {
       <main>
         <section className="intro" id="top">
           <h1>Shafiq Imtiaz</h1>
-          <p className="role">AI engineer: production LLM systems, agents, RAG and MCP</p>
+          <p className="role">
+            <span className="all">{roles.join(' · ')}</span>
+            <span className="roll" aria-hidden="true" key={role} style={{ '--t': `${ROLE_MS}ms` }}>
+              {roles[role]}
+              <i />
+            </span>
+          </p>
           <p className="lead">
-            Principal Software Engineer at Flexspring in Toronto. I designed the multi-agent system
-            that cut HR integration setup from two weeks to two hours.
+            At Flexspring in Toronto, I designed the multi-agent system that cut HR integration
+            setup from two weeks to two hours.
           </p>
           <div className="cta">
             <a className="btn p" href={RESUME} download>
