@@ -18,15 +18,12 @@ const links = [
 const does = [
   {
     title: 'Agent systems',
-    text: 'Multi-agent systems that plan, build and check their own work, while specialists make the calls.',
-    proof: [
-      ['2 wks → 2 hrs', 'integration setup with the agentic integration builder'],
-      [null, 'LangChain agent server that plans in segments (R&D, paused)'],
-    ],
+    text: 'Agents that read a client’s documents, plan the work, build it and check it. A specialist approves each requirement.',
+    proof: [['2 wks → 2 hrs', 'integration setup with the agentic integration builder']],
   },
   {
     title: 'Production AI',
-    text: 'Guardrails, cost control and evaluation, so AI can run on live client data.',
+    text: 'Guardrails, evaluation and cost limits, so AI can run on live client data.',
     proof: [
       [
         null,
@@ -37,7 +34,7 @@ const does = [
   },
   {
     title: 'Retrieval and review',
-    text: 'Embeddings, reranking and LLM review over messy, real-world integration data.',
+    text: 'Embeddings, reranking and LLM review that flag problems in integrations before people look.',
     proof: [
       ['−50%', 'manual review time with AI field recommendations'],
       ['50,000+', 'integrations reviewed by AI on Amazon Bedrock'],
@@ -45,7 +42,7 @@ const does = [
   },
   {
     title: 'Tools for engineers',
-    text: 'Claude Code plugins, MCP servers and developer tooling my team builds with.',
+    text: 'The Claude Code plugin, MCP servers and dev stack my team uses every day.',
     proof: [
       ['days → hours', 'to set up a new agent with the team plugin'],
       ['1 command', 'dev stack and terminal UI, used by the whole team'],
@@ -102,7 +99,7 @@ const experience = [
   {
     when: '2026 to now',
     title: 'Principal Software Engineer',
-    text: 'Flexspring, Toronto. Agentic integration builder, model routing, data migration, team tooling.',
+    text: 'Flexspring, Toronto. Lead the agentic integration builder and the team’s AI tooling.',
   },
   {
     when: '2024 to 2026',
@@ -374,7 +371,9 @@ export default function Portfolio() {
           <section className="sec wrap" id="do">
             <header>
               <h2>What I do</h2>
-              <p>AI that ships: agents, guardrails, retrieval, and the tools around them.</p>
+              <p>
+                AI that runs on client data in production, and the tools my team builds it with.
+              </p>
             </header>
             <div className="why">
               {does.map((d) => (
@@ -398,8 +397,7 @@ export default function Portfolio() {
             <header>
               <h2>Who I am</h2>
               <p>
-                Principal Software Engineer at Flexspring in Toronto. Shipping software since 2019,
-                MEng from Concordia, AWS Certified AI Practitioner.
+                Shipping software since 2019. MEng from Concordia, AWS Certified AI Practitioner.
               </p>
             </header>
             <div className="xp">
@@ -449,7 +447,7 @@ export default function Portfolio() {
               <span>shafiqimtiaz@gmail.com</span>
             </a>
             <div className="cta">
-              <a className="btn p" href={RESUME} target="_blank" rel="noreferrer">
+              <a className="btn p" href={RESUME} download>
                 Download résumé
               </a>
               <a
