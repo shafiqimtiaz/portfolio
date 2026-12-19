@@ -56,10 +56,35 @@ test('collectKnowledge gathers public repositories and skips forks', async () =>
   assert.doesNotMatch(knowledge, /Public web pages/);
 });
 
-test('collectKnowledge returns nothing when every source is unreachable', async () => {
+const repoList = [
+  { name: 'a', full_name: 'shafiqimtiaz/a', html_url: 'https://github.com/shafiqimtiaz/a' },
+];
+
+test('collectKnowledge fails when GitHub is unreachable', async () => {
   const fetchImpl = async () => {
     throw new Error('offline');
   };
 
-  assert.equal(await collectKnowledge({ fetchImpl, log: silent }), '');
+  await assert.rejects(collectKnowledge({ fetchImpl, log: silent }), /offline/);
+});
+
+test('collectKnowledge fails and suggests GITHUB_TOKEN when GitHub rate-limits the list', async () => {
+  const fetchImpl = async () => respond('', 403);
+
+  await assert.rejects(collectKnowledge({ fetchImpl, log: silent }), /403.*GITHUB_TOKEN/);
+});
+
+test('collectKnowledge fails when a README is refused', async () => {
+  const fetchImpl = async (url) => (url.includes('/users/') ? respond(repoList) : respond('', 429));
+
+  await assert.rejects(collectKnowledge({ fetchImpl, log: silent }), /README of shafiqimtiaz\/a/);
+});
+
+test('collectKnowledge accepts a repository without a README', async () => {
+  const fetchImpl = async (url) => (url.includes('/users/') ? respond(repoList) : respond('', 404));
+
+  const knowledge = await collectKnowledge({ fetchImpl, log: silent });
+
+  assert.match(knowledge, /### a\n/);
+  assert.doesNotMatch(knowledge, /README:/);
 });
