@@ -3,29 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 
 const chapters = [
-  { id: 'top', label: 'Shafiq Imtiaz' },
+  { id: 'film', label: 'Demo' },
   { id: 's1', label: 'The problem' },
   { id: 's2', label: 'Agents' },
   { id: 's3', label: 'Result' },
 ];
 
 const links = [
-  ['#s1', 'What I did'],
   ['#do', 'What I do'],
   ['#am', 'Who I am'],
   ['#contact', 'Contact'],
-];
-
-const heroStats = [
-  { to: 99, suf: '%', text: '99%', label: 'less setup time', color: 'var(--acc)' },
-  {
-    to: 50000,
-    suf: '+',
-    text: '50,000+',
-    label: 'integrations reviewed by AI',
-    color: 'var(--peach)',
-  },
-  { text: '−50%', label: 'manual review time', color: 'var(--sky)' },
 ];
 
 const does = [
@@ -165,8 +152,10 @@ export default function Portfolio() {
   const menuRef = useRef(null);
   const lenisRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [demo, setDemo] = useState(false);
 
   useEffect(() => {
+    if (!demo) return undefined;
     let ff = null;
     let stopCount = null;
     let cancelled = false;
@@ -186,13 +175,14 @@ export default function Portfolio() {
         canvasRef.current.style.display = 'none';
       }
       stopCount = initCountUp(rootRef.current);
+      storyRef.current.scrollIntoView();
     });
     return () => {
       cancelled = true;
       if (stopCount) stopCount();
       if (ff) ff.destroy();
     };
-  }, []);
+  }, [demo]);
 
   useEffect(() => {
     const lenis = lenisRef.current;
@@ -210,8 +200,8 @@ export default function Portfolio() {
 
   return (
     <div className="ff" ref={rootRef}>
-      <canvas id="gl" ref={canvasRef} aria-hidden="true" />
-      <div className="vig" aria-hidden="true" />
+      {demo && <canvas id="gl" ref={canvasRef} aria-hidden="true" />}
+      {demo && <div className="vig" aria-hidden="true" />}
       <header className="nav">
         <a className="brand" href="#top">
           <b>SI</b>Shafiq Imtiaz
@@ -251,134 +241,134 @@ export default function Portfolio() {
         <p>shafiqimtiaz@gmail.com</p>
       </div>
 
-      <nav className="idx" aria-label="Case study chapters" ref={indexRef}>
-        {chapters.map((c, i) => (
-          <a key={c.id} href={`#${c.id}`} data-i={i}>
-            <span>{c.label}</span>
-            <i />
-          </a>
-        ))}
-      </nav>
+      {demo && (
+        <nav className="idx" aria-label="Demo chapters" ref={indexRef}>
+          {chapters.map((c, i) => (
+            <a key={c.id} href={`#${c.id}`} data-i={i}>
+              <span>{c.label}</span>
+              <i />
+            </a>
+          ))}
+        </nav>
+      )}
 
       <main>
-        <section className="story" ref={storyRef}>
-          <div className="hero" id="top" data-s="0">
-            <h1>Shafiq Imtiaz, AI engineer in Toronto</h1>
-            <div className="row">
-              <div>
-                <div className="role">
-                  AI engineer · Principal Software Engineer at Flexspring · Toronto
-                </div>
-                <p>
-                  I build agent systems that do weeks of expert work in hours, and the guardrails
-                  that make them safe in production.{' '}
-                  <span>
-                    Most recently an agentic integration builder: two weeks of integration setup,
-                    now two hours.
-                  </span>
-                </p>
-              </div>
-              <div className="scroll">scroll</div>
-            </div>
-            <div className="hfoot">
-              <div className="hstats">
-                {heroStats.map((s) => (
-                  <div key={s.label}>
-                    <b
-                      {...(s.to != null ? { 'data-to': s.to, 'data-suf': s.suf } : {})}
-                      style={{ color: s.color }}
-                    >
-                      {s.text}
-                    </b>
-                    <small>{s.label}</small>
-                  </div>
-                ))}
-              </div>
-              <div className="cta">
-                <a className="btn p" href={RESUME} target="_blank" rel="noreferrer">
-                  Résumé
-                </a>
-                <a className="btn" href="mailto:shafiqimtiaz@gmail.com">
-                  Email me
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="stage r" id="s1" data-s="1">
-            <div className="copy">
-              <div className="k">
-                <b>Agentic Integration Builder</b>
-                <span>01 / the problem</span>
-              </div>
-              <h2>Every integration began with weeks of reading.</h2>
-              <p>
-                Before a client&apos;s HR and payroll systems could talk, specialists worked through
-                a pile of meetings, specs and spreadsheets by hand. About two weeks per integration.
-              </p>
-              <Chips
-                items={[
-                  ['meetings', 'var(--sky)'],
-                  ['spreadsheets', 'var(--acc)'],
-                  ['specs', 'var(--butter)'],
-                  ['notes', 'var(--peach)'],
-                  ['credentials', 'var(--rose)'],
-                ]}
-              />
-              <Stat
-                to={2}
-                suf=" weeks"
-                text="2 weeks"
-                note="of reading per integration, by hand"
-                color="var(--peach)"
-              />
-            </div>
-          </div>
-
-          <div className="stage" id="s2" data-s="2">
-            <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>02 / agentic by design</span>
-              </div>
-              <h2>So I built a team of agents that reads all of it.</h2>
-              <p>
-                It turns everything a client shares into structured requirements. A specialist
-                accepts or rejects each one; then one agent plans, others build the credentials,
-                mappings and process, and the work is checked and repaired before anyone sees it.
-              </p>
-              <Chips
-                items={[
-                  ['specialist decides', 'var(--peach)'],
-                  ['planner', 'var(--acc)'],
-                  ['builders', 'var(--sky)'],
-                  ['checks', 'var(--butter)'],
-                ]}
-              />
-            </div>
-          </div>
-
-          <div className="result" id="s3" data-s="3">
-            <div className="k">
-              <b>Case study</b>
-              <span>03 / result</span>
-            </div>
-            <div className="big">
-              2 weeks
-              <br />→ <em className="grad">2 hours</em>
-            </div>
-            <p>
-              <strong>
-                <span data-to={99} data-suf="%">
-                  99%
-                </span>{' '}
-                less setup time
-              </strong>{' '}
-              per integration, on a platform serving 2,500+ client configurations. Each feature
-              starts on the cheapest model that can build it. I designed it and drive it end to end.
-            </p>
+        <section className="intro" id="top">
+          <h1>Shafiq Imtiaz</h1>
+          <p className="role">AI engineer: production LLM systems, agents, RAG and MCP</p>
+          <p className="lead">
+            Principal Software Engineer at Flexspring in Toronto. I designed the multi-agent system
+            that cut HR integration setup from two weeks to two hours.
+          </p>
+          <div className="cta">
+            <a className="btn p" href={RESUME} download>
+              Download résumé
+            </a>
+            <button
+              className="btn"
+              type="button"
+              onClick={() => (demo ? storyRef.current.scrollIntoView() : setDemo(true))}
+            >
+              Watch demo
+            </button>
+            <a className="btn" href="#do">
+              See the work
+            </a>
           </div>
         </section>
+
+        {demo && (
+          <section className="story" ref={storyRef}>
+            <div className="stage" id="film" data-s="0">
+              <div className="copy">
+                <div className="k">
+                  <b>Demo</b>
+                  <span>the agentic integration builder</span>
+                </div>
+                <h2>Scroll to see how it works.</h2>
+                <a className="skip" href="#do">
+                  Skip to the work
+                </a>
+              </div>
+            </div>
+
+            <div className="stage r" id="s1" data-s="1">
+              <div className="copy">
+                <div className="k">
+                  <b>Agentic Integration Builder</b>
+                  <span>the problem</span>
+                </div>
+                <h2>Every integration began with weeks of reading.</h2>
+                <p>
+                  Before a client&apos;s HR and payroll systems could talk, specialists worked
+                  through a pile of meetings, specs and spreadsheets by hand. About two weeks per
+                  integration.
+                </p>
+                <Chips
+                  items={[
+                    ['meetings', 'var(--sky)'],
+                    ['spreadsheets', 'var(--acc)'],
+                    ['specs', 'var(--butter)'],
+                    ['notes', 'var(--peach)'],
+                    ['credentials', 'var(--rose)'],
+                  ]}
+                />
+                <Stat
+                  to={2}
+                  suf=" weeks"
+                  text="2 weeks"
+                  note="of reading per integration, by hand"
+                  color="var(--peach)"
+                />
+              </div>
+            </div>
+
+            <div className="stage" id="s2" data-s="2">
+              <div className="copy">
+                <div className="k">
+                  <b>Case study</b>
+                  <span>agentic by design</span>
+                </div>
+                <h2>So I built a team of agents that reads all of it.</h2>
+                <p>
+                  It turns everything a client shares into structured requirements. A specialist
+                  accepts or rejects each one; then one agent plans, others build the credentials,
+                  mappings and process, and the work is checked and repaired before anyone sees it.
+                </p>
+                <Chips
+                  items={[
+                    ['specialist decides', 'var(--peach)'],
+                    ['planner', 'var(--acc)'],
+                    ['builders', 'var(--sky)'],
+                    ['checks', 'var(--butter)'],
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="result" id="s3" data-s="3">
+              <div className="k">
+                <b>Case study</b>
+                <span>result</span>
+              </div>
+              <div className="big">
+                2 weeks
+                <br />→ <em className="grad">2 hours</em>
+              </div>
+              <p>
+                <strong>
+                  <span data-to={99} data-suf="%">
+                    99%
+                  </span>{' '}
+                  less setup time
+                </strong>{' '}
+                per integration, on a platform serving 2,500+ client configurations. Each feature
+                starts on the cheapest model that can build it. I designed it and drive it end to
+                end.
+              </p>
+            </div>
+          </section>
+        )}
 
         <div className="solid" ref={solidRef}>
           <section className="sec wrap" id="do">

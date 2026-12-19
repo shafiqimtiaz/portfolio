@@ -21,7 +21,7 @@ npm run preview    # Preview production build locally
 
 **Key Files**:
 
-- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The whole one-page site: hero, What I did (case study film), What I do, Who I am (experience and side projects), Contact
+- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The whole one-page site: hero (name, role, Download résumé, Watch demo), the case study film (mounted only after Watch demo), What I do, Who I am (experience and side projects), Contact
 - [src/lib/story.js](src/lib/story.js) - Scroll-driven three.js particle film (one shape per `[data-s]` chapter) and number count-up; lazy-loaded
 - [src/styles/portfolio.css](src/styles/portfolio.css) - Page styles: pastel palette led by brand green `#a8e6a1`, Bricolage Grotesque + JetBrains Mono
 - [src/components/AssistantChat.jsx](src/components/AssistantChat.jsx) - AI assistant widget backed by [worker/assistant.js](worker/assistant.js) (Cloudflare Worker, `wrangler.jsonc`; `npm run deploy`)
