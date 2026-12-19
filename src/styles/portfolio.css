@@ -252,94 +252,52 @@ main {
   position: relative;
   z-index: 10;
 }
-.hero {
+.intro {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 clamp(20px, 4vw, 48px) 10vh;
-  pointer-events: none;
+  justify-content: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 96px clamp(20px, 4vw, 48px) 64px;
 }
-.hero h1 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.hero .row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  align-items: end;
-  pointer-events: auto;
-}
-.hero .role {
-  font:
-    13px 'JetBrains Mono',
-    monospace;
-  color: var(--acc);
-  margin-bottom: 14px;
-}
-.hero p {
+.intro h1 {
   margin: 0;
-  font-size: clamp(19px, 1.7vw, 24px);
-  line-height: 1.4;
-  max-width: 34ch;
-  color: var(--fg);
-}
-.hero p span {
-  color: var(--mut);
-}
-.scroll {
-  font:
-    12px 'JetBrains Mono',
-    monospace;
-  color: var(--mut);
-}
-.hstats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 0;
-  margin-top: 28px;
-  pointer-events: auto;
-  width: max-content;
-  max-width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(14, 17, 15, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.hstats div {
-  padding: 14px 20px;
-}
-.hstats div + div {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-.hstats b {
-  display: block;
-  font:
-    500 26px/1 'JetBrains Mono',
-    monospace;
+  font-size: clamp(52px, 9vw, 132px);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: -0.04em;
 }
-.hstats small {
-  font-size: 12px;
-  color: var(--mut);
+.intro .role {
+  margin: 24px 0 0;
+  font:
+    clamp(14px, 1.4vw, 18px) 'JetBrains Mono',
+    monospace;
+  color: var(--acc);
+}
+.intro .lead {
+  margin: 20px 0 0;
+  max-width: 40ch;
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.4;
+}
+.intro .cta {
+  margin-top: 36px;
+}
+button.btn {
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.skip {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--acc);
+  pointer-events: auto;
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .hstats {
-    display: none;
-  }
-  .hero .role {
-    display: none;
-  }
-  .hero p {
-    font-size: 16px;
-    max-width: 46ch;
-  }
   .stage,
   .stage.r {
     min-height: 110svh;
@@ -656,22 +614,6 @@ main {
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
-.hfoot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  margin-top: 28px;
-  pointer-events: auto;
-}
-.hfoot .hstats,
-.hfoot .cta {
-  margin-top: 0;
-}
-.hero .btn {
-  min-height: 44px;
-  padding: 0 20px;
-}
 .xp {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -815,12 +757,6 @@ main {
   .chips {
     margin-top: 10px;
   }
-  .hero {
-    padding-bottom: 88px;
-  }
-  .hero p {
-    font-size: 18px;
-  }
   .sec {
     padding-top: 88px;
   }
@@ -833,26 +769,12 @@ main {
   .mail {
     padding: 8px 0 12px;
   }
-  .hstats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-  }
-  .hstats div {
-    padding: 12px;
-  }
-  .hstats b {
-    font-size: 21px;
-  }
   .idx,
   .nav nav {
     display: none;
   }
-  .hero .row,
   .sec > header {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .hero .scroll {
-    display: none;
   }
   .sec header p {
     justify-self: start;
@@ -879,10 +801,5 @@ main {
   }
   .duo {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 900px) and (max-height: 760px) {
-  .hero p span {
-    display: none;
   }
 }
