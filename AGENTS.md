@@ -17,11 +17,11 @@ Single-page site. `src/pages/Portfolio.jsx` holds all sections; `src/lib/story.j
 
 #### Update page copy and metrics
 
-Edit `src/pages/Portfolio.jsx` (case study chapters, `heroStats`, `does`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
+Edit `src/pages/Portfolio.jsx` (case study chapters, `heroStats`, `work`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
 
 #### Update the particle film
 
-Each chapter in `Portfolio.jsx` carries `data-s="<n>"`; `build()` in `src/lib/story.js` returns one shape per chapter in the same order.
+Each chapter in `Portfolio.jsx` carries `data-s="<n>"`; `build()` in `src/lib/story.js` returns one shape per chapter in the same order. `OFF`, `LIFT` and `SIZE` next to it place each shape, and `near(n)` in `frame()` names chapters by number, so update them when you add or remove one. Chapter 1 explains what Flexspring and an integration are; write every later line for a reader who knows only that.
 
 #### Update Resume
 
@@ -40,7 +40,7 @@ Replace `public/docs/developer-avatar.jpg`.
 
 - Page styles live in `src/styles/portfolio.css`; tokens are the `:root` variables at its top: near-black, brand green `--acc`, and the pastels `--peach`, `--butter`, `--sky`, `--rose`, which are also the particle colours.
 - Bricolage Grotesque throughout, heavy and tight for headings. JetBrains Mono is only for the assistant's small labels.
-- The hero name is drawn by the particles, sized to the empty `.area` above the pitch. Upright screens (any width) use the stacked layout, so check 980×1860 as well as 390×780 and 1440×900.
+- The hero name is drawn by the particles at natural proportions, fitted to the empty `.area` above the pitch. Keep it modest (about 60% of the width): Shafiq found the full-screen version too big. Upright screens (any width) use the stacked layout, so check 980×1860 as well as 390×780 and 1440×900.
 - Every animation has a `prefers-reduced-motion` fallback.
 
 ### Notes

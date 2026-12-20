@@ -5,22 +5,41 @@ const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 const ROLE_MS = 3200;
 const roles = [
   'AI engineer',
-  'Full stack developer',
   'Principal Software Engineer',
+  'Full stack developer',
   'Solutions architect',
 ];
 
 const heroStats = [
-  { to: 99, suf: '%', text: '99%', label: 'less setup time', color: 'var(--acc)' },
-  { to: 50000, suf: '+', text: '50,000+', label: 'integrations reviewed', color: 'var(--peach)' },
-  { text: '−50%', label: 'manual review time', color: 'var(--sky)' },
+  {
+    to: 2500,
+    suf: '+',
+    text: '2,500+',
+    label: 'client configurations on the platform',
+    color: 'var(--acc)',
+  },
+  {
+    to: 50000,
+    suf: '+',
+    text: '50,000+',
+    label: 'connections checked by my AI reviewer',
+    color: 'var(--peach)',
+  },
+  {
+    to: 50,
+    suf: '%',
+    text: '50%',
+    label: 'less manual review with AI suggestions',
+    color: 'var(--sky)',
+  },
 ];
 
 const chapters = [
   { id: 'top', label: 'Shafiq Imtiaz' },
-  { id: 's1', label: 'The problem' },
-  { id: 's2', label: 'Agents' },
-  { id: 's3', label: 'Result' },
+  { id: 's1', label: 'Flexspring' },
+  { id: 's2', label: 'The problem' },
+  { id: 's3', label: 'The agents' },
+  { id: 's4', label: 'The result' },
 ];
 
 const links = [
@@ -33,31 +52,31 @@ const links = [
 const work = [
   {
     title: 'AI integration review',
-    text: 'Reviews every integration on Amazon Bedrock with reviewer personas, and blocks sensitive data before it reaches the model.',
+    text: 'AI reviewers check each integration from several points of view, and sensitive data is blocked before it reaches the model. Runs on Amazon Bedrock.',
     stat: '50,000+',
     note: 'integrations reviewed',
   },
   {
     title: 'AI field recommendations',
-    text: 'Embeddings and reranking suggest data mappings, with a model fallback and caching. Confidence threshold raised from 0.55 to 0.80.',
-    stat: '−50%',
-    note: 'manual review time',
+    text: 'Suggests which field in one system matches which field in the other, so people check less by hand. Uses embeddings and reranking.',
+    stat: '50%',
+    note: 'less manual review time',
   },
   {
     title: 'Claude Code team plugin',
-    text: 'Shared agents, an MCP server for staging logs, and skills for PR review and testing.',
+    text: 'A shared kit for the team’s AI coding assistant: ready-made agents, pull request review, testing and access to staging logs.',
     stat: 'days → hours',
     note: 'to set up a new agent',
   },
   {
     title: 'Data migration platform',
-    text: 'Node.js, PostgreSQL and S3 with a durable job queue. AI auto-mapping runs behind a kill-switch, with masking and prompt-injection tests.',
-    stat: 'MVP → prod',
-    note: 'built end to end',
+    text: 'Moves client data between systems. AI matches the fields and can be switched off at any time, and sensitive values are masked. Node.js, PostgreSQL and S3.',
+    stat: 'End to end',
+    note: 'from first version to production',
   },
   {
     title: 'One-command dev stack',
-    text: 'The whole platform running locally from one command, with a terminal UI and saved profiles.',
+    text: 'Starts the whole platform on a developer’s computer with one command, with a terminal UI and saved profiles.',
     stat: '1 command',
     note: 'used by the whole team',
   },
@@ -107,8 +126,8 @@ const projects = [
   {
     title: 'herdr-omarchy',
     stack: 'Herdr layout, open source',
-    head: 'The Omarchy desktop, built for coding agents.',
-    text: 'Every agent’s status, AI quota and Git changes on one screen, in Omarchy’s themes and keys.',
+    head: 'One screen for all your AI coding agents.',
+    text: 'Shows each agent’s status, AI quota and Git changes. A layout for Herdr in the style of the Omarchy desktop.',
     ms: [
       ['33', 'GitHub stars'],
       ['13', 'forks'],
@@ -123,7 +142,7 @@ const experience = [
     when: '2026 to now',
     title: 'Principal Software Engineer',
     where: 'Flexspring, Toronto',
-    text: 'Agentic integration builder, data migration platform, team AI tooling. Mentor interns and new developers.',
+    text: 'The AI agents that build integrations, the data migration platform and the team’s AI tools. I mentor interns and new developers.',
   },
   {
     when: '2024 to 2026',
@@ -154,15 +173,6 @@ function Chips({ items }) {
           {label}
         </span>
       ))}
-    </div>
-  );
-}
-
-function Stat({ to, suf = '', text, note, color }) {
-  return (
-    <div className="stat" style={color ? { '--c': color } : undefined}>
-      <b {...(to != null ? { 'data-to': to, 'data-suf': suf } : {})}>{text}</b>
-      <small>{note}</small>
     </div>
   );
 }
@@ -270,7 +280,7 @@ export default function Portfolio() {
         <p>shafiqimtiaz@gmail.com</p>
       </div>
 
-      <nav className="idx" aria-label="Demo chapters" ref={indexRef}>
+      <nav className="idx" aria-label="Case study chapters" ref={indexRef}>
         {chapters.map((c, i) => (
           <a key={c.id} href={`#${c.id}`} data-i={i}>
             <span>{c.label}</span>
@@ -285,89 +295,88 @@ export default function Portfolio() {
             <h1>Shafiq Imtiaz</h1>
             <div className="area" ref={areaRef} />
             <div className="pitch">
-              <div>
-                <p className="role">
-                  <span className="sr">{roles.join(', ')}</span>
-                  <span className="roll" aria-hidden="true" key={role}>
-                    {roles[role]}
-                  </span>
-                </p>
-                <p className="lead">
-                  At Flexspring in Toronto, I designed the team of AI agents that cut HR integration
-                  setup from two weeks to two hours.
-                </p>
+              <p className="role">
+                <span className="sr">{roles.join(', ')}</span>
+                <span className="roll" aria-hidden="true" key={role}>
+                  {roles[role]}
+                </span>
+              </p>
+              <p className="lead">
+                I build AI agents at Flexspring in Toronto. We connect companies’ HR and payroll
+                software, and my agents cut the setup of each new connection from{' '}
+                <strong>two weeks to two hours</strong>.
+              </p>
+              <div className="cta">
+                <a className="btn p" href={RESUME} download>
+                  Download résumé
+                </a>
+                <a className="btn" href="#work">
+                  See my work
+                </a>
               </div>
-              <div>
-                <div className="hstats">
-                  {heroStats.map((h) => (
-                    <div key={h.label}>
-                      <b
-                        {...(h.to ? { 'data-to': h.to, 'data-suf': h.suf } : {})}
-                        style={{ color: h.color }}
-                      >
-                        {h.text}
-                      </b>
-                      <small>{h.label}</small>
-                    </div>
-                  ))}
-                </div>
-                <div className="cta">
-                  <a className="btn p" href={RESUME} download>
-                    Download résumé
-                  </a>
-                  <a className="btn" href="#s1">
-                    Watch demo
-                  </a>
-                </div>
+              <div className="hstats">
+                {heroStats.map((h) => (
+                  <div key={h.label}>
+                    <b data-to={h.to} data-suf={h.suf} style={{ color: h.color }}>
+                      {h.text}
+                    </b>
+                    <small>{h.label}</small>
+                  </div>
+                ))}
               </div>
+              <a className="next" href="#s1">
+                See how two weeks became two hours ↓
+              </a>
             </div>
           </div>
 
-          <div className="stage r" id="s1" data-s="1">
+          <div className="stage" id="s1" data-s="1">
             <div className="copy">
-              <div className="k">
-                <b>Agentic Integration Builder</b>
-                <span>the problem</span>
-              </div>
-              <h2>Every integration began with weeks of reading.</h2>
+              <h2>Flexspring connects companies’ HR and payroll software.</h2>
               <p>
-                Before a client&apos;s HR and payroll systems could talk, specialists worked through
-                a pile of meetings, specs and spreadsheets by hand. About two weeks per integration.
+                When someone joins or gets a raise, the HR system knows first and payroll has to
+                catch up. The link that carries the change across is called an integration.
+              </p>
+              <Chips
+                items={[
+                  ['HR system', 'var(--sky)'],
+                  ['integration', 'var(--acc)'],
+                  ['payroll', 'var(--peach)'],
+                ]}
+              />
+            </div>
+          </div>
+
+          <div className="stage r" id="s2" data-s="2">
+            <div className="copy">
+              <h2>Each one took two weeks to set up.</h2>
+              <p>
+                What the client needed was spread across meetings, documents and spreadsheets.
+                Specialists worked through all of it by hand before the two systems could talk.
               </p>
               <Chips
                 items={[
                   ['meetings', 'var(--sky)'],
                   ['spreadsheets', 'var(--acc)'],
-                  ['specs', 'var(--butter)'],
+                  ['specifications', 'var(--butter)'],
                   ['notes', 'var(--peach)'],
-                  ['credentials', 'var(--rose)'],
+                  ['logins', 'var(--rose)'],
                 ]}
-              />
-              <Stat
-                to={2}
-                suf=" weeks"
-                text="2 weeks"
-                note="of reading per integration, by hand"
-                color="var(--peach)"
               />
             </div>
           </div>
 
-          <div className="stage" id="s2" data-s="2">
+          <div className="stage" id="s3" data-s="3">
             <div className="copy">
-              <div className="k">
-                <b>Case study</b>
-                <span>agentic by design</span>
-              </div>
-              <h2>So I built a team of agents that reads all of it.</h2>
+              <h2>I designed a team of AI agents to do it.</h2>
               <p>
-                It turns everything a client shares into structured requirements. A specialist
-                accepts or rejects each one; then one agent plans, others build the credentials,
-                mappings and process, and the work is checked and repaired before anyone sees it.
+                They read everything the client shares and list what the integration has to do. A
+                specialist approves or rejects each point. One agent then plans the work, others
+                build it, and the result is checked and repaired before anyone sees it.
               </p>
               <Chips
                 items={[
-                  ['specialist decides', 'var(--peach)'],
+                  ['specialist approves', 'var(--peach)'],
                   ['planner', 'var(--acc)'],
                   ['builders', 'var(--sky)'],
                   ['checks', 'var(--butter)'],
@@ -376,24 +385,21 @@ export default function Portfolio() {
             </div>
           </div>
 
-          <div className="result" id="s3" data-s="3">
-            <div className="k">
-              <b>Case study</b>
-              <span>result</span>
-            </div>
-            <div className="big">
+          <div className="result" id="s4" data-s="4">
+            <h2 className="big">
               2 weeks
               <br />→ <em className="grad">2 hours</em>
-            </div>
+            </h2>
             <p>
               <strong>
                 <span data-to={99} data-suf="%">
                   99%
                 </span>{' '}
-                less setup time
+                less time
               </strong>{' '}
-              per integration, on a platform serving 2,500+ client configurations. Each feature
-              starts on the cheapest model that can build it. I designed it and drive it end to end.
+              to set up each integration. Specialists still approve what gets built, and every
+              feature starts on the cheapest AI model that can handle it. I designed the system and
+              drive the project end to end.
             </p>
           </div>
         </section>
@@ -402,31 +408,37 @@ export default function Portfolio() {
           <section className="sec wrap" id="work">
             <header>
               <h2>Work</h2>
-              <p>Production AI at Flexspring, where client HR and payroll systems connect.</p>
+              <p>
+                What I have built at Flexspring. An integration is the link between two systems,
+                such as HR and payroll.
+              </p>
             </header>
             <div className="work">
               <article className="feat">
                 <p className="name">Agentic integration builder</p>
-                <h3>A team of agents that sets up a client integration in two hours.</h3>
+                <h3>AI agents that set up an HR integration in two hours instead of two weeks.</h3>
                 <ul>
                   <li>
-                    Reads every document a client shares and turns it into requirements a specialist
-                    approves.
+                    Read every document a client shares and list what the integration must do. A
+                    specialist approves each point.
                   </li>
-                  <li>Builds the credentials, lookups, mapping tables and integration process.</li>
-                  <li>Starts each feature on the cheapest model that can build it.</li>
+                  <li>
+                    Build the integration, including logins and the tables that match fields between
+                    systems.
+                  </li>
+                  <li>Start each feature on the cheapest AI model that can build it.</li>
                 </ul>
                 <div className="ms">
                   <div>
-                    <b>2 wks → 2 hrs</b>
-                    <small>setup per integration</small>
+                    <b>99%</b>
+                    <small>less setup time</small>
                   </div>
                   <div>
                     <b>2,500+</b>
                     <small>client configurations</small>
                   </div>
                   <a className="btn" href="#s1">
-                    Watch demo
+                    See how it works
                   </a>
                 </div>
               </article>
@@ -448,9 +460,7 @@ export default function Portfolio() {
           <section className="sec wrap" id="experience">
             <header>
               <h2>Experience</h2>
-              <p>
-                Shipping software since 2019. Three roles at Flexspring, from intern to principal.
-              </p>
+              <p>From intern to Principal Software Engineer at Flexspring in three years.</p>
             </header>
             <div className="about">
               <ol className="xp">
@@ -474,7 +484,10 @@ export default function Portfolio() {
                 ))}
                 <div>
                   <dt>Education</dt>
-                  <dd>MEng Software Engineering, Concordia. BSc EEE, IUT.</dd>
+                  <dd>
+                    MEng Software Engineering, Concordia University, 2022 to 2024. BSc Electrical
+                    and Electronics Engineering, Islamic University of Technology, Bangladesh.
+                  </dd>
                 </div>
                 <div>
                   <dt>Certified</dt>
@@ -546,7 +559,6 @@ export default function Portfolio() {
             </div>
             <div className="foot">
               <span>© 2026 Shafiq Imtiaz, Toronto</span>
-              <span>AWS Certified AI Practitioner</span>
             </div>
           </section>
         </div>

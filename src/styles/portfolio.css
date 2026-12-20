@@ -1,5 +1,5 @@
 /* Portfolio page. Near-black with the particle film's five pastels; Bricolage Grotesque
-   throughout, JetBrains Mono for small labels. */
+   throughout. */
 
 :root {
   --bg: #090b0a;
@@ -52,11 +52,6 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-.mono {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Navigation */
 .nav {
   position: fixed;
@@ -81,6 +76,12 @@ html.lenis body {
 .nav nav {
   display: flex;
   gap: 32px;
+  margin-left: auto;
+}
+.nav .pill {
+  padding: 0 18px;
+  border: 1.5px solid var(--fg);
+  border-radius: 999px;
 }
 .nav nav a {
   display: inline-flex;
@@ -137,7 +138,8 @@ main {
   z-index: 10;
 }
 
-/* Hero: the particles write the name in .area, the pitch sits under it */
+/* Hero: the particles write the name in .area, the pitch sits under it.
+   .area's shape decides one line (wide) or two (tall); see sampleName() in story.js. */
 .story {
   position: relative;
 }
@@ -145,9 +147,10 @@ main {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: clamp(20px, 3.5svh, 56px);
+  justify-content: center;
+  gap: 28px;
   min-height: 100svh;
-  padding: calc(64px + clamp(24px, 4svh, 64px)) var(--gut) clamp(32px, 5svh, 56px);
+  padding: 88px var(--gut) 40px;
 }
 .intro h1 {
   position: absolute;
@@ -164,19 +167,12 @@ main {
   width: auto;
   height: auto;
   clip-path: none;
-  font: 800 clamp(60px, 15vw, 220px) / 0.9 var(--display);
+  font: 800 clamp(44px, 9vw, 150px) / 0.95 var(--display);
   letter-spacing: -0.05em;
 }
 .area {
-  flex: 1;
-  min-height: 180px;
-}
-.pitch {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: end;
-  justify-content: start;
-  gap: 28px clamp(48px, 7vw, 128px);
+  width: min(62vw, 1040px);
+  aspect-ratio: 7.2;
 }
 .intro .role {
   overflow: hidden;
@@ -194,17 +190,26 @@ main {
   }
 }
 .intro .lead {
-  max-width: 40ch;
-  margin-top: 10px;
+  max-width: 52ch;
+  margin-top: 12px;
   color: #c9cac3;
-  font-size: clamp(18px, 1.4vw, 23px);
-  line-height: 1.45;
+  font-size: clamp(18px, 1.95vw, 30px);
+  line-height: 1.4;
+}
+.intro .lead strong {
+  color: var(--acc);
+  font-weight: 700;
+}
+.intro .cta {
+  margin-top: 28px;
 }
 .hstats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px clamp(20px, 2.6vw, 44px);
-  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px clamp(14px, 3vw, 48px);
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
 }
 .hstats b {
   display: block;
@@ -214,9 +219,23 @@ main {
 }
 .hstats small {
   display: block;
+  max-width: 24ch;
   margin-top: 6px;
   color: var(--mut);
-  font-size: 15px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.next {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  font-weight: 700;
+  text-decoration: underline 2px var(--acc);
+  text-underline-offset: 6px;
+}
+.next:hover {
+  color: var(--acc);
 }
 .sr {
   position: absolute;
@@ -337,6 +356,7 @@ main {
   gap: 14px;
   margin: 0;
   padding-left: 1.1em;
+  list-style: disc;
 }
 .feat li::marker {
   color: var(--fg);
@@ -522,26 +542,42 @@ main {
 /* Upright or narrow screens: stack the pitch and keep clear of the assistant button */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .intro {
-    padding-bottom: 96px;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 84px var(--gut) 80px;
   }
-  .pitch {
-    grid-template-columns: minmax(0, 1fr);
+  .area {
+    width: clamp(272px, 56vw, 620px);
+    aspect-ratio: 1.8;
   }
   .intro .role {
-    font-size: clamp(26px, 7.4vw, 76px);
+    font-size: clamp(26px, 6vw, 60px);
   }
   .intro .lead {
-    font-size: clamp(18px, 2.5vw, 28px);
+    font-size: clamp(18px, 3.3vw, 32px);
+  }
+  .intro .cta {
+    margin-top: 20px;
+  }
+  .hstats {
+    margin-top: 24px;
+    padding-top: 18px;
   }
   .hstats b {
-    font-size: clamp(26px, 5vw, 52px);
+    font-size: clamp(25px, 5vw, 52px);
   }
   .hstats small {
-    font-size: clamp(14px, 1.8vw, 18px);
+    font-size: clamp(14px, 1.9vw, 20px);
+  }
+  .next {
+    margin-top: 10px;
   }
 }
 @media (max-width: 900px) {
   .nav nav {
+    margin-right: 8px;
+  }
+  .nav nav a:not(.pill) {
     display: none;
   }
   .menu-btn {
@@ -565,19 +601,6 @@ main {
   }
 }
 @media (max-width: 560px) {
-  .hstats {
-    display: grid;
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .hstats b {
-    font-size: 25px;
-  }
-  .hstats small {
-    max-width: 12ch;
-    line-height: 1.25;
-  }
   .xp li {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
@@ -595,7 +618,14 @@ main {
   }
 }
 
-/* Demo film */
+/* Chapter markers need a margin of their own beside the shapes. */
+@media (max-width: 1200px) {
+  .ff .idx {
+    display: none;
+  }
+}
+
+/* Case study film */
 #gl {
   position: fixed;
   inset: 0;
@@ -656,14 +686,8 @@ main {
   background: var(--acc);
 }
 
-.skip {
-  display: inline-block;
-  margin-top: 16px;
-  color: var(--acc);
-  pointer-events: auto;
-}
 .stage {
-  min-height: 88svh;
+  min-height: 80svh;
   display: flex;
   align-items: center;
   padding: 0 clamp(20px, 4vw, 48px);
@@ -673,27 +697,15 @@ main {
   padding-right: clamp(150px, 12vw, 200px);
 }
 .copy {
-  max-width: 420px;
-}
-.k {
-  display: flex;
-  gap: 14px;
-  font:
-    12px 'Bricolage Grotesque',
-    sans-serif;
-  color: var(--mut);
-}
-.k b {
-  color: var(--acc);
-  font-weight: 500;
+  max-width: min(460px, 36vw);
 }
 .stage h2 {
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(28px, 2.9vw, 44px);
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  margin: 14px 0 14px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
 }
 .stage p {
   color: #b4b5ae;
@@ -708,34 +720,13 @@ main {
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.stat {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-.stat b {
-  white-space: nowrap;
-  font:
-    500 34px/1 'Bricolage Grotesque',
-    sans-serif;
-  letter-spacing: -0.04em;
-  color: var(--c, var(--acc));
-}
-.stat small {
-  font-size: 14px;
-  color: var(--mut);
-  line-height: 1.35;
-}
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
   margin-top: 14px;
   font:
-    12px 'Bricolage Grotesque',
+    15px 'Bricolage Grotesque',
     sans-serif;
   color: #c7c8c1;
 }
@@ -750,7 +741,7 @@ main {
   border-radius: 50%;
 }
 .result {
-  min-height: 92svh;
+  min-height: 80svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -762,7 +753,7 @@ main {
     800 clamp(72px, 10vw, 170px)/0.85 'Bricolage Grotesque',
     sans-serif;
   letter-spacing: -0.02em;
-  margin: 18px 0 18px;
+  margin: 0 0 18px;
 }
 .grad {
   background: linear-gradient(90deg, var(--acc), var(--butter), var(--peach), var(--acc));
@@ -809,13 +800,6 @@ main {
   .chips {
     display: none;
   }
-  .stat {
-    margin-top: 8px;
-    padding-top: 8px;
-  }
-  .stat b {
-    font-size: 22px;
-  }
 }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .idx {
@@ -847,4 +831,47 @@ main {
     min-height: 100svh;
     padding: 80px var(--gut) 96px;
   }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .intro {
+    gap: 32px;
+    min-height: 0;
+    padding: 144px var(--gut) 56px;
+  }
+  .intro .cta {
+    margin-top: 36px;
+  }
+  .hstats {
+    margin-top: 64px;
+    padding-top: 28px;
+  }
+  .next {
+    margin-top: 28px;
+    font-size: 22px;
+  }
+  .stage,
+  .stage.r,
+  .result {
+    min-height: 78svh;
+    padding-bottom: 40px;
+  }
+  .stage .copy {
+    max-width: none;
+    padding: 28px;
+  }
+  /* The context card sits above its diagram, so it shows on the first screen. */
+  #s1 {
+    align-items: flex-start;
+    min-height: 34svh;
+    padding-top: 40px;
+  }
+}
+.flat .area {
+  display: none;
+}
+.flat .stage,
+.flat .stage.r,
+.flat .result {
+  min-height: 0;
+  padding-block: 48px;
 }
