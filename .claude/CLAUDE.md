@@ -21,9 +21,9 @@ npm run preview    # Preview production build locally
 
 **Key Files**:
 
-- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The whole one-page site: hero (name, role, Download résumé, Watch demo), the case study film (mounted only after Watch demo), Work (featured case study and five work cards), Experience (timeline and skills), Side projects, Contact
+- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The whole one-page site: hero (particle name, role, what Shafiq does, Download résumé, See my work), the case study film in four chapters (what Flexspring does, the problem, the agents, the result), Work (featured case study and five work cards), Experience (timeline and skills), Side projects, Contact
 - [src/lib/story.js](src/lib/story.js) - Scroll-driven three.js particle film (one shape per `[data-s]` chapter) and number count-up; lazy-loaded
-- [src/styles/portfolio.css](src/styles/portfolio.css) - Page styles: pastel palette led by brand green `#a8e6a1`, Bricolage Grotesque + JetBrains Mono
+- [src/styles/portfolio.css](src/styles/portfolio.css) - Page styles: pastel palette led by brand green `#a8e6a1`, Bricolage Grotesque
 - [src/components/AssistantChat.jsx](src/components/AssistantChat.jsx) - AI assistant widget backed by [worker/assistant.js](worker/assistant.js) (Cloudflare Worker, `wrangler.jsonc`; `npm run deploy`)
 - [src/data/](src/data/) - Content the assistant answers from (keep in sync with the page and résumé)
 - [src/data/notes.md](src/data/notes.md) - Shafiq's own public notes for the assistant

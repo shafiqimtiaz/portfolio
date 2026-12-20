@@ -7,6 +7,8 @@ export function initStory({ canvas, root, area, solid, index }) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Narrow or upright screens put the shapes above the copy instead of beside it.
   const small = innerWidth < 900 || innerWidth < innerHeight;
+  // Upright but wide: the first chapter's copy sits above its shape.
+  const tall = small && innerWidth >= 700;
   const N = small ? 8000 : 11000;
   const R = Math.random;
   let disposed = false;
@@ -41,6 +43,7 @@ export function initStory({ canvas, root, area, solid, index }) {
     butter: hex('#ead58f'),
     sky: hex('#a9c7ec'),
     rose: hex('#eea3b1'),
+    off: [0, 0, 0], // blending is additive, so black is invisible
   };
   const PAL = [C.sky, C.acc, C.butter, C.peach, C.rose];
   const shape = (fill) => {
@@ -82,32 +85,30 @@ export function initStory({ canvas, root, area, solid, index }) {
     return out.map((o) => [(o[0] - W / 2) * s, -(o[1] - H / 2) * s + yOff]);
   };
 
-  // Samples the name on an even grid, stretched to fill `area`, in world units.
+  // Writes the name at its natural proportions, fitted to `area`, in world units.
+  const NAME = 4200; // the other particles wait unseen until the first chapter
   let nameSize = 0;
   const sampleName = () => {
     const W = area.clientWidth;
     const H = area.clientHeight;
-    const lines = W / H > 2 ? ['SHAFIQ IMTIAZ'] : ['SHAFIQ', 'IMTIAZ'];
+    const lines = W / H > 3 ? ['SHAFIQ IMTIAZ'] : ['SHAFIQ', 'IMTIAZ'];
+    const q = 2; // read at twice the layout size, so small letters keep clean edges
     const c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
+    c.width = W * q;
+    c.height = H * q;
     const x = c.getContext('2d', { willReadFrequently: true });
-    const font = (size) => `800 ${size}px "Bricolage Grotesque", sans-serif`;
-    x.font = font(100);
-    const box = lines.map((l) => x.measureText(l));
+    x.font = '800 100px "Bricolage Grotesque", sans-serif';
+    const wide = Math.max(...lines.map((l) => x.measureText(l).width));
     const cap = x.measureText('H').actualBoundingBoxAscent;
     const line = cap + 24; // leaves room for the tail of the Q
-    const unit = line * lines.length;
-    const size = Math.min(W / Math.max(...box.map((b) => b.width)), H / unit);
-    const stretch = Math.min(H / (unit * size), 2.2);
-    x.font = font(100 * size);
-    x.setTransform(1, 0, 0, stretch, 0, (H - unit * size * stretch) / 2);
-    lines.forEach((l, i) => x.fillText(l, 0, (line * i + cap) * size));
-    const d = x.getImageData(0, 0, W, H).data;
-    const lit = (X, Y) => d[((Y | 0) * W + (X | 0)) * 4 + 3] > 128;
+    const size = Math.min(W / wide, H / (line * lines.length));
+    x.setTransform(size * q, 0, 0, size * q, 0, 0);
+    lines.forEach((l, i) => x.fillText(l, 0, line * i + cap));
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    const lit = (X, Y) => d[(((Y * q) | 0) * c.width + ((X * q) | 0)) * 4 + 3] > 128;
     let ink = 0;
-    for (let Y = 0; Y < H; Y += 2) for (let X = 0; X < W; X += 2) if (lit(X, Y)) ink += 4;
-    const step = Math.sqrt(ink / N);
+    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) if (lit(X, Y)) ink++;
+    const step = Math.sqrt(ink / NAME);
     const k = view().h / innerHeight;
     const left = area.offsetLeft - innerWidth / 2;
     const top = innerHeight / 2 - area.offsetTop;
@@ -115,32 +116,86 @@ export function initStory({ canvas, root, area, solid, index }) {
     for (let Y = step / 2; Y < H; Y += step)
       for (let X = step / 2; X < W; X += step)
         if (lit(X, Y)) {
-          const jx = X + (R() - 0.5) * step * 0.7;
-          const jy = Y + (R() - 0.5) * step * 0.7;
-          points.push([(left + jx) * k, (top - jy) * k, X / W]);
+          const jx = X + (R() - 0.5) * step * 0.5;
+          const jy = Y + (R() - 0.5) * step * 0.5;
+          points.push([(left + jx) * k, (top - jy) * k, Math.min(X / (wide * size), 0.999)]);
         }
     return { points, step: step * k };
   };
 
+  // Where each shape sits (share of the view) and how big its particles are, by chapter.
   let OFF = [];
+  let LIFT = [];
+  let SIZE = [];
+  const GAP = 2.2; // chapter 1: the space the data crosses between the two systems
+  let gap = GAP;
+  const SHRINK = small ? 0.82 : 1; // chapters sit a little smaller above or below their copy
+  let gone = 0; // how far the page has scrolled, in screens, when chapter 1 is centred
+  let named = 0; // how many particles write the name
+  // A random point on the outline of a box.
+  const edge = (bw, bh) => {
+    const side = R() < 0.5 ? -1 : 1;
+    return R() * (bw + bh) < bw
+      ? [(R() - 0.5) * bw, (side * bh) / 2]
+      : [(side * bw) / 2, (R() - 0.5) * bh];
+  };
   const build = () => {
     const { w, h } = view();
     const sh = [];
-    // 0 name, sized to the free space above the pitch
+    // 0 name, fitted to .area
     const name = sampleName();
     // three.js draws a point at tan(fov / 2) of its world size, so undo that here.
-    nameSize = (name.step * 1.6) / Math.tan((camera.fov * Math.PI) / 360);
+    nameSize = (name.step * 1.45) / Math.tan((camera.fov * Math.PI) / 360);
     sh.push(
       shape((i) => {
-        const q = name.points[(i * 7919) % name.points.length];
+        const q = name.points[i % name.points.length];
+        if (i >= name.points.length) return [q[0], q[1], 0, C.off];
         const hue = q[2] * (PAL.length - 1);
         const a = PAL[Math.floor(hue)];
         const b = PAL[Math.min(Math.floor(hue) + 1, PAL.length - 1)];
         const c = a.map((v, k) => v + (b[k] - v) * (hue % 1));
-        return [q[0], q[1], (R() - 0.5) * 0.25, i % 3 === 0 ? C.ink : c];
+        return [q[0], q[1], (R() - 0.5) * 0.06, R() < 0.16 ? C.ink : c];
       })
     );
-    // 1 the pile of documents
+    // 1 an integration: records flow from the HR system to payroll
+    const BW = 2.2;
+    const BH = 2;
+    const fit = small ? 1 : Math.min(1, (w * 0.47) / (GAP + BW * 2));
+    gap = GAP * fit;
+    const words = [sampleText(['HR'], 1.1 / w, 0.42), sampleText(['PAY'], 1.6 / w, 0.42)];
+    const systems = (i) => {
+      const m = i % 10;
+      if (m === 9) {
+        const strand = Math.floor(R() * 5) - 2;
+        const at = ((Math.floor(R() * 6) + R() * 0.55) / 6 + (strand & 1) / 12) % 1;
+        return [(at - 0.5) * GAP, strand * 0.2 + (R() - 0.5) * 0.06, R() < 0.2 ? C.ink : C.acc];
+      }
+      const side = Math.floor(i / 10) % 2; // 0 HR, 1 payroll
+      const cx = ((side ? 1 : -1) * (GAP + BW)) / 2;
+      const hue = side ? C.peach : C.sky;
+      if (m < 4) {
+        const [px, py] = edge(BW, BH);
+        return [cx + px + (R() - 0.5) * 0.065, py + (R() - 0.5) * 0.065, hue];
+      }
+      if (m < 7) {
+        const q = words[side][Math.floor(R() * words[side].length)];
+        return [cx + q[0], q[1], R() < 0.2 ? C.ink : hue];
+      }
+      const y = -0.16 - Math.floor(R() * 3) * 0.29;
+      if (R() < 0.25) {
+        const a = R() * Math.PI * 2;
+        const r = 0.08 * Math.sqrt(R());
+        return [cx - 0.7 + Math.cos(a) * r, y + Math.sin(a) * r, hue];
+      }
+      return [cx - 0.5 + R() * 1.25, y + (R() - 0.5) * 0.05, C.mid];
+    };
+    sh.push(
+      shape((i) => {
+        const [px, py, c] = systems(i);
+        return [px * fit, py * fit, (R() - 0.5) * 0.1, c];
+      })
+    );
+    // 2 the pile of documents
     const D = 42;
     const cards = [...Array(D)].map((_, k) => ({
       t: PAL[k % 5],
@@ -158,20 +213,7 @@ export function initStory({ canvas, root, area, solid, index }) {
         let py;
         const u = R();
         if (u < 0.45) {
-          const e = R() * 4;
-          if (e < 1) {
-            px = -c.cw / 2 + e * c.cw;
-            py = ch / 2;
-          } else if (e < 2) {
-            px = c.cw / 2;
-            py = ch / 2 - (e - 1) * ch;
-          } else if (e < 3) {
-            px = c.cw / 2 - (e - 2) * c.cw;
-            py = -ch / 2;
-          } else {
-            px = -c.cw / 2;
-            py = -ch / 2 + (e - 3) * ch;
-          }
+          [px, py] = edge(c.cw, ch);
         } else {
           px = -c.cw / 2 + 0.07 + R() * (c.cw * (0.5 + R() * 0.35));
           py = ch / 2 - 0.16 - Math.floor(R() * 7) * ch * 0.12;
@@ -186,10 +228,10 @@ export function initStory({ canvas, root, area, solid, index }) {
         ];
       })
     );
-    // 2 agentic: an orchestrator, sub-agents, a review loop
+    // 3 agentic: an orchestrator, sub-agents, a review loop
     const AR = Math.min(h * 0.26, 2.4);
     const M = 6;
-    const agentColors = [C.sky, C.butter, C.peach, C.rose, C.sky, C.butter];
+    const agentColors = [C.sky, C.butter, C.peach, C.sky, C.butter, C.peach];
     sh.push(
       shape((i) => {
         const m = i % 10;
@@ -222,7 +264,7 @@ export function initStory({ canvas, root, area, solid, index }) {
             Math.cos(a) * AR * t,
             Math.sin(a) * AR * 0.62 * t,
             Math.sin(a) * AR * 0.5 * t,
-            C.mid,
+            C.dim,
           ];
         }
         const a = R() * Math.PI * 2;
@@ -236,7 +278,7 @@ export function initStory({ canvas, root, area, solid, index }) {
         ];
       })
     );
-    // 3 result
+    // 4 result
     const oc = sampleText(['99%'], small ? 0.6 : 0.3, -h * 0.02);
     sh.push(
       shape((i) => {
@@ -249,7 +291,29 @@ export function initStory({ canvas, root, area, solid, index }) {
         ];
       })
     );
-    OFF = [0, 0, small ? 0 : w * 0.14, 0];
+    const up = tall ? 0.14 : 0.2;
+    OFF = small ? [0, 0, 0, 0, 0] : [0, w * 0.14, 0, w * 0.14, 0];
+    LIFT = small ? [0, tall ? -0.1 : up, up, up, up] : [0, 0, 0, 0, 0];
+    SIZE = [nameSize, tall ? nameSize : 0.064, baseSize, baseSize, small ? 0.06 : baseSize];
+    named = Math.min(name.points.length, N);
+    if (tall) {
+      // Chapter 1 is already on the first screen here, so the spare particles draw it in place.
+      const m = marks[1];
+      const y = m.offsetTop + m.offsetHeight / 2 - LIFT[1] * innerHeight;
+      const down = (0.5 - y / innerHeight) * h;
+      // Meanwhile the name just scrolls off with the page instead of drifting over the copy.
+      gone = (m.offsetTop + m.offsetHeight / 2) / innerHeight - 0.5;
+      for (let j = 0; j < named * 3; j += 3) {
+        sh[1].p[j] = sh[0].p[j] / SHRINK;
+        sh[1].p[j + 1] = (sh[0].p[j + 1] + (gone - LIFT[1]) * h) / SHRINK;
+        sh[1].c.set(sh[0].c.subarray(j, j + 3), j);
+      }
+      for (let j = named * 3; j < N * 3; j += 3) {
+        sh[0].p[j] = sh[1].p[j] * SHRINK;
+        sh[0].p[j + 1] = sh[1].p[j + 1] * SHRINK + down;
+        sh[0].c.set(sh[1].c.subarray(j, j + 3), j);
+      }
+    }
     return sh;
   };
 
@@ -314,7 +378,7 @@ export function initStory({ canvas, root, area, solid, index }) {
     e.preventDefault();
     if (lenis) {
       lenis.start();
-      // Demo chapters settle mid-screen, where their shape is fully formed.
+      // Chapters settle mid-screen, where their shape is fully formed.
       // Lenis subtracts the scroll padding meant for section headings, so add it back.
       const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       const centre = el.matches('.stage, .result') ? (el.offsetHeight - innerHeight) / 2 + pad : 0;
@@ -325,9 +389,10 @@ export function initStory({ canvas, root, area, solid, index }) {
 
   const progress = () => {
     const mid = innerHeight * 0.5;
-    const cs = marks.map((m) => {
+    const cs = marks.map((m, i) => {
       const r = m.getBoundingClientRect();
-      return r.top + r.height / 2;
+      // The hero can be shorter than the screen; the name still starts fully formed.
+      return r.top + (i ? r.height : innerHeight) / 2;
     });
     if (mid <= cs[0]) return 0;
     for (let i = 0; i < cs.length - 1; i++)
@@ -337,30 +402,49 @@ export function initStory({ canvas, root, area, solid, index }) {
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let smooth = 0;
   let t0 = 0;
+  let last = 0;
   const frame = (now) => {
     if (disposed) return;
     if (lenis) lenis.raf(now);
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
     smooth += (progress() - smooth) * (reduce ? 1 : 0.075);
     const i = Math.min(Math.floor(smooth), shapes.length - 2);
     const raw = Math.min(Math.max(smooth - i, 0), 1);
-    const f = ease(Math.min(Math.max((raw - 0.18) / 0.64, 0), 1));
+    const still = tall && i === 0; // both shapes are already in place, see build()
+    // The name waits to break apart until most of the pitch has scrolled by.
+    const [from, span] = i ? [0.18, 0.64] : [0.5, 0.45];
+    const f = still ? 0 : ease(Math.min(Math.max((raw - from) / span, 0), 1));
     const A = shapes[i];
     const B = shapes[i + 1];
     const t = (now - t0) / 1000;
     const fade = Math.min(Math.max(solid.getBoundingClientRect().top / innerHeight, 0), 1);
     canvas.style.opacity = fade;
     if (index) {
-      // The chapter markers belong to the demo, not to the name.
+      // The chapter markers belong to the case study, not to the name.
       index.style.opacity = fade * Math.min(Math.max(smooth * 3 - 1, 0), 1);
       index.style.visibility = index.style.opacity > 0 ? 'visible' : 'hidden';
     }
     raf = requestAnimationFrame(frame);
     if (fade === 0) return; // the film is scrolled away: skip the work
     const v = view();
+    const mix = (a) => a[i] + (a[i + 1] - a[i]) * f;
+    // The name scrolls with the page until it breaks apart, so the copy never slides over it.
+    const scrolled = (-root.getBoundingClientRect().top * v.h) / innerHeight;
+    const held = i === 0 ? scrolled : tall && i === 1 ? scrolled - gone * v.h : 0;
+    const rise = held * (1 - f);
+    if (!reduce && i < 2) {
+      const p = shapes[1].p;
+      for (let k = 27; k < N * 3; k += 30) {
+        if (tall && k < named * 3) continue;
+        if ((p[k] += dt * 0.5) > gap / 2) p[k] -= gap;
+        if (tall) shapes[0].p[k] = p[k] * SHRINK;
+      }
+    }
     push += ((reduce ? 0 : touching * Math.max(0, 1 - smooth * 2)) - push) * 0.1;
-    const reach = Math.min(v.w, v.h) * 0.17;
+    const reach = Math.min(v.w, v.h) * 0.09;
     const hx = tmx * v.w;
-    const hy = -tmy * v.h;
+    const hy = -tmy * v.h - rise;
     const wob = reduce ? 0 : 0.02 + 0.2 * Math.sin(f * Math.PI);
     for (let k = 0; k < N; k++) {
       const s = seed[k];
@@ -394,21 +478,17 @@ export function initStory({ canvas, root, area, solid, index }) {
     }
     geo.attributes.position.needsUpdate = true;
     geo.attributes.color.needsUpdate = true;
-    mat.size = nameSize + (baseSize - nameSize) * Math.min(smooth, 1);
+    mat.size = mix(SIZE);
     mx += (tmx - mx) * 0.05;
     my += (tmy - my) * 0.05;
     const near = (n) => Math.max(0, 1 - Math.abs(smooth - n));
-    pts.position.x = OFF[i] + (OFF[i + 1] - OFF[i]) * f;
-    if (small) {
-      const up = (k) => (k >= 1 && k <= 5 ? 1 : 0);
-      const lift = up(i) + (up(i + 1) - up(i)) * f;
-      pts.position.y = view().h * 0.2 * lift;
-      pts.scale.setScalar(1 - 0.18 * lift);
-    }
+    pts.position.x = mix(OFF);
+    pts.position.y = rise + v.h * mix(LIFT);
+    pts.scale.setScalar(i ? SHRINK : 1 + (SHRINK - 1) * f);
     pts.rotation.y =
       mx * 0.16 +
-      (reduce ? 0 : near(2) * Math.sin(t * 0.35) * 0.55 + near(3) * Math.sin(t * 0.5) * 0.22);
-    pts.rotation.x = my * 0.1 + near(3) * 0.12;
+      (reduce ? 0 : near(3) * Math.sin(t * 0.35) * 0.55 + near(4) * Math.sin(t * 0.5) * 0.22);
+    pts.rotation.x = my * 0.1 + near(4) * 0.12;
     renderer.render(scene, camera);
     const cur = Math.round(smooth);
     idxLinks.forEach((a) => a.classList.toggle('on', +a.dataset.i === cur));
