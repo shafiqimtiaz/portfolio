@@ -16,6 +16,11 @@ export default {
       return env.ASSETS.fetch(new URL(url.pathname.slice(0, -5), url));
     }
 
+    // The case study is a route of the one-page app (src/App.jsx).
+    if (url.pathname === '/case-study') {
+      return env.ASSETS.fetch(new URL('/', url));
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
