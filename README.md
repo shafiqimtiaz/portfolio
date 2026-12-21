@@ -4,11 +4,11 @@
 
 AI Engineer &nbsp;·&nbsp; Principal Software Engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&nbsp; Toronto, ON
 
-[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-000000?style=flat-square&logo=cloudflare&logoColor=white)](https://portfolio.shafiqimtiaz.workers.dev/)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-000000?style=flat-square&logo=cloudflare&logoColor=white)](https://shafq.dev/)
 [![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/shafiqimtiaz)
 [![GitHub](https://img.shields.io/badge/⌥_GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/shafiqimtiaz)
 [![Email](https://img.shields.io/badge/📧_Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:shafiqimtiaz@gmail.com)
-[![Resume](https://img.shields.io/badge/📄_Resume-BA7517?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://portfolio.shafiqimtiaz.workers.dev/docs/Resume-Shafiq-Imtiaz.pdf)
+[![Resume](https://img.shields.io/badge/📄_Resume-BA7517?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://shafq.dev/docs/Resume-Shafiq-Imtiaz.pdf)
 
 </div>
 
@@ -72,7 +72,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 ### About This Repository
 
-This repo is the source of my portfolio at **[portfolio.shafiqimtiaz.workers.dev](https://portfolio.shafiqimtiaz.workers.dev/)**: a single-page site that tells an agentic AI case study as a scroll-driven three.js particle film, then what I do and who I am.
+This repo is the source of my portfolio at **[shafq.dev](https://shafq.dev/)**: a single-page site that tells an agentic AI case study as a scroll-driven three.js particle film, then what I do and who I am.
 
 **Built with** ![React 18](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind v4](https://img.shields.io/badge/Tailwind_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white) · deployed on **Cloudflare Workers**.
 
