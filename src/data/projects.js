@@ -267,7 +267,7 @@ export const publicRepositories = [
   {
     title: 'portfolio',
     description: 'Personal portfolio with an AI assistant and a scroll-driven three.js case study.',
-    demoUrl: 'https://portfolio.shafiqimtiaz.workers.dev/',
+    demoUrl: 'https://shafq.dev/',
     repoUrl: 'https://github.com/shafiqimtiaz/portfolio',
     techStack: ['React', 'Vite', 'Tailwind CSS', 'AI Assistant'],
   },

@@ -1,5 +1,5 @@
 # Shafiq Imtiaz
-(514) 574-4436 | shafiqimtiaz@gmail.com | [linkedin.com/in/shafiqimtiaz](https://linkedin.com/in/shafiqimtiaz) | [portfolio.shafiqimtiaz.workers.dev](https://portfolio.shafiqimtiaz.workers.dev) | Toronto, ON
+(514) 574-4436 | shafiqimtiaz@gmail.com | [linkedin.com/in/shafiqimtiaz](https://linkedin.com/in/shafiqimtiaz) | [shafq.dev](https://shafq.dev) | Toronto, ON
 
 ## Professional summary
 

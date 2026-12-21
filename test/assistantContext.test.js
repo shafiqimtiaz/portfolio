@@ -101,7 +101,7 @@ test('portfolio repository publishes its live project links', () => {
 
   assert.ok(portfolio);
   assert.equal(portfolio.repoUrl, 'https://github.com/shafiqimtiaz/portfolio');
-  assert.equal(portfolio.demoUrl, 'https://portfolio.shafiqimtiaz.workers.dev/');
+  assert.equal(portfolio.demoUrl, 'https://shafq.dev/');
 });
 
 test('buildAssistantInstructions leaves out the notes template comment', () => {
