@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 
@@ -8,30 +9,6 @@ const roles = [
   'Principal Software Engineer',
   'Full stack developer',
   'Solutions architect',
-];
-
-const heroStats = [
-  {
-    to: 2500,
-    suf: '+',
-    text: '2,500+',
-    label: 'client configurations on the platform',
-    color: 'var(--acc)',
-  },
-  {
-    to: 50000,
-    suf: '+',
-    text: '50,000+',
-    label: 'connections checked by my AI reviewer',
-    color: 'var(--peach)',
-  },
-  {
-    to: 50,
-    suf: '%',
-    text: '50%',
-    label: 'less manual review with AI suggestions',
-    color: 'var(--sky)',
-  },
 ];
 
 const chapters = [
@@ -185,7 +162,9 @@ export default function Portfolio() {
   const rootRef = useRef(null);
   const menuRef = useRef(null);
   const lenisRef = useRef(null);
+  const storyApiRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [film, setFilm] = useState(false);
   const [role, setRole] = useState(0);
   const areaRef = useRef(null);
 
@@ -211,6 +190,7 @@ export default function Portfolio() {
           index: indexRef.current,
         });
         lenisRef.current = ff.lenis;
+        storyApiRef.current = ff;
       } catch {
         // No WebGL: show the name as text; the copy still reads top to bottom.
         rootRef.current.classList.add('flat');
@@ -237,6 +217,14 @@ export default function Portfolio() {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [menuOpen]);
+
+  // The case study film stays hidden until asked for. Showing it synchronously lets the
+  // anchor scroll that follows this click land on a chapter that is already laid out.
+  const openFilm = () => {
+    if (film) return;
+    flushSync(() => setFilm(true));
+    storyApiRef.current?.refresh();
+  };
 
   return (
     <div className="ff" ref={rootRef}>
@@ -310,97 +298,86 @@ export default function Portfolio() {
                 <a className="btn p" href={RESUME} download>
                   Download résumé
                 </a>
-                <a className="btn" href="#work">
-                  See my work
-                </a>
               </div>
-              <div className="hstats">
-                {heroStats.map((h) => (
-                  <div key={h.label}>
-                    <b data-to={h.to} data-suf={h.suf} style={{ color: h.color }}>
-                      {h.text}
-                    </b>
-                    <small>{h.label}</small>
-                  </div>
-                ))}
-              </div>
-              <a className="next" href="#s1">
+              <a className="next" href="#s1" onClick={openFilm}>
                 See how two weeks became two hours ↓
               </a>
             </div>
           </div>
 
-          <div className="stage" id="s1" data-s="1">
-            <div className="copy">
-              <h2>Flexspring connects companies’ HR and payroll software.</h2>
-              <p>
-                When someone joins or gets a raise, the HR system knows first and payroll has to
-                catch up. The link that carries the change across is called an integration.
-              </p>
-              <Chips
-                items={[
-                  ['HR system', 'var(--sky)'],
-                  ['integration', 'var(--acc)'],
-                  ['payroll', 'var(--peach)'],
-                ]}
-              />
+          <div hidden={!film}>
+            <div className="stage" id="s1" data-s="1">
+              <div className="copy">
+                <h2>Flexspring connects companies’ HR and payroll software.</h2>
+                <p>
+                  When someone joins or gets a raise, the HR system knows first and payroll has to
+                  catch up. The link that carries the change across is called an integration.
+                </p>
+                <Chips
+                  items={[
+                    ['HR system', 'var(--sky)'],
+                    ['integration', 'var(--acc)'],
+                    ['payroll', 'var(--peach)'],
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="stage r" id="s2" data-s="2">
-            <div className="copy">
-              <h2>Each one took two weeks to set up.</h2>
-              <p>
-                What the client needed was spread across meetings, documents and spreadsheets.
-                Specialists worked through all of it by hand before the two systems could talk.
-              </p>
-              <Chips
-                items={[
-                  ['meetings', 'var(--sky)'],
-                  ['spreadsheets', 'var(--acc)'],
-                  ['specifications', 'var(--butter)'],
-                  ['notes', 'var(--peach)'],
-                  ['logins', 'var(--rose)'],
-                ]}
-              />
+            <div className="stage r" id="s2" data-s="2">
+              <div className="copy">
+                <h2>Each one took two weeks to set up.</h2>
+                <p>
+                  What the client needed was spread across meetings, documents and spreadsheets.
+                  Specialists worked through all of it by hand before the two systems could talk.
+                </p>
+                <Chips
+                  items={[
+                    ['meetings', 'var(--sky)'],
+                    ['spreadsheets', 'var(--acc)'],
+                    ['specifications', 'var(--butter)'],
+                    ['notes', 'var(--peach)'],
+                    ['logins', 'var(--rose)'],
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="stage" id="s3" data-s="3">
-            <div className="copy">
-              <h2>I designed a team of AI agents to do it.</h2>
-              <p>
-                They read everything the client shares and list what the integration has to do. A
-                specialist approves or rejects each point. One agent then plans the work, others
-                build it, and the result is checked and repaired before anyone sees it.
-              </p>
-              <Chips
-                items={[
-                  ['specialist approves', 'var(--peach)'],
-                  ['planner', 'var(--acc)'],
-                  ['builders', 'var(--sky)'],
-                  ['checks', 'var(--butter)'],
-                ]}
-              />
+            <div className="stage" id="s3" data-s="3">
+              <div className="copy">
+                <h2>I designed a team of AI agents to do it.</h2>
+                <p>
+                  They read everything the client shares and list what the integration has to do. A
+                  specialist approves or rejects each point. One agent then plans the work, others
+                  build it, and the result is checked and repaired before anyone sees it.
+                </p>
+                <Chips
+                  items={[
+                    ['specialist approves', 'var(--peach)'],
+                    ['planner', 'var(--acc)'],
+                    ['builders', 'var(--sky)'],
+                    ['checks', 'var(--butter)'],
+                  ]}
+                />
+              </div>
             </div>
-          </div>
 
-          <div className="result" id="s4" data-s="4">
-            <h2 className="big">
-              2 weeks
-              <br />→ <em className="grad">2 hours</em>
-            </h2>
-            <p>
-              <strong>
-                <span data-to={99} data-suf="%">
-                  99%
-                </span>{' '}
-                less time
-              </strong>{' '}
-              to set up each integration. Specialists still approve what gets built, and every
-              feature starts on the cheapest AI model that can handle it. I designed the system and
-              drive the project end to end.
-            </p>
+            <div className="result" id="s4" data-s="4">
+              <h2 className="big">
+                2 weeks
+                <br />→ <em className="grad">2 hours</em>
+              </h2>
+              <p>
+                <strong>
+                  <span data-to={99} data-suf="%">
+                    99%
+                  </span>{' '}
+                  less time
+                </strong>{' '}
+                to set up each integration. Specialists still approve what gets built, and every
+                feature starts on the cheapest AI model that can handle it. I designed the system
+                and drive the project end to end.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -437,7 +414,7 @@ export default function Portfolio() {
                     <b>2,500+</b>
                     <small>client configurations</small>
                   </div>
-                  <a className="btn" href="#s1">
+                  <a className="btn" href="#s1" onClick={openFilm}>
                     See how it works
                   </a>
                 </div>

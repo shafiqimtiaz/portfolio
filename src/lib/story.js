@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 
 // Scroll-driven particle film for the case study. Each [data-s] marker in `root`
 // is a stage; particles morph between one shape per stage as its marker crosses mid-screen.
+// Hidden markers (the chapters before the film is opened) are skipped; call refresh() on open.
 export function initStory({ canvas, root, area, solid, index }) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Narrow or upright screens put the shapes above the copy instead of beside it.
@@ -132,6 +133,7 @@ export function initStory({ canvas, root, area, solid, index }) {
   const SHRINK = small ? 0.82 : 1; // chapters sit a little smaller above or below their copy
   let gone = 0; // how far the page has scrolled, in screens, when chapter 1 is centred
   let named = 0; // how many particles write the name
+  let inPlace = false; // `tall` with the chapters open: chapter 1 shares the first screen
   // A random point on the outline of a box.
   const edge = (bw, bh) => {
     const side = R() < 0.5 ? -1 : 1;
@@ -296,7 +298,9 @@ export function initStory({ canvas, root, area, solid, index }) {
     LIFT = small ? [0, tall ? -0.1 : up, up, up, up] : [0, 0, 0, 0, 0];
     SIZE = [nameSize, tall ? nameSize : 0.064, baseSize, baseSize, small ? 0.06 : baseSize];
     named = Math.min(name.points.length, N);
-    if (tall) {
+    inPlace = tall && marks[1].offsetHeight > 0;
+    gone = 0;
+    if (inPlace) {
       // Chapter 1 is already on the first screen here, so the spare particles draw it in place.
       const m = marks[1];
       const y = m.offsetTop + m.offsetHeight / 2 - LIFT[1] * innerHeight;
@@ -389,11 +393,13 @@ export function initStory({ canvas, root, area, solid, index }) {
 
   const progress = () => {
     const mid = innerHeight * 0.5;
-    const cs = marks.map((m, i) => {
-      const r = m.getBoundingClientRect();
-      // The hero can be shorter than the screen; the name still starts fully formed.
-      return r.top + (i ? r.height : innerHeight) / 2;
-    });
+    const cs = marks
+      .filter((m) => m.offsetHeight)
+      .map((m, i) => {
+        const r = m.getBoundingClientRect();
+        // The hero can be shorter than the screen; the name still starts fully formed.
+        return r.top + (i ? r.height : innerHeight) / 2;
+      });
     if (mid <= cs[0]) return 0;
     for (let i = 0; i < cs.length - 1; i++)
       if (mid <= cs[i + 1]) return i + (mid - cs[i]) / (cs[i + 1] - cs[i]);
@@ -411,7 +417,7 @@ export function initStory({ canvas, root, area, solid, index }) {
     smooth += (progress() - smooth) * (reduce ? 1 : 0.075);
     const i = Math.min(Math.floor(smooth), shapes.length - 2);
     const raw = Math.min(Math.max(smooth - i, 0), 1);
-    const still = tall && i === 0; // both shapes are already in place, see build()
+    const still = inPlace && i === 0; // both shapes are already in place, see build()
     // The name waits to break apart until most of the pitch has scrolled by.
     const [from, span] = i ? [0.18, 0.64] : [0.5, 0.45];
     const f = still ? 0 : ease(Math.min(Math.max((raw - from) / span, 0), 1));
@@ -431,14 +437,14 @@ export function initStory({ canvas, root, area, solid, index }) {
     const mix = (a) => a[i] + (a[i + 1] - a[i]) * f;
     // The name scrolls with the page until it breaks apart, so the copy never slides over it.
     const scrolled = (-root.getBoundingClientRect().top * v.h) / innerHeight;
-    const held = i === 0 ? scrolled : tall && i === 1 ? scrolled - gone * v.h : 0;
+    const held = i === 0 ? scrolled : inPlace && i === 1 ? scrolled - gone * v.h : 0;
     const rise = held * (1 - f);
     if (!reduce && i < 2) {
       const p = shapes[1].p;
       for (let k = 27; k < N * 3; k += 30) {
-        if (tall && k < named * 3) continue;
+        if (inPlace && k < named * 3) continue;
         if ((p[k] += dt * 0.5) > gap / 2) p[k] -= gap;
-        if (tall) shapes[0].p[k] = p[k] * SHRINK;
+        if (inPlace) shapes[0].p[k] = p[k] * SHRINK;
       }
     }
     push += ((reduce ? 0 : touching * Math.max(0, 1 - smooth * 2)) - push) * 0.1;
@@ -519,6 +525,10 @@ export function initStory({ canvas, root, area, solid, index }) {
 
   return {
     lenis,
+    refresh() {
+      if (shapes) shapes = build();
+      if (lenis) lenis.resize();
+    },
     destroy() {
       disposed = true;
       cancelAnimationFrame(raf);
