@@ -11,13 +11,13 @@
 
 ### Architecture
 
-Single-page site. `src/pages/Portfolio.jsx` holds all sections; `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js) and the number count-up. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
+Single-page site. `src/pages/Portfolio.jsx` holds all sections; `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js) and the number count-up. The film's chapters stay hidden until a "See how" link opens them, so scrolling from the hero goes straight to Work. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
 
 ### How to update the site
 
 #### Update page copy and metrics
 
-Edit `src/pages/Portfolio.jsx` (case study chapters, `heroStats`, `work`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
+Edit `src/pages/Portfolio.jsx` (case study chapters, `work`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
 
 #### Update the particle film
 
