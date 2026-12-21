@@ -21,8 +21,9 @@ npm run preview    # Preview production build locally
 
 **Key Files**:
 
-- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The whole one-page site: hero (particle name, role, what Shafiq does, Download résumé, See how two weeks became two hours), the case study film in four chapters (what Flexspring does, the problem, the agents, the result; hidden until a "See how" link opens it), Work (featured case study and five work cards), Experience (timeline and skills), Side projects, Contact
-- [src/lib/story.js](src/lib/story.js) - Scroll-driven three.js particle film (one shape per `[data-s]` chapter) and number count-up; lazy-loaded
+- [src/pages/Portfolio.jsx](src/pages/Portfolio.jsx) - The home page: hero (particle name, role, what Shafiq does, Download résumé, scroll cue), Work (featured case study and five work cards), Experience (timeline and skills), Side projects, Contact
+- [src/pages/CaseStudy.jsx](src/pages/CaseStudy.jsx) - `/case-study` (linked from the Work card's "See how it works"; [src/App.jsx](src/App.jsx) picks the page, [worker/index.js](worker/index.js) serves the app there): the case study film in four chapters (what Flexspring does, the problem, the agents, the result)
+- [src/lib/story.js](src/lib/story.js) - Scroll-driven three.js particle film (one shape per `[data-s]` chapter) and number count-up; lazy-loaded by [src/lib/useStory.js](src/lib/useStory.js)
 - [src/styles/portfolio.css](src/styles/portfolio.css) - Page styles: pastel palette led by brand green `#a8e6a1`, Bricolage Grotesque
 - [src/components/AssistantChat.jsx](src/components/AssistantChat.jsx) - AI assistant widget backed by [worker/assistant.js](worker/assistant.js) (Cloudflare Worker, `wrangler.jsonc`; `npm run deploy`)
 - [src/data/](src/data/) - Content the assistant answers from (keep in sync with the page and résumé)

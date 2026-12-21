@@ -11,17 +11,17 @@
 
 ### Architecture
 
-Single-page site. `src/pages/Portfolio.jsx` holds all sections; `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js) and the number count-up. The film's chapters stay hidden until a "See how" link opens them, so scrolling from the hero goes straight to Work. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
+Two pages in one app (`src/App.jsx` picks by path). `src/pages/Portfolio.jsx` is the home page: hero, Work, Experience, Side projects, Contact. `src/pages/CaseStudy.jsx` is `/case-study`, the case study film, opened from the Work card's "See how it works"; `worker/index.js` serves the app at that path. `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js) and the number count-up; `src/lib/useStory.js` starts it for either page. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
 
 ### How to update the site
 
 #### Update page copy and metrics
 
-Edit `src/pages/Portfolio.jsx` (case study chapters, `work`, `projects`, `experience`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
+Edit `src/pages/Portfolio.jsx` (`work`, `projects`, `experience`) or `src/pages/CaseStudy.jsx` (the case study chapters). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
 
 #### Update the particle film
 
-Each chapter in `Portfolio.jsx` carries `data-s="<n>"`; `build()` in `src/lib/story.js` returns one shape per chapter in the same order. `OFF`, `LIFT` and `SIZE` next to it place each shape, and `near(n)` in `frame()` names chapters by number, so update them when you add or remove one. Chapter 1 explains what Flexspring and an integration are; write every later line for a reader who knows only that.
+Each chapter in `CaseStudy.jsx` carries `data-s="<n>"`; `build()` in `src/lib/story.js` returns one shape per chapter in the same order. `OFF`, `LIFT` and `SIZE` next to it place each shape, and `near(n)` in `frame()` names chapters by number, so update them when you add or remove one. Chapter 1 explains what Flexspring and an integration are; write every later line for a reader who knows only that.
 
 #### Update Resume
 

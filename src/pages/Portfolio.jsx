@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useStory } from '../lib/useStory';
 
-const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
+export const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 
 const ROLE_MS = 3200;
 const roles = [
@@ -9,14 +9,6 @@ const roles = [
   'Principal Software Engineer',
   'Full stack developer',
   'Solutions architect',
-];
-
-const chapters = [
-  { id: 'top', label: 'Shafiq Imtiaz' },
-  { id: 's1', label: 'Flexspring' },
-  { id: 's2', label: 'The problem' },
-  { id: 's3', label: 'The agents' },
-  { id: 's4', label: 'The result' },
 ];
 
 const links = [
@@ -141,67 +133,19 @@ const experience = [
   },
 ];
 
-function Chips({ items }) {
-  return (
-    <div className="chips">
-      {items.map(([label, color]) => (
-        <span key={label}>
-          <i style={{ background: color }} />
-          {label}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export default function Portfolio() {
-  const canvasRef = useRef(null);
-  const storyRef = useRef(null);
-  const solidRef = useRef(null);
-  const indexRef = useRef(null);
-  const rootRef = useRef(null);
+  const { root, canvas, story, area, solid, lenis: lenisRef } = useStory();
   const menuRef = useRef(null);
-  const lenisRef = useRef(null);
-  const storyApiRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [film, setFilm] = useState(false);
   const [role, setRole] = useState(0);
-  const areaRef = useRef(null);
+
+  // The page renders after the browser's own jump to a #section, so jump again (e.g. /#work).
+  useEffect(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), []);
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const t = setInterval(() => setRole((r) => (r + 1) % roles.length), ROLE_MS);
     return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    let ff = null;
-    let stopCount = null;
-    let cancelled = false;
-    // three.js is large, so the film loads after the page has painted.
-    import('../lib/story').then(({ initStory, initCountUp }) => {
-      if (cancelled) return;
-      try {
-        ff = initStory({
-          canvas: canvasRef.current,
-          root: storyRef.current,
-          area: areaRef.current,
-          solid: solidRef.current,
-          index: indexRef.current,
-        });
-        lenisRef.current = ff.lenis;
-        storyApiRef.current = ff;
-      } catch {
-        // No WebGL: show the name as text; the copy still reads top to bottom.
-        rootRef.current.classList.add('flat');
-      }
-      stopCount = initCountUp(rootRef.current);
-    });
-    return () => {
-      cancelled = true;
-      if (stopCount) stopCount();
-      if (ff) ff.destroy();
-    };
   }, []);
 
   useEffect(() => {
@@ -216,19 +160,11 @@ export default function Portfolio() {
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
-  }, [menuOpen]);
-
-  // The case study film stays hidden until asked for. Showing it synchronously lets the
-  // anchor scroll that follows this click land on a chapter that is already laid out.
-  const openFilm = () => {
-    if (film) return;
-    flushSync(() => setFilm(true));
-    storyApiRef.current?.refresh();
-  };
+  }, [menuOpen, lenisRef]);
 
   return (
-    <div className="ff" ref={rootRef}>
-      <canvas id="gl" ref={canvasRef} aria-hidden="true" />
+    <div className="ff" ref={root}>
+      <canvas id="gl" ref={canvas} aria-hidden="true" />
       <header className="nav">
         <a className="brand" href="#top">
           Shafiq Imtiaz
@@ -268,20 +204,11 @@ export default function Portfolio() {
         <p>shafiqimtiaz@gmail.com</p>
       </div>
 
-      <nav className="idx" aria-label="Case study chapters" ref={indexRef}>
-        {chapters.map((c, i) => (
-          <a key={c.id} href={`#${c.id}`} data-i={i}>
-            <span>{c.label}</span>
-            <i />
-          </a>
-        ))}
-      </nav>
-
       <main>
-        <section className="story" ref={storyRef}>
+        <section className="story" ref={story}>
           <div className="intro" id="top" data-s="0">
             <h1>Shafiq Imtiaz</h1>
-            <div className="area" ref={areaRef} />
+            <div className="area" ref={area} data-word="SHAFIQ IMTIAZ" />
             <div className="pitch">
               <p className="role">
                 <span className="sr">{roles.join(', ')}</span>
@@ -299,89 +226,14 @@ export default function Portfolio() {
                   Download résumé
                 </a>
               </div>
-              <a className="next" href="#s1" onClick={openFilm}>
-                See how two weeks became two hours ↓
+              <a className="next" href="#work">
+                Scroll to explore what I do ↓
               </a>
-            </div>
-          </div>
-
-          <div hidden={!film}>
-            <div className="stage" id="s1" data-s="1">
-              <div className="copy">
-                <h2>Flexspring connects companies’ HR and payroll software.</h2>
-                <p>
-                  When someone joins or gets a raise, the HR system knows first and payroll has to
-                  catch up. The link that carries the change across is called an integration.
-                </p>
-                <Chips
-                  items={[
-                    ['HR system', 'var(--sky)'],
-                    ['integration', 'var(--acc)'],
-                    ['payroll', 'var(--peach)'],
-                  ]}
-                />
-              </div>
-            </div>
-
-            <div className="stage r" id="s2" data-s="2">
-              <div className="copy">
-                <h2>Each one took two weeks to set up.</h2>
-                <p>
-                  What the client needed was spread across meetings, documents and spreadsheets.
-                  Specialists worked through all of it by hand before the two systems could talk.
-                </p>
-                <Chips
-                  items={[
-                    ['meetings', 'var(--sky)'],
-                    ['spreadsheets', 'var(--acc)'],
-                    ['specifications', 'var(--butter)'],
-                    ['notes', 'var(--peach)'],
-                    ['logins', 'var(--rose)'],
-                  ]}
-                />
-              </div>
-            </div>
-
-            <div className="stage" id="s3" data-s="3">
-              <div className="copy">
-                <h2>I designed a team of AI agents to do it.</h2>
-                <p>
-                  They read everything the client shares and list what the integration has to do. A
-                  specialist approves or rejects each point. One agent then plans the work, others
-                  build it, and the result is checked and repaired before anyone sees it.
-                </p>
-                <Chips
-                  items={[
-                    ['specialist approves', 'var(--peach)'],
-                    ['planner', 'var(--acc)'],
-                    ['builders', 'var(--sky)'],
-                    ['checks', 'var(--butter)'],
-                  ]}
-                />
-              </div>
-            </div>
-
-            <div className="result" id="s4" data-s="4">
-              <h2 className="big">
-                2 weeks
-                <br />→ <em className="grad">2 hours</em>
-              </h2>
-              <p>
-                <strong>
-                  <span data-to={99} data-suf="%">
-                    99%
-                  </span>{' '}
-                  less time
-                </strong>{' '}
-                to set up each integration. Specialists still approve what gets built, and every
-                feature starts on the cheapest AI model that can handle it. I designed the system
-                and drive the project end to end.
-              </p>
             </div>
           </div>
         </section>
 
-        <div className="solid" ref={solidRef}>
+        <div className="solid" ref={solid}>
           <section className="sec wrap" id="work">
             <header>
               <h2>Work</h2>
@@ -414,7 +266,7 @@ export default function Portfolio() {
                     <b>2,500+</b>
                     <small>client configurations</small>
                   </div>
-                  <a className="btn" href="#s1" onClick={openFilm}>
+                  <a className="btn" href="/case-study">
                     See how it works
                   </a>
                 </div>

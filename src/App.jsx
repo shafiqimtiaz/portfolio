@@ -1,10 +1,11 @@
 import AssistantChat from './components/AssistantChat';
+import CaseStudy from './pages/CaseStudy';
 import Portfolio from './pages/Portfolio';
 
 export default function App() {
   return (
     <>
-      <Portfolio />
+      {location.pathname === '/case-study' ? <CaseStudy /> : <Portfolio />}
       <AssistantChat />
     </>
   );
