@@ -8,7 +8,6 @@ export const caseStudies = [
       "Designed and built my team's base library for AI agents, packaged as a shared Claude Code plugin with agents, MCP servers and skills. New-agent setup went from days to hours, with a model chosen per agent role. It includes an MCP server for staging logs and skills for PR review and testing.",
     details: [
       'Claude Code orchestration with a model per agent role',
-      'New-agent setup from days to hours',
       'Team agents, staging-log MCP server, PR review and testing skills',
     ],
     tags: ['Claude Code', 'LiteLLM', 'MCP', 'Spec Driven Development'],
@@ -79,7 +78,6 @@ export const caseStudies = [
     details: [
       'Agent kit of model, tools and helpers',
       'Process models planned and validated in segments',
-      'Lookups and data maps extracted from the same kit',
     ],
     tags: ['LangChain', 'LangGraph', 'Agents'],
   },
@@ -202,11 +200,7 @@ export const caseStudies = [
     title: 'Platform Modernisation',
     description:
       'Migrated 5 core microservices to newer Java and Spring Boot, reducing API latency by 20%, with Redis caching, faster MongoDB queries, API docs and a Node.js upgrade.',
-    details: [
-      '5 core microservices on newer Java and Spring Boot',
-      'Redis, faster MongoDB queries, Node.js upgrade',
-      '20% API latency reduction',
-    ],
+    details: ['Redis, faster MongoDB queries, Node.js upgrade', '20% API latency reduction'],
     tags: ['Java', 'Spring Boot', 'Redis', 'Migration'],
   },
   {
