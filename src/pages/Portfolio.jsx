@@ -4,12 +4,7 @@ import { useStory } from '../lib/useStory';
 export const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 
 const ROLE_MS = 3200;
-const roles = [
-  'AI engineer',
-  'Principal Software Engineer',
-  'Full stack developer',
-  'Solutions architect',
-];
+const roles = ['AI engineer', 'Principal Software Engineer', 'Full stack developer'];
 
 const links = [
   ['#work', 'Work'],
@@ -39,7 +34,7 @@ const work = [
   },
   {
     title: 'Data migration platform',
-    text: 'Moves client data between systems. AI matches the fields and can be switched off at any time, and sensitive values are masked. Node.js, PostgreSQL and S3.',
+    text: 'Moves client data between systems. I built most of it. AI matches the fields and can be switched off at any time, and sensitive values are masked. Node.js, PostgreSQL and S3.',
     stat: 'End to end',
     note: 'from first version to production',
   },
@@ -111,13 +106,13 @@ const experience = [
     when: '2026 to now',
     title: 'Principal Software Engineer',
     where: 'Flexspring, Toronto',
-    text: 'The AI agents that build integrations, the data migration platform and the team’s AI tools. I mentor interns and new developers.',
+    text: 'The AI agents that build integrations, the data migration platform and the team’s AI tools. I mentor interns.',
   },
   {
     when: '2024 to 2026',
     title: 'Software Engineer, R&D and AI',
     where: 'Flexspring, Ottawa',
-    text: 'AI integration review, AI field recommendations, the team’s agent library. Moved 5 services to Spring Boot 3, 20% faster APIs.',
+    text: 'AI integration review, AI field recommendations, the team’s agent library. Migrated 5 services to newer Java and Spring Boot, 20% faster APIs.',
   },
   {
     when: '2023 to 2024',
@@ -217,8 +212,9 @@ export default function Portfolio() {
                 </span>
               </p>
               <p className="lead">
-                I build AI agents at Flexspring in Toronto. We connect companies’ HR and payroll
-                software, and my agents cut the setup of each new connection from{' '}
+                I’m a senior-level, hands-on software engineer at Flexspring in Toronto, building AI
+                and full-stack systems end to end. We connect companies’ HR and payroll software,
+                and the agents I build cut the setup of each new connection from{' '}
                 <strong>two weeks to two hours</strong>.
               </p>
               <div className="cta">
@@ -244,7 +240,7 @@ export default function Portfolio() {
             </header>
             <div className="work">
               <article className="feat">
-                <p className="name">Agentic integration builder</p>
+                <p className="name">Agentic integration builder (I’m the main developer)</p>
                 <h3>AI agents that set up an HR integration in two hours instead of two weeks.</h3>
                 <ul>
                   <li>
@@ -329,7 +325,7 @@ export default function Portfolio() {
           <section className="sec wrap" id="projects">
             <header>
               <h2>Side projects</h2>
-              <p>Built on my own time. All live or open source.</p>
+              <p>Built on my own time.</p>
             </header>
             <div className="duo">
               {projects.map((p) => (

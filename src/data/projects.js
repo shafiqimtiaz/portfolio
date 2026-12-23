@@ -5,10 +5,10 @@ export const caseStudies = [
     highlights: 'Claude Code Team Plugin',
     title: 'Claude Code Team Plugin',
     description:
-      "Designed and built my team's base library for AI agents, packaged as a shared Claude Code plugin with agents, MCP servers and skills. New-agent setup went from days to hours, with a model chosen per agent role. Releases 1.3 to 1.5 added team agents, an MCP server for staging logs, and skills for PR review and testing.",
+      "Designed and built my team's base library for AI agents, packaged as a shared Claude Code plugin with agents, MCP servers and skills. New-agent setup went from days to hours, with a model chosen per agent role. It includes an MCP server for staging logs and skills for PR review and testing.",
     details: [
       'Claude Code orchestration with a model per agent role',
-      'Tests grown from 81 to 132 (+63%)',
+      'New-agent setup from days to hours',
       'Team agents, staging-log MCP server, PR review and testing skills',
     ],
     tags: ['Claude Code', 'LiteLLM', 'MCP', 'Spec Driven Development'],
@@ -19,7 +19,7 @@ export const caseStudies = [
     highlights: 'Agentic Integration Builder',
     title: 'Agentic Integration Builder',
     description:
-      'Designed and drive end to end a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours, 99% less, across 2,500+ client configurations.',
+      'Main developer of a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours, 99% less, across 2,500+ client configurations.',
     details: [
       'Multi-agent system that plans, builds and checks its own work',
       'Integration setup from 2 weeks to 2 hours (99%)',
@@ -43,11 +43,11 @@ export const caseStudies = [
   },
   {
     code: '014',
-    label: 'Production AI',
+    label: 'AI Platform',
     highlights: 'Data Migration Platform',
     title: 'Data Migration Platform',
     description:
-      'My largest build of 2026: a data migration platform and the screens that run it, built from MVP through staging to production hand-off. A Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code, an audit log, observability and security hardening.',
+      'Built most of a data migration platform and the screens that run it, from MVP through staging to production hand-off. A Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code, an audit log, observability and security hardening.',
     details: [
       'AI auto-mapping of source fields, behind an AI kill-switch',
       'File-flow guardrails, masking of sensitive values, prompt-injection test cases with model evaluation',
@@ -57,7 +57,7 @@ export const caseStudies = [
   },
   {
     code: '015',
-    label: 'Production AI',
+    label: 'AI Platform',
     highlights: 'Cost-Aware Model Routing',
     title: 'Cost-Aware Model Routing',
     description:
@@ -71,17 +71,17 @@ export const caseStudies = [
   },
   {
     code: '016',
-    label: 'R&D',
+    label: 'Agentic AI Platform',
     highlights: 'LangChain Agent Server',
-    title: 'LangChain Agent Server (R&D, paused)',
+    title: 'LangChain Agent Server',
     description:
-      'An R&D prototype of an agent server on LangChain: a kit of model, tools and helpers that plans and validates process models in segments and extracts lookups and data maps. The project is paused.',
+      'An agent server on LangChain and LangGraph that I am building with the team, toward one system that covers the agent work end to end. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
     details: [
       'Agent kit of model, tools and helpers',
       'Process models planned and validated in segments',
-      'Paused R&D, not shipped',
+      'Lookups and data maps extracted from the same kit',
     ],
-    tags: ['LangChain', 'Agents', 'R&D'],
+    tags: ['LangChain', 'LangGraph', 'Agents'],
   },
   {
     code: '004',
@@ -89,10 +89,10 @@ export const caseStudies = [
     highlights: 'AI Field Recommendations',
     title: 'AI Field Recommendations',
     description:
-      'AI field suggestions for data mapping, built on embeddings and reranking with an LLM fallback and caching, reducing manual review time by 50%. Made the output the same on every run, raised the confidence threshold from 0.55 to 0.80, and added AI import of whole workbooks.',
+      'AI field suggestions for data mapping, built on embeddings and reranking with an LLM fallback and caching, reducing manual review time by 50%. Made the output the same on every run and added AI import of whole workbooks.',
     details: [
       'Embeddings and reranking with an LLM fallback',
-      'Deterministic output, confidence threshold 0.55 to 0.80',
+      'Deterministic output',
       'AI import of whole workbooks',
     ],
     tags: ['Embeddings', 'Reranking', 'LiteLLM', 'Redis'],
@@ -173,13 +173,13 @@ export const caseStudies = [
     highlights: 'Customer Reports',
     title: 'Customer Reports',
     description:
-      'Built an account performance report with return on investment and a transaction failure report with CSV export, and upgraded the customer app to React 18.3, Vite 7 and TanStack Query.',
+      "Built an account performance report with return on investment and a transaction failure report with CSV export, and upgraded the customer app's React, Vite and TanStack Query stack.",
     details: [
       'Account performance report with return on investment',
       'Transaction failure report with CSV export',
-      'React 18.3, Vite 7, TanStack Query',
+      'React, Vite and TanStack Query upgrade',
     ],
-    tags: ['React 18', 'Vite 7', 'TanStack Query', 'Reporting'],
+    tags: ['React', 'Vite', 'TanStack Query', 'Reporting'],
   },
   {
     code: '011',
@@ -201,13 +201,13 @@ export const caseStudies = [
     highlights: 'Platform Modernisation',
     title: 'Platform Modernisation',
     description:
-      'Led the Spring Boot 3 migration for 5 core microservices, reducing API latency by 20%, with Redis caching, faster MongoDB queries, API docs and Node 22.',
+      'Migrated 5 core microservices to newer Java and Spring Boot, reducing API latency by 20%, with Redis caching, faster MongoDB queries, API docs and a Node.js upgrade.',
     details: [
-      'Java 8 to Java 17, Spring Boot 2 to Spring Boot 3',
-      'Redis, faster MongoDB queries, Node 22',
+      '5 core microservices on newer Java and Spring Boot',
+      'Redis, faster MongoDB queries, Node.js upgrade',
       '20% API latency reduction',
     ],
-    tags: ['Java 17', 'Spring Boot 3', 'Redis', 'Migration'],
+    tags: ['Java', 'Spring Boot', 'Redis', 'Migration'],
   },
   {
     code: '013',
@@ -231,7 +231,7 @@ export const publicRepositories = [
     description:
       'Anonymous professor and university ratings for Bangladesh (কেমন পড়ায়?): a catalogue of 180+ universities and 21,000+ professors, Google sign-in with one permanent affiliation, rating limits, and AI-screened written reviews.',
     demoUrl: 'https://www.kemonporay.com/',
-    techStack: ['Next.js 16', 'PostgreSQL', 'Drizzle ORM', 'Upstash Redis'],
+    techStack: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Upstash Redis'],
   },
   {
     title: 'SolarSync',
@@ -262,7 +262,7 @@ export const publicRepositories = [
     demoUrl: 'https://shafiqimtiaz.github.io/dash-reader/',
     storeUrl: 'https://chromewebstore.google.com/detail/mbbngcffdgincdjlpkekhhppeaappaee',
     repoUrl: 'https://github.com/shafiqimtiaz/dash-reader',
-    techStack: ['TypeScript', 'Chrome MV3', 'Text-to-Speech', 'RSVP'],
+    techStack: ['TypeScript', 'Chrome Extension', 'Text-to-Speech', 'RSVP'],
   },
   {
     title: 'portfolio',
@@ -284,7 +284,7 @@ export const publicRepositories = [
     demoUrl: 'https://shafiqimtiaz.github.io/clean-bookmarks/',
     storeUrl: 'https://chromewebstore.google.com/detail/akjmeddnbohjephmppkmifnljehfhkpb',
     repoUrl: 'https://github.com/shafiqimtiaz/clean-bookmarks',
-    techStack: ['TypeScript', 'Chrome MV3', 'Gemini Nano', 'On-Device AI'],
+    techStack: ['TypeScript', 'Chrome Extension', 'Gemini Nano', 'On-Device AI'],
   },
   {
     title: 'pokégent',
@@ -300,7 +300,7 @@ export const publicRepositories = [
     demoUrl: 'https://shafiqimtiaz.github.io/fetch-markdown/',
     storeUrl: 'https://chromewebstore.google.com/detail/akijdplhjdijpcjkgkhhnlhhjopldoml',
     repoUrl: 'https://github.com/shafiqimtiaz/fetch-markdown',
-    techStack: ['JavaScript', 'Chrome MV3', 'DOM Parsing'],
+    techStack: ['JavaScript', 'Chrome Extension', 'DOM Parsing'],
   },
   {
     title: 'diet-workout-plan',
