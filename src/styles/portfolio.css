@@ -585,12 +585,9 @@ main {
     margin-top: 8px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 389px) {
   .brand {
     font-size: 16px;
-  }
-  .nav nav {
-    margin-right: 6px;
   }
   .nav .pill,
   .menu-btn {
