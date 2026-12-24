@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useStory } from '../lib/useStory';
 import { RESUME } from './Portfolio';
 
@@ -23,13 +22,9 @@ function Chips({ items }) {
   );
 }
 
-// The case study film on its own route, /case-study. worker/index.js serves the app there.
+// The case study film on its own route, /case-study. worker/index.js serves the app there and sets its title and preview tags.
 export default function CaseStudy() {
   const { root, canvas, story, area, solid, index } = useStory();
-
-  useEffect(() => {
-    document.title = 'How two weeks became two hours | Shafiq Imtiaz';
-  }, []);
 
   return (
     <div className="ff" ref={root}>

@@ -5,7 +5,7 @@ import Portfolio from './pages/Portfolio';
 export default function App() {
   return (
     <>
-      {location.pathname === '/case-study' ? <CaseStudy /> : <Portfolio />}
+      {/^\/case-study\/?$/.test(location.pathname) ? <CaseStudy /> : <Portfolio />}
       <AssistantChat />
     </>
   );
