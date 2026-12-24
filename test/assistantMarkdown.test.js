@@ -8,7 +8,7 @@ import {
 test('parseAssistantMarkdown preserves headings, lists, and inline markdown', () => {
   assert.deepEqual(
     parseAssistantMarkdown(
-      '## AI experience\n\n* **AI Integration Assembly Line:** Led the assembly line.\n* **Webhook Templates:** Built reusable templates.\n\nHe ships reliable systems.'
+      '## AI experience\n\n* **Agentic Integration Builder:** Built the agents.\n* **Webhook Templates:** Built reusable templates.\n\nHe ships reliable systems.'
     ),
     [
       { type: 'heading', level: 2, content: 'AI experience' },
@@ -16,7 +16,7 @@ test('parseAssistantMarkdown preserves headings, lists, and inline markdown', ()
         type: 'list',
         ordered: false,
         items: [
-          '**AI Integration Assembly Line:** Led the assembly line.',
+          '**Agentic Integration Builder:** Built the agents.',
           '**Webhook Templates:** Built reusable templates.',
         ],
       },

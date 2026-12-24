@@ -12,7 +12,7 @@ const MAX_LENGTH = 1200;
 
 const suggestions = [
   { text: 'How did he cut setup from 2 weeks to 2 hours?', color: 'var(--acc)' },
-  { text: 'What agentic AI work has he shipped?', color: 'var(--butter)' },
+  { text: 'What agentic AI work has he built?', color: 'var(--butter)' },
   { text: 'What is his technical stack?', color: 'var(--sky)' },
   { text: 'How can I get in touch?', color: 'var(--peach)' },
 ];
