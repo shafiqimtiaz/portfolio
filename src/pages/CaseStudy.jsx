@@ -133,8 +133,7 @@ export default function CaseStudy() {
                 less time
               </strong>{' '}
               to set up each integration. Specialists still approve what gets built, and every
-              feature starts on the cheapest AI model that can handle it. I designed the system and
-              drive the project end to end.
+              feature starts on the cheapest AI model that can handle it. I am the main developer.
             </p>
           </div>
         </section>
