@@ -17,7 +17,7 @@ Two pages in one app (`src/App.jsx` picks by path). `src/pages/Portfolio.jsx` is
 
 #### Update page copy and metrics
 
-Edit `src/pages/Portfolio.jsx` (`work`, `projects`, `experience`) or `src/pages/CaseStudy.jsx` (the case study chapters). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
+Edit `src/pages/Portfolio.jsx` (`work`, `projects`, `experience`) or `src/pages/CaseStudy.jsx` (the case study chapters; its title and link-preview text are in `worker/index.js`). Keep the same facts in `src/data/` and the résumé so the assistant and PDF agree with the page.
 
 #### Update the particle film
 
