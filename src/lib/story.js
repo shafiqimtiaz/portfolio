@@ -420,7 +420,8 @@ export function initStory({ canvas, root, area, solid, index }) {
     const A = shapes[i];
     const B = shapes[i + 1];
     const t = (now - t0) / 1000;
-    const fade = Math.min(Math.max(solid.getBoundingClientRect().top / innerHeight, 0), 1);
+    const below = solid.getBoundingClientRect().top / innerHeight;
+    const fade = Math.min(Math.max(below, 0), 1);
     canvas.style.opacity = fade;
     if (index) {
       // The chapter markers belong to the case study, not to the name.
@@ -434,7 +435,9 @@ export function initStory({ canvas, root, area, solid, index }) {
     // The name scrolls with the page until it breaks apart, so the copy never slides over it.
     const scrolled = (-root.getBoundingClientRect().top * v.h) / innerHeight;
     const held = i === 0 ? scrolled : tall && i === 1 ? scrolled - gone * v.h : 0;
-    const rise = held * (1 - f);
+    // On phones the result scrolls away with its copy, so the copy never slides over it.
+    const past = small && !tall && i ? Math.max(0, 1 - below) * v.h : 0;
+    const rise = held * (1 - f) + past;
     if (!reduce && i < 2) {
       const p = shapes[1].p;
       for (let k = 27; k < N * 3; k += 30) {

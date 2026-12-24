@@ -388,10 +388,10 @@ export default function AssistantChat() {
         hidden={isOpen}
         aria-label="Any Questions? Ask the AI assistant about Shafiq"
         aria-haspopup="dialog"
-        className="mono fixed right-4 bottom-4 z-50 inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/15 bg-[rgba(14,17,15,0.82)] py-2 pr-5 pl-4 text-[13px] text-[var(--fg)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[var(--acc)] sm:right-6 sm:bottom-6"
+        className="mono fixed right-4 bottom-4 z-50 inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/15 bg-[rgba(14,17,15,0.82)] py-2 pr-5 pl-4 text-[13px] text-[var(--fg)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[var(--acc)] max-sm:px-3.5 sm:right-6 sm:bottom-6"
       >
         <Icon name="sparkle" size={18} className="text-[var(--acc)]" />
-        Any Questions?
+        <span className="max-sm:hidden">Any Questions?</span>
       </button>
     </>
   );
