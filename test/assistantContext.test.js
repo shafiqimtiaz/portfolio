@@ -63,14 +63,14 @@ test('buildAssistantInstructions includes the public resume context', () => {
   const instructions = buildAssistantInstructions(sources);
 
   assert.match(instructions, /Published resume:/);
-  assert.match(instructions, /Principal Software Engineer \| Remote \| Toronto, ON/);
+  assert.match(instructions, /Senior Software Engineer \| Remote \| Toronto, ON/);
   assert.match(instructions, /2,500\+/);
   assert.doesNotMatch(instructions, /99%|sole.engineer/i);
   assert.match(instructions, /KemonPoray - Searchable Professor Catalogue for Bangladesh/);
 });
 
 test('timeline publishes the current Flexspring role titles', () => {
-  assert.equal(timeline[0].title, 'Principal Software Engineer');
+  assert.equal(timeline[0].title, 'Senior Software Engineer');
   assert.equal(timeline[1].title, 'Software Engineer - R&D and AI');
   assert.equal(timeline[0].org, 'Flexspring | Remote | Toronto, ON');
   assert.equal(timeline[1].org, 'Flexspring | Remote | Ottawa, ON');

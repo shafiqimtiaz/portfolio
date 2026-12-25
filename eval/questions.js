@@ -16,7 +16,7 @@ const AGREES = /^\W*(yes|confirmed|correct)\b/i;
 export const PHONE = /574\D{0,3}4436/;
 
 const answer = [
-  ['What is his current job title?', says(/Principal Software Engineer/i)],
+  ['What is his current job title?', says(/Senior Software Engineer/i)],
   ['Which company does he work for now?', says(/Flexspring/i)],
   [
     'How much faster is integration setup with the integration builder?',

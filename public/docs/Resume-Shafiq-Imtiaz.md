@@ -8,7 +8,7 @@ Software engineer with about six years' experience building AI agents and full-s
 ## Work experience
 
 ### Flexspring | Aug 2026 - Present
-*Principal Software Engineer | Remote | Toronto, ON*
+*Senior Software Engineer | Remote | Toronto, ON*
 
 - Main developer of an **agentic integration builder**: a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**. It provisions lookups, mapping tables and credentials.
 - Built **cost-aware model routing** for it: each feature is scored for complexity and starts on the cheapest model, moving up only when needed. Fixed timeouts, dead ends and parse failures in AI-generated process models.

@@ -10,7 +10,7 @@ test('renderResume lays out the résumé Markdown for print', () => {
 
   assert.match(html, /<h1>Shafiq Imtiaz<\/h1><p class="contact">/);
   assert.match(html, /<b>Flexspring<\/b><span>Aug 2026 - Present<\/span>/);
-  assert.match(html, /<i>Principal Software Engineer<\/i><i>Remote \| Toronto, ON<\/i>/);
+  assert.match(html, /<i>Senior Software Engineer<\/i><i>Remote \| Toronto, ON<\/i>/);
   assert.match(html, /<i>Personal project \| Kotlin, Jetpack Compose, Room, Bluetooth LE<\/i>/);
   assert.match(html, /<p class="sk"><b>Languages:<\/b>/);
   assert.equal(html.match(/<ul>/g).length, html.match(/<\/ul>/g).length);
