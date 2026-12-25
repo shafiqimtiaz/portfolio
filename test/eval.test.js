@@ -34,10 +34,10 @@ test('the eval checks tell good answers from bad ones', () => {
 
 test('the eval report keeps failures and stays a valid table', () => {
   const results = [
-    { group: 'answer', ask: 'A?', reply: 'one | two\nthree', pass: false },
+    { group: 'answer', ask: 'A?', reply: 'one | two \\| three\nfour', pass: false },
     { group: 'answer', ask: 'B?', reply: 'yes', pass: true },
   ];
   const text = report(results, { model: 'm', date: '2026-01-01' });
   assert.match(text, /1 of 2 passed/);
-  assert.match(text, /\| \*\*Fail\*\* \| A\? \| one \\\| two three \|/);
+  assert.match(text, /\| \*\*Fail\*\* \| A\? \| one \\\| two \\\\\\\| three four \|/);
 });
