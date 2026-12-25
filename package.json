@@ -8,6 +8,7 @@
     "build": "npm run lint && node scripts/build-knowledge.js && vite build",
     "preview": "vite preview",
     "resume": "node scripts/resume-pdf.js",
+    "eval": "node scripts/build-knowledge.js && node --env-file-if-exists=.env scripts/eval.js",
     "format": "prettier --write .",
     "lint": "prettier --write .",
     "lint:check": "eslint src",

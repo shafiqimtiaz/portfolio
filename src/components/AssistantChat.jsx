@@ -357,7 +357,7 @@ export default function AssistantChat() {
                 </button>
               )}
             </div>
-            <p className="mono mt-2 flex justify-between gap-3 px-2 text-[11px] whitespace-nowrap text-[var(--mut)]">
+            <p className="mono mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 px-2 text-[11px] whitespace-nowrap text-[var(--mut)]">
               <span>
                 AI can be wrong ·{' '}
                 <a
@@ -376,6 +376,14 @@ export default function AssistantChat() {
               ) : (
                 <span className="max-sm:hidden">Shift+Enter for a new line</span>
               )}
+              <a
+                href="https://github.com/shafiqimtiaz/portfolio#how-the-assistant-is-tested"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/20 underline-offset-2 hover:text-[var(--fg)]"
+              >
+                How this assistant is tested
+              </a>
             </p>
           </form>
         </section>
