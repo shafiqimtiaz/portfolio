@@ -54,6 +54,7 @@ Software engineer with about six years' experience building AI agents and full-s
 ## Education
 
 - **MEng Software Engineering (Co-op)** *Concordia University, Montreal, QC* | 2022 - 2024
+- **Graduate Diploma in Computer Science** *Concordia University, Montreal, QC* | 2021 - 2022
 - **BSc Electrical and Electronics Engineering** *Islamic University of Technology, Bangladesh* | 2015 - 2018
 
 ## Certifications and volunteer experience

@@ -145,6 +145,14 @@ export const credentials = [
     details: ['MEng Software Engineering (Co-op).'],
   },
   {
+    date: '2021 - 2022',
+    title: 'Graduate Diploma in Computer Science',
+    org: 'Concordia University | Montreal, QC',
+    icon: 'school',
+    accent: 'text-[var(--theme-secondary)]',
+    details: [],
+  },
+  {
     date: '2015 - 2018',
     title: 'BSc, Electrical & Electronics Engineering',
     org: 'Islamic University of Technology | Bangladesh',

@@ -65,6 +65,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 ### Education & Certifications
 
 **MEng Software Engineering (Co-op)** · Concordia University, Montreal · `2022–2024`
+**Graduate Diploma in Computer Science** · Concordia University, Montreal · `2021–2022`
 **BSc Electrical & Electronics Engineering** · Islamic University of Technology · `2015–2018`
 
 [![AWS AI Practitioner](https://img.shields.io/badge/✓_AWS_Certified_AI_Practitioner-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)](https://www.credly.com/badges/f33dbc99-4952-4c46-ab20-0e303d253724)
