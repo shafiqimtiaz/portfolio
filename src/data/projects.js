@@ -18,10 +18,10 @@ export const caseStudies = [
     highlights: 'Agentic Integration Builder',
     title: 'Agentic Integration Builder',
     description:
-      'Main developer of a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours, 99% less, across 2,500+ client configurations.',
+      'Main developer of a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours. The platform it runs on serves 2,500+ client configurations.',
     details: [
       'Multi-agent system that plans, builds and checks its own work',
-      'Integration setup from 2 weeks to 2 hours (99%)',
+      'Integration setup from 2 weeks to 2 hours',
       'Specialists accept or reject every requirement',
     ],
     tags: ['Multi-Agent', 'LLM APIs', 'RAG', 'Cost Tracking'],
@@ -74,7 +74,7 @@ export const caseStudies = [
     highlights: 'LangChain Agent Server',
     title: 'LangChain Agent Server',
     description:
-      'An agent server on LangChain and LangGraph that I am building with the team, toward one system that covers the agent work end to end. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
+      'An agent server on LangChain and LangGraph, built with the team. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
     details: [
       'Agent kit of model, tools and helpers',
       'Process models planned and validated in segments',
@@ -185,9 +185,9 @@ export const caseStudies = [
     highlights: 'File Manager',
     title: 'File Manager',
     description:
-      'TypeScript, Node.js, PostgreSQL, AWS S3. Built from scratch as the sole engineer: a production file service with regional storage, event-driven synchronization, permissions, authentication and observability. Later made permissions cascade to every subfolder and added whole-folder download and health checks.',
+      'TypeScript, Node.js, PostgreSQL, AWS S3. A production file service with regional storage, event-driven synchronization, permissions, authentication and observability. Later made permissions cascade to every subfolder and added whole-folder download and health checks.',
     details: [
-      'Sole-engineer service ownership',
+      'Multi-region, event-driven file sync',
       'Permissions that cascade to every subfolder',
       'Whole-folder download, S3 and SQS health checks',
     ],

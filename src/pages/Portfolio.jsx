@@ -248,12 +248,8 @@ export default function Portfolio() {
                 </ul>
                 <div className="ms">
                   <div>
-                    <b>99%</b>
-                    <small>less setup time</small>
-                  </div>
-                  <div>
                     <b>2,500+</b>
-                    <small>client configurations</small>
+                    <small>client configurations on the platform</small>
                   </div>
                   <a className="btn" href="/case-study">
                     See how it works
