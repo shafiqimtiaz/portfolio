@@ -3,9 +3,6 @@ import { useStory } from '../lib/useStory';
 
 export const RESUME = '/docs/Resume-Shafiq-Imtiaz.pdf';
 
-const ROLE_MS = 3200;
-const roles = ['AI engineer', 'Principal Software Engineer', 'Full stack developer'];
-
 const links = [
   ['#work', 'Work'],
   ['#experience', 'Experience'],
@@ -132,16 +129,9 @@ export default function Portfolio() {
   const { root, canvas, story, area, solid, lenis: lenisRef } = useStory();
   const menuRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [role, setRole] = useState(0);
 
   // The page renders after the browser's own jump to a #section, so jump again (e.g. /#work).
   useEffect(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), []);
-
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t = setInterval(() => setRole((r) => (r + 1) % roles.length), ROLE_MS);
-    return () => clearInterval(t);
-  }, []);
 
   useEffect(() => {
     const lenis = lenisRef.current;
@@ -205,21 +195,24 @@ export default function Portfolio() {
             <h1>Shafiq Imtiaz</h1>
             <div className="area" ref={area} data-word="SHAFIQ IMTIAZ" />
             <div className="pitch">
-              <p className="role">
-                <span className="sr">{roles.join(', ')}</span>
-                <span className="roll" aria-hidden="true" key={role}>
-                  {roles[role]}
-                </span>
-              </p>
+              <p className="role">AI and full-stack software engineer</p>
               <p className="lead">
-                I’m a senior-level, hands-on software engineer at Flexspring in Toronto, building AI
-                and full-stack systems end to end. We connect companies’ HR and payroll software,
-                and the agents I build cut the setup of each new connection from{' '}
-                <strong>two weeks to two hours</strong>.
+                I build AI agents and the systems around them. At Flexspring, they turn a client’s
+                documents into a working HR and payroll integration in{' '}
+                <strong>two hours instead of two weeks</strong>, and a specialist approves every
+                requirement.
               </p>
               <div className="cta">
                 <a className="btn p" href={RESUME} download>
                   Download résumé
+                </a>
+                <a
+                  className="btn"
+                  href="https://github.com/shafiqimtiaz"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
                 </a>
               </div>
               <a className="next" href="#work">
@@ -285,7 +278,7 @@ export default function Portfolio() {
           <section className="sec wrap" id="experience">
             <header>
               <h2>Experience</h2>
-              <p>From intern to Principal Software Engineer at Flexspring in three years.</p>
+              <p>AI and full-stack work, from data services to the screens people use.</p>
             </header>
             <div className="about">
               <ol className="xp">

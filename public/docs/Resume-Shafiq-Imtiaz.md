@@ -3,7 +3,7 @@
 
 ## Professional summary
 
-Senior-level, hands-on software engineer who builds AI and full-stack systems end to end: multi-agent orchestration, cost-aware model routing, guardrails and evaluation, in TypeScript, Python, Java, React and Node.js. Cut integration setup from 2 weeks to 2 hours (99%) across 2,500+ B2B client configurations.
+Software engineer with about six years' experience building AI agents and full-stack systems. Main developer of a multi-agent system that cut HR integration setup from 2 weeks to 2 hours. Works in TypeScript, Python, Java, React and Node.js, with PostgreSQL and AWS.
 
 ## Work experience
 
@@ -24,7 +24,7 @@ Senior-level, hands-on software engineer who builds AI and full-stack systems en
 - Built an AI integration review on Amazon Bedrock that evaluated **50,000+** integrations, with persona-based review and sensitive-data blocking.
 - Built the team's base library for AI agents (Claude Code, LiteLLM, MCP, spec-driven development): new-agent setup from days to hours, a model per agent role.
 - Built File Manager as the sole engineer: a multi-region, event-driven file sync service on Node.js, PostgreSQL and AWS S3.
-- Built Credentials Manager for API credentials across **8,000+** active client integrations, and version history with encrypted secrets.
+- Main developer of Credentials Manager for API credentials across **8,000+** active client integrations. Built version history with encrypted secrets.
 - Migrated **5** core microservices to newer Java and Spring Boot, improving API latency by **20%**. Runner-up (**$1,000**) at the internal hackathon with a RAG chatbot.
 
 ### Flexspring | May 2023 - May 2024

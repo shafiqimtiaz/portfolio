@@ -94,7 +94,7 @@ export const timeline = [
       'Expanded data mapping capabilities and designed the domain model for project-linked integrations.',
       'Built an AI review of integration processes that evaluated 50,000+ integrations, and migrated 5 core microservices to newer Java and Spring Boot, reducing API latency by 20%.',
       'Built version history for integrations with encrypted secrets, plus account performance and transaction failure reports.',
-      'Delivered a credentials manager full-stack for 8,000+ active client integrations, from API to React UI.',
+      'Main developer of a credentials manager for 8,000+ active client integrations, from API to React UI.',
       'Runner-up with a $1,000 prize at the internal hackathon for a RAG-powered chatbot.',
     ],
   },
