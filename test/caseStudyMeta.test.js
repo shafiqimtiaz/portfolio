@@ -24,7 +24,10 @@ test(
 
       assert.equal(await get('/case-study/'), page);
       assert.equal(page.match(/How two weeks became two hours \| Shafiq Imtiaz/g).length, 3);
-      assert.equal(page.match(/content="At Flexspring I designed a team/g).length, 3);
+      assert.equal(
+        page.match(/content="At Flexspring I am the main developer of a team/g).length,
+        3
+      );
       assert.equal(page.match(/"https:\/\/shafq\.dev\/case-study"/g).length, 2);
       assert.match(page, /property="og:type" content="article"/);
       assert.doesNotMatch(home, /two weeks became two hours|shafq\.dev\/case-study/);

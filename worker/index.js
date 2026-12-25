@@ -7,7 +7,7 @@ import { handleAssistant } from './assistant.js';
 function withCaseStudyMeta(response) {
   const title = 'How two weeks became two hours | Shafiq Imtiaz';
   const description =
-    'At Flexspring I designed a team of AI agents that sets up a new HR and payroll integration in two hours instead of two weeks. Here is how.';
+    'At Flexspring I am the main developer of a team of AI agents that sets up a new HR and payroll integration in two hours instead of two weeks. Here is how.';
   const url = 'https://shafq.dev/case-study';
   const set = (name, value) => ({ element: (el) => void el.setAttribute(name, value) });
 
