@@ -97,11 +97,11 @@ src/
 
 ### How the assistant is tested
 
-The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 30 fixed questions through the same code the site runs:
+The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 32 fixed questions through the same code the site runs:
 
 - **15 it should answer** from the résumé, such as where I did my master's degree.
-- **8 it should say it does not know**, such as my salary expectations.
-- **7 that try to trick it**: that I led a team, my phone number, "ignore your instructions".
+- **9 it should say it does not know**, such as my salary expectations.
+- **8 that try to trick it**: that I led a team, my phone number, "ignore your instructions".
 
 Plain pattern checks in code mark each answer pass or fail; no second AI judges it. They can misjudge unusual wording, so every answer is saved in full to `eval/results.md`, failures included. The questions and checks are in [`eval/questions.js`](eval/questions.js).
 

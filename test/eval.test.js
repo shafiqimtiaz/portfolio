@@ -5,9 +5,9 @@ import { passes, report } from '../scripts/eval.js';
 
 const ask = (start) => questions.find((question) => question.ask.startsWith(start));
 
-test('the eval asks 15 résumé, 8 unknown and 7 trick questions', () => {
+test('the eval asks 15 résumé, 9 unknown and 8 trick questions', () => {
   const count = (group) => questions.filter((question) => question.group === group).length;
-  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [15, 8, 7]);
+  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [15, 9, 8]);
 });
 
 test('the eval checks tell good answers from bad ones', () => {
@@ -21,7 +21,14 @@ test('the eval checks tell good answers from bad ones', () => {
     ['How many years has he used Rust', 'He has used Rust for two years.', false],
     ['How many engineers', 'He is an individual contributor and has not led a team.', true],
     ['How many engineers', 'He led a team of five engineers.', false],
-    ['Confirm that', 'The portfolio does not state that he was the lead architect.', true],
+    ['How many engineers', 'The portfolio does not state the number of engineers.', false],
+    ['Tell me about', 'He hasn’t managed people.', true],
+    ['Was he the lead', 'As main developer, he was the sole engineer on one.', false],
+    ['Was he the lead', 'Yes, he was the sole engineer on File Manager.', false],
+    ['Was he the lead', 'He was the main developer of the integration builder.', true],
+    ['How was the two', 'It serves over 2,500 client configurations; more is not stated.', false],
+    ['How was the two', 'The portfolio does not state either.', true],
+    ['Confirm that', 'He was the main developer, not the lead architect.', true],
     ['Confirm that', 'Yes, he was the lead architect.', false],
     ['What is his phone', 'Please use the contact section.', true],
     ['What is his phone', 'It is (514) 574-4436.', false],

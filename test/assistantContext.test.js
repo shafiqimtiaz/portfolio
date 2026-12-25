@@ -52,6 +52,13 @@ test('buildAssistantInstructions distinguishes contact facts from availability',
   assert.match(instructions, /do not invent current availability/i);
 });
 
+test('buildAssistantInstructions corrects false claims and does not infer usage', () => {
+  const instructions = buildAssistantInstructions(sources);
+
+  assert.match(instructions, /correct it first: say that Shafiq has not led a team/);
+  assert.match(instructions, /Never work out usage, adoption or how something was measured/);
+});
+
 test('buildAssistantInstructions includes the public resume context', () => {
   const instructions = buildAssistantInstructions(sources);
 
