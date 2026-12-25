@@ -56,7 +56,7 @@ const projects = [
       ['13', 'forks'],
     ],
     img: 'herdr-omarchy',
-    alt: 'herdr-omarchy: agents and their status on the left, two agent terminals, and Git changes on the right',
+    alt: 'herdr-omarchy: the list of agents, done and idle, beside one agent’s terminal',
     href: 'https://github.com/shafiqimtiaz/herdr-omarchy',
     go: 'GitHub',
   },
@@ -67,7 +67,7 @@ const projects = [
     text: 'Built by reverse-engineering its Bluetooth protocol from community notes and packet logs.',
     ms: [['18', 'commands mapped']],
     img: 'solarsync',
-    alt: 'SolarSync: the steps card with progress, distance and energy',
+    alt: 'SolarSync: the today, outdoor run and sleep screens',
     href: 'https://github.com/shafiqimtiaz/SolarSync',
     go: 'GitHub',
   },
@@ -186,7 +186,9 @@ export default function Portfolio() {
             Résumé
           </a>
         </nav>
-        <p>shafiqimtiaz@gmail.com</p>
+        <a className="email" href="mailto:shafiqimtiaz@gmail.com">
+          shafiqimtiaz@gmail.com
+        </a>
       </div>
 
       <main>
