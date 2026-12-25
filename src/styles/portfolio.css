@@ -130,6 +130,10 @@ html.lenis body {
   font: 800 clamp(43px, 13vw, 69px) / 1 var(--display);
   text-decoration: none;
 }
+.sheet .email {
+  letter-spacing: normal;
+  font: inherit;
+}
 .sheet a:hover,
 .sheet a:active {
   color: var(--acc);

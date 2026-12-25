@@ -5,56 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Page not found | Shafiq Imtiaz</title>
     <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/computer.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root {
-        --page-bg: #0a0b0a;
-        --page-surface: #101210;
-        --page-text: #f4f7f3;
-        --page-muted: #9aa39a;
-        --page-primary: #8dff7a;
-        color-scheme: dark;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
       body {
         display: grid;
         min-height: 100vh;
         margin: 0;
-        place-items: center;
-        background: var(--page-bg);
-        color: var(--page-text);
+        padding: 24px;
+        box-sizing: border-box;
+        place-content: center start;
+        background: #090b0a;
+        color: #eeede8;
+        color-scheme: dark;
+        font-family: 'Bricolage Grotesque', sans-serif;
       }
 
-      main {
-        width: min(100% - 2rem, 42rem);
-        padding: 2rem;
-        border: 1px solid var(--page-primary);
-        background: var(--page-surface);
+      @media (min-width: 700px) {
+        body {
+          padding: 56px;
+        }
       }
 
-      p {
-        color: var(--page-muted);
-        line-height: 1.7;
+      h1 {
+        margin: 0 0 32px;
+        font-size: clamp(44px, 9vw, 120px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.045em;
       }
 
       a {
-        display: inline-block;
-        margin-top: 1rem;
-        color: var(--page-primary);
+        justify-self: start;
+        padding: 18px 24px;
+        border-radius: 999px;
+        background: #eeede8;
+        color: #090b0a;
+        font-size: 18px;
         font-weight: 700;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      a:hover {
+        background: #a8e6a1;
       }
     </style>
   </head>
   <body>
-    <main>
-      <p>404 // ROUTE NOT FOUND</p>
-      <h1>This page does not exist.</h1>
-      <p>The requested URL could not be found. Return to the portfolio homepage.</p>
-      <a href="/">Back to portfolio</a>
-    </main>
+    <h1>This page doesn’t exist.</h1>
+    <a href="/#work">Back to my work</a>
   </body>
 </html>
