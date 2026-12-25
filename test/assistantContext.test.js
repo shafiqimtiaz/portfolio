@@ -58,7 +58,7 @@ test('buildAssistantInstructions includes the public resume context', () => {
   assert.match(instructions, /Published resume:/);
   assert.match(instructions, /Principal Software Engineer \| Remote \| Toronto, ON/);
   assert.match(instructions, /2,500\+/);
-  assert.match(instructions, /KemonPoray - Professor and University Ratings for Bangladesh/);
+  assert.match(instructions, /KemonPoray - Searchable Professor Catalogue for Bangladesh/);
 });
 
 test('timeline publishes the current Flexspring role titles', () => {
@@ -81,10 +81,10 @@ test('public repositories are ordered by portfolio impact', () => {
   assert.deepEqual(
     publicRepositories.map(({ title }) => title),
     [
-      'KemonPoray',
-      'SolarSync',
-      'BRICKS',
       'herdr-omarchy',
+      'SolarSync',
+      'KemonPoray',
+      'BRICKS',
       'dash-reader',
       'portfolio',
       'ctx-handoff',

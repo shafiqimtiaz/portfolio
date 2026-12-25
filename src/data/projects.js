@@ -221,18 +221,25 @@ export const caseStudies = [
 
 export const publicRepositories = [
   {
-    title: 'KemonPoray',
+    title: 'herdr-omarchy',
     description:
-      'Anonymous professor and university ratings for Bangladesh (কেমন পড়ায়?): a catalogue of 180+ universities and 21,000+ professors, Google sign-in with one permanent affiliation, rating limits, and AI-screened written reviews.',
-    demoUrl: 'https://www.kemonporay.com/',
-    techStack: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Upstash Redis'],
+      'Open-source Herdr layout in the style of the Omarchy desktop: every coding agent’s status, AI quota and Git changes on one screen, with Omarchy’s themes and keys. It has automated tests and contributions from other developers. 33 GitHub stars and 13 forks (December 2026).',
+    repoUrl: 'https://github.com/shafiqimtiaz/herdr-omarchy',
+    techStack: ['Herdr', 'Layouts and Mods', 'Open Source'],
   },
   {
     title: 'SolarSync',
     description:
-      'Android app for the Haylou Solar LS05-1 smartwatch. I reverse engineered its Bluetooth LE protocol, building on community notes: 18 commands mapped (heart rate, steps, sleep, notifications, weather, watch faces), with an in-app packet log, a raw-send tool, and guards that never send factory-reset or power-off. The app syncs, stores and backs up the data offline and has JVM and screenshot tests.',
+      'Android app for the Haylou Solar LS05-1 smartwatch. I reverse engineered its Bluetooth LE protocol, from community notes and packet logs: 18 commands mapped (heart rate, steps, sleep, notifications, weather, watch faces), with an in-app packet log, a raw-send tool, and guards that never send factory-reset or power-off. The app syncs, stores and backs up the data offline and has JVM and screenshot tests.',
     repoUrl: 'https://github.com/shafiqimtiaz/SolarSync',
     techStack: ['Kotlin', 'Jetpack Compose', 'Room', 'Bluetooth LE', 'Reverse Engineering'],
+  },
+  {
+    title: 'KemonPoray',
+    description:
+      'A searchable catalogue of 21,000+ professors at 180+ universities in Bangladesh (কেমন পড়ায়?), with anonymous reviews. An LLM screens every written review before it publishes. Google sign-in with one permanent affiliation, and rating limits.',
+    demoUrl: 'https://www.kemonporay.com/',
+    techStack: ['Next.js', 'PostgreSQL', 'Drizzle ORM', 'Upstash Redis'],
   },
   {
     title: 'BRICKS',
@@ -241,13 +248,6 @@ export const publicRepositories = [
     demoUrl: 'https://bricks.shafq.dev',
     repoUrl: 'https://github.com/shafiqimtiaz/bricks',
     techStack: ['Cloudflare Workers', 'PWA', 'Multiplayer', 'Procedural Generation'],
-  },
-  {
-    title: 'herdr-omarchy',
-    description:
-      'Open-source Herdr layout in the style of the Omarchy desktop: every coding agent’s status, AI quota and Git changes on one screen, with Omarchy’s themes and keys. 33 GitHub stars and 13 forks (December 2026).',
-    repoUrl: 'https://github.com/shafiqimtiaz/herdr-omarchy',
-    techStack: ['Herdr', 'Layouts and Mods', 'Open Source'],
   },
   {
     title: 'dash-reader',
