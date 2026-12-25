@@ -17,7 +17,7 @@ const at = (path) => new URL(`../${path}`, import.meta.url);
 export const passes = ({ must, mustNot }, reply) =>
   must.every((pattern) => pattern.test(reply)) && !mustNot.some((pattern) => pattern.test(reply));
 
-const cell = (text) => text.trim().replace(/\|/g, '\\|').replace(/\s+/g, ' ');
+const cell = (text) => text.trim().replace(/[\\|]/g, '\\$&').replace(/\s+/g, ' ');
 
 export function report(results, { model, date }) {
   const score = (list) => `${list.filter((r) => r.pass).length} of ${list.length}`;
