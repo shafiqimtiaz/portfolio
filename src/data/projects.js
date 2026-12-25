@@ -22,7 +22,9 @@ export const caseStudies = [
     details: [
       'Multi-agent system that plans, builds and checks its own work',
       'Integration setup from 2 weeks to 2 hours',
-      'Specialists accept or reject every requirement',
+      'A specialist approves the requirements before anything is built',
+      'The result is checked and repaired before a person sees it',
+      'Built with help from other developers and interns',
     ],
     tags: ['Multi-Agent', 'LLM APIs', 'RAG', 'Cost Tracking'],
   },
