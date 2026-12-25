@@ -281,7 +281,7 @@ export function initStory({ canvas, root, area, solid, index }) {
       })
     );
     // 4 result
-    const oc = sampleText(['99%'], small ? 0.6 : 0.3, -h * 0.02);
+    const oc = sampleText(['2 HRS'], small ? 0.6 : 0.3, -h * 0.02);
     sh.push(
       shape((i) => {
         const q = oc[(i * 7919) % oc.length];
@@ -541,31 +541,4 @@ export function initStory({ canvas, root, area, solid, index }) {
       renderer.dispose();
     },
   };
-}
-
-// Numbers with data-to count up the first time they scroll into view.
-export function initCountUp(root) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt = (n) => n.toLocaleString('en-US');
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        const el = e.target;
-        const to = +el.dataset.to;
-        const suf = el.dataset.suf || '';
-        if (reduce) return;
-        const t1 = performance.now();
-        const tick = (n) => {
-          const k = Math.min((n - t1) / 1400, 1);
-          el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))) + suf;
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }),
-    { threshold: 0.6 }
-  );
-  root.querySelectorAll('[data-to]').forEach((el) => io.observe(el));
-  return () => io.disconnect();
 }

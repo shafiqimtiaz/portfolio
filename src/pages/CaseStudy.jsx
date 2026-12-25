@@ -10,14 +10,17 @@ const chapters = [
 ];
 
 const decisions = [
-  { head: 'A specialist approves the requirements before anything is built.' },
+  {
+    head: 'A specialist approves the requirements before anything is built.',
+    text: 'The agents list what the client needs, and a specialist accepts or rejects each point.',
+  },
   {
     head: 'Start on the cheapest model, then move up.',
-    text: 'Each feature is scored for complexity and starts on the cheapest model that should handle it.',
+    text: 'Each feature is scored for complexity and starts on the cheapest model that should handle it. It moves up only when needed.',
   },
   {
     head: 'Check the output before a person sees it.',
-    text: 'AI-generated process models hit timeouts, dead ends and replies that could not be parsed.',
+    text: 'AI-generated process models hit timeouts, dead ends and replies that could not be parsed, so the result is checked and repaired first.',
   },
   {
     head: 'My part.',
@@ -120,7 +123,7 @@ export default function CaseStudy() {
 
           <div className="stage" id="s3" data-s="3">
             <div className="copy">
-              <h2>I am the main developer of a team of AI agents that does it.</h2>
+              <h2>A team of AI agents does it.</h2>
               <p>
                 They read everything the client shares and list what the integration has to do. A
                 specialist approves or rejects each point. One agent then plans the work, others
@@ -143,14 +146,8 @@ export default function CaseStudy() {
               <br />→ <em className="grad">2 hours</em>
             </h2>
             <p>
-              <strong>
-                <span data-to={99} data-suf="%">
-                  99%
-                </span>{' '}
-                less time
-              </strong>{' '}
-              to set up each integration. Specialists still approve what gets built, and every
-              feature starts on the cheapest AI model that can handle it. I am the main developer.
+              <strong>To set up one integration.</strong> Specialists still approve what gets built,
+              and every feature starts on the cheapest AI model that can handle it.
             </p>
           </div>
         </section>
@@ -164,7 +161,7 @@ export default function CaseStudy() {
               {decisions.map(({ head, text }) => (
                 <article key={head}>
                   <h3 className="head">{head}</h3>
-                  {text && <p>{text}</p>}
+                  <p>{text}</p>
                 </article>
               ))}
             </div>
