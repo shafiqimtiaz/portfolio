@@ -177,19 +177,8 @@ main {
   aspect-ratio: 7.2;
 }
 .intro .role {
-  overflow: hidden;
   font: 700 clamp(32px, 3.5vw, 60px) / 1.2 var(--display);
   letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-.roll {
-  display: inline-block;
-  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes rise {
-  from {
-    transform: translateY(100%);
-  }
 }
 .intro .lead {
   max-width: 52ch;
@@ -216,14 +205,6 @@ main {
 }
 .next:hover {
   color: var(--acc);
-}
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .cta {
@@ -596,11 +577,6 @@ main {
   }
   .intro .lead {
     font-size: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .roll {
-    animation: none;
   }
 }
 

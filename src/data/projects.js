@@ -209,7 +209,7 @@ export const caseStudies = [
     highlights: 'Credentials Manager',
     title: 'Credentials Manager',
     description:
-      'Delivered a credentials manager full-stack for 8,000+ active client integrations: API, connector integration, React UI, secure field handling, notifications and request lifecycle management.',
+      'Main developer of a credentials manager for 8,000+ active client integrations: API, connector integration, React UI, secure field handling, notifications and request lifecycle management.',
     details: [
       'API, connector integration and React UI',
       'Secure field handling and notifications',

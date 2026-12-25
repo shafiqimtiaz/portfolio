@@ -2,7 +2,7 @@
 
 # Shafiq Imtiaz
 
-AI Engineer &nbsp;·&nbsp; Principal Software Engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&nbsp; Toronto, ON
+AI and full-stack software engineer &nbsp;·&nbsp; AWS Certified AI Practitioner &nbsp;·&nbsp; Toronto, ON
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-000000?style=flat-square&logo=cloudflare&logoColor=white)](https://shafq.dev/)
 [![LinkedIn](https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/shafiqimtiaz)
@@ -46,7 +46,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 - **AI field recommendations**: embeddings and reranking with an LLM fallback, cutting manual review time by **50%**.
 - **AI integration review**: persona-based review on Amazon Bedrock that evaluated **50,000+** integrations and blocks sensitive data.
 - **Agent library**: the team's base library for AI agents; new-agent setup from days to hours.
-- **Sole-engineer services**: File Manager (multi-region file sync on Node.js, PostgreSQL and AWS S3) and Credentials Manager for **8,000+** active integrations.
+- **Platform services**: main developer of Credentials Manager for **8,000+** active integrations, and builder of File Manager, a multi-region file sync service on Node.js, PostgreSQL and AWS S3.
 - **Platform modernisation**: migrated 5 core microservices to newer Java and Spring Boot, improving API latency by **20%**.
 
 ---
