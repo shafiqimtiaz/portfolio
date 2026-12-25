@@ -55,10 +55,10 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 | Project                                                        | Stack                                        |
 | -------------------------------------------------------------- | -------------------------------------------- |
-| [KemonPoray](https://www.kemonporay.com/)                      | Next.js · PostgreSQL · OpenRouter            |
-| [SolarSync](https://github.com/shafiqimtiaz/SolarSync)         | Kotlin · Jetpack Compose · Bluetooth LE      |
-| [BRICKS](https://bricks.shafq.dev)                             | Cloudflare Workers · PWA · Multiplayer       |
 | [herdr-omarchy](https://github.com/shafiqimtiaz/herdr-omarchy) | Herdr layout · open source · 33 GitHub stars |
+| [SolarSync](https://github.com/shafiqimtiaz/SolarSync)         | Kotlin · Jetpack Compose · Bluetooth LE      |
+| [KemonPoray](https://www.kemonporay.com/)                      | Next.js · PostgreSQL · OpenRouter            |
+| [BRICKS](https://bricks.shafq.dev)                             | Cloudflare Workers · PWA · Multiplayer       |
 
 ---
 

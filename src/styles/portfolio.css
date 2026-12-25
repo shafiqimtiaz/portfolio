@@ -344,6 +344,9 @@ main {
   gap: 8px clamp(24px, 4vw, 64px);
   padding: 24px clamp(16px, 2vw, 32px);
 }
+.work article:not(.feat) > p:last-child {
+  grid-column: 2 / -1;
+}
 .work article:not(.feat):nth-child(odd) {
   background: var(--band);
 }
@@ -434,6 +437,13 @@ main {
 .duo article:nth-child(4n + 1),
 .duo article:nth-child(4n) {
   background: var(--band);
+}
+.duo img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
 }
 .duo h3 {
   letter-spacing: -0.045em;
@@ -540,6 +550,9 @@ main {
   .about,
   .duo {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .work article:not(.feat) > p:last-child {
+    grid-column: auto;
   }
   .feat .btn {
     margin-left: 0;

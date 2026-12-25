@@ -12,34 +12,26 @@ const links = [
 
 const work = [
   {
-    title: 'AI integration review',
-    text: 'AI reviewers check each integration from several points of view, and sensitive data is blocked before it reaches the model. Runs on Amazon Bedrock.',
-    stat: '50,000+',
-    note: 'integrations reviewed',
+    title: 'Data migration platform',
+    text: 'Moves client data between systems, from first version to production. I built most of it: a Node.js service on PostgreSQL and S3 with a durable job queue, backup and restore, and an audit log. AI suggests field matches behind an off switch, and sensitive values are masked.',
   },
   {
     title: 'AI field recommendations',
-    text: 'Suggests which field in one system matches which field in the other, so people check less by hand. Uses embeddings and reranking.',
+    text: 'Suggests which field in one system matches which in the other, using embeddings and reranking with an LLM as fallback.',
     stat: '50%',
     note: 'less manual review time',
   },
   {
-    title: 'Claude Code team plugin',
-    text: 'A shared kit for the team’s AI coding assistant: ready-made agents, pull request review, testing and access to staging logs.',
+    title: 'AI integration review',
+    text: 'Checks integrations from several points of view on Amazon Bedrock and blocks sensitive data before it reaches the model.',
+    stat: '50,000+',
+    note: 'integrations reviewed',
+  },
+  {
+    title: 'Team AI tooling',
+    text: 'A shared Claude Code plugin for agents, pull request review and testing, and a one-command dev stack, used by the whole team.',
     stat: 'days → hours',
     note: 'to set up a new agent',
-  },
-  {
-    title: 'Data migration platform',
-    text: 'Moves client data between systems. I built most of it. AI matches the fields and can be switched off at any time, and sensitive values are masked. Node.js, PostgreSQL and S3.',
-    stat: 'End to end',
-    note: 'from first version to production',
-  },
-  {
-    title: 'One-command dev stack',
-    text: 'Starts the whole platform on a developer’s computer with one command, with a terminal UI and saved profiles.',
-    stat: '1 command',
-    note: 'used by the whole team',
   },
 ];
 
@@ -55,25 +47,43 @@ const skills = [
 
 const projects = [
   {
-    title: 'KemonPoray',
-    stack: 'Next.js, PostgreSQL, OpenRouter',
-    head: 'Professor ratings for Bangladesh.',
-    text: 'Anonymous ratings with Google sign-in. An LLM screens every written review before it publishes.',
+    title: 'herdr-omarchy',
+    stack: 'Herdr layout, open source',
+    head: 'One screen for all your AI coding agents.',
+    text: 'Who is working, who needs you, and how much AI quota is left. Open source, with automated tests and contributions from other developers.',
     ms: [
-      ['21,000+', 'professors'],
-      ['180+', 'universities'],
+      ['33', 'GitHub stars'],
+      ['13', 'forks'],
     ],
-    href: 'https://www.kemonporay.com/',
-    go: 'kemonporay.com',
+    img: 'herdr-omarchy',
+    alt: 'herdr-omarchy: agents and their status on the left, two agent terminals, and Git changes on the right',
+    href: 'https://github.com/shafiqimtiaz/herdr-omarchy',
+    go: 'GitHub',
   },
   {
     title: 'SolarSync',
     stack: 'Kotlin, Jetpack Compose, Bluetooth LE',
-    head: 'Reverse-engineering a smartwatch’s Bluetooth protocol.',
-    text: 'Mapped the watch’s BLE commands with an in-app packet log, then built the Android app that syncs heart rate, steps and sleep to the phone.',
-    ms: [['18', 'BLE commands mapped']],
+    head: 'An Android app for a smartwatch.',
+    text: 'Built by reverse-engineering its Bluetooth protocol from community notes and packet logs.',
+    ms: [['18', 'commands mapped']],
+    img: 'solarsync',
+    alt: 'SolarSync: the steps card with progress, distance and energy',
     href: 'https://github.com/shafiqimtiaz/SolarSync',
     go: 'GitHub',
+  },
+  {
+    title: 'KemonPoray',
+    stack: 'Next.js, PostgreSQL, OpenRouter',
+    head: 'A searchable catalogue of professors in Bangladesh, with anonymous reviews.',
+    text: 'An LLM screens every written review before it publishes.',
+    ms: [
+      ['21,000+', 'professors'],
+      ['180+', 'universities'],
+    ],
+    img: 'kemonporay',
+    alt: 'KemonPoray: the search box for a professor, department or university',
+    href: 'https://www.kemonporay.com/',
+    go: 'kemonporay.com',
   },
   {
     title: 'BRICKS',
@@ -81,20 +91,10 @@ const projects = [
     head: 'A brick-breaker that never repeats a level.',
     text: 'Every board is generated from a seed, with a global leaderboard and live multiplayer on one shared board.',
     ms: [['4 players', 'on one live board']],
+    img: 'bricks',
+    alt: 'BRICKS: a generated brick board with the paddle and ball below it',
     href: 'https://bricks.shafq.dev',
     go: 'bricks.shafq.dev',
-  },
-  {
-    title: 'herdr-omarchy',
-    stack: 'Herdr layout, open source',
-    head: 'One screen for all your AI coding agents.',
-    text: 'Shows each agent’s status, AI quota and Git changes. A layout for Herdr in the style of the Omarchy desktop.',
-    ms: [
-      ['33', 'GitHub stars'],
-      ['13', 'forks'],
-    ],
-    href: 'https://github.com/shafiqimtiaz/herdr-omarchy',
-    go: 'GitHub',
   },
 ];
 
@@ -264,12 +264,14 @@ export default function Portfolio() {
                 <article key={w.title}>
                   <h3>{w.title}</h3>
                   <p>{w.text}</p>
-                  <div className="ms">
-                    <div>
-                      <b>{w.stat}</b>
-                      <small>{w.note}</small>
+                  {w.stat && (
+                    <div className="ms">
+                      <div>
+                        <b>{w.stat}</b>
+                        <small>{w.note}</small>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </article>
               ))}
             </div>
@@ -323,6 +325,13 @@ export default function Portfolio() {
             <div className="duo">
               {projects.map((p) => (
                 <article key={p.title}>
+                  <img
+                    src={`/projects/${p.img}.webp`}
+                    alt={p.alt}
+                    width="1200"
+                    height="625"
+                    loading="lazy"
+                  />
                   <h3>{p.title}</h3>
                   <p className="head">{p.head}</p>
                   <p>{p.text}</p>

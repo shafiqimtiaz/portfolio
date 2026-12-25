@@ -39,9 +39,9 @@ Software engineer with about six years' experience building AI agents and full-s
 
 ## Projects
 
-### [KemonPoray - Professor and University Ratings for Bangladesh](https://www.kemonporay.com/) | Next.js, TypeScript, PostgreSQL, Redis, OpenRouter
+### [KemonPoray - Searchable Professor Catalogue for Bangladesh](https://www.kemonporay.com/) | Next.js, TypeScript, PostgreSQL, Redis, OpenRouter
 
-- Anonymous ratings for **21,000+** professors at **180+** universities, with Google sign-in and LLM screening of every written review.
+- **21,000+** professors at **180+** universities, with anonymous reviews. An LLM screens every written review before it publishes.
 
 ### [SolarSync - Android App for a Reverse-Engineered Smartwatch](https://github.com/shafiqimtiaz/SolarSync) | Kotlin, Jetpack Compose, Room, Bluetooth LE
 
