@@ -11,7 +11,7 @@
 
 ### Architecture
 
-Two pages in one app (`src/App.jsx` picks by path). `src/pages/Portfolio.jsx` is the home page: hero, Work, Experience, Side projects, Contact. `src/pages/CaseStudy.jsx` is `/case-study`, the case study film, opened from the Work card's "See how it works"; `worker/index.js` serves the app at that path. `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js) and the number count-up; `src/lib/useStory.js` starts it for either page. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
+Two pages in one app (`src/App.jsx` picks by path). `src/pages/Portfolio.jsx` is the home page: hero, Work, Experience, Side projects, Contact. `src/pages/CaseStudy.jsx` is `/case-study`, the case study film, opened from the Work card's "See how it works"; `worker/index.js` serves the app at that path. `src/lib/story.js` runs the scroll-driven particle film (lazy-loaded three.js); `src/lib/useStory.js` starts it for either page. `src/styles/portfolio.css` holds the page styles. The AI assistant (`src/components/AssistantChat.jsx` + `worker/assistant.js`, served by the Cloudflare Worker in `worker/index.js`) answers from `src/data/` and the résumé Markdown.
 
 ### How to update the site
 

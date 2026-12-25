@@ -14,10 +14,9 @@ export function useStory() {
 
   useEffect(() => {
     let ff = null;
-    let stopCount = null;
     let cancelled = false;
     // three.js is large, so the film loads after the page has painted.
-    import('./story').then(({ initStory, initCountUp }) => {
+    import('./story').then(({ initStory }) => {
       if (cancelled) return;
       try {
         ff = initStory({
@@ -32,11 +31,9 @@ export function useStory() {
         // No WebGL: show the heading as text; the copy still reads top to bottom.
         refs.root.current.classList.add('flat');
       }
-      stopCount = initCountUp(refs.root.current);
     });
     return () => {
       cancelled = true;
-      if (stopCount) stopCount();
       if (ff) ff.destroy();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
