@@ -10,21 +10,21 @@ Software engineer with about six years' experience building AI agents and full-s
 ### Flexspring | Aug 2026 - Present
 *Principal Software Engineer | Remote | Toronto, ON*
 
-- Main developer of an **agentic integration builder**: a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours (99%)** across **2,500+** client configurations. It provisions lookups, mapping tables and credentials.
+- Main developer of an **agentic integration builder**: a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**. It provisions lookups, mapping tables and credentials.
 - Built **cost-aware model routing** for it: each feature is scored for complexity and starts on the cheapest model, moving up only when needed. Fixed timeouts, dead ends and parse failures in AI-generated process models.
 - Built most of a **data migration platform**, from MVP through staging to production hand-off: a Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, sandboxed custom code and an audit log. AI auto-mapping runs behind a kill-switch, with masking of sensitive values and prompt-injection tests with model evaluation.
 - Main developer of **AI-assisted data mapping**: inline AI recommendations, approval sign-off with edit locks, an audit trail, and import and export that create lookups automatically.
-- Building a **LangChain and LangGraph agent server** with the team: it plans and validates process models in segments, working toward one system that covers the agent work end to end.
+- **LangChain and LangGraph agent server**, built with the team: it plans and validates process models in segments.
 - Built the team's developer tooling: a **Claude Code plugin** (team agents, an MCP server for staging logs, PR review and testing skills) and a **dev-stack CLI and terminal UI** with saved profiles, used by the whole team. Mentor interns.
 
 ### Flexspring | May 2024 - Aug 2026
 *Software Engineer - R&D and AI | Remote | Ottawa, ON*
 
 - Engineered AI field recommendations for data mapping with embeddings, reranking, a LiteLLM fallback and Redis caching, cutting manual review time by **50%**.
-- Built an AI integration review on Amazon Bedrock that evaluated **50,000+** integrations, with persona-based review and sensitive-data blocking.
+- Built a persona-based AI integration review on Amazon Bedrock that evaluated **50,000+** integrations and blocks sensitive data.
 - Built the team's base library for AI agents (Claude Code, LiteLLM, MCP, spec-driven development): new-agent setup from days to hours, a model per agent role.
-- Built File Manager as the sole engineer: a multi-region, event-driven file sync service on Node.js, PostgreSQL and AWS S3.
-- Main developer of Credentials Manager for API credentials across **8,000+** active client integrations. Built version history with encrypted secrets.
+- Built File Manager, a multi-region, event-driven file sync service on Node.js, PostgreSQL and AWS S3.
+- Main developer of Credentials Manager for **8,000+** active client integrations. Built version history with encrypted secrets.
 - Migrated **5** core microservices to newer Java and Spring Boot, improving API latency by **20%**. Runner-up (**$1,000**) at the internal hackathon with a RAG chatbot.
 
 ### Flexspring | May 2023 - May 2024
@@ -38,6 +38,10 @@ Software engineer with about six years' experience building AI agents and full-s
 - Built a procurement dashboard (React, Node.js) that improved Material Requirement Planning efficiency by **89%**, and a supplier platform connecting **40+** vendor systems.
 
 ## Projects
+
+### [herdr-omarchy - One Screen for AI Coding Agents](https://github.com/shafiqimtiaz/herdr-omarchy) | Open source, 33 GitHub stars, 13 forks
+
+- Shows which agents are working, which need you and how much AI quota is left. Has automated tests and outside contributors.
 
 ### [KemonPoray - Searchable Professor Catalogue for Bangladesh](https://www.kemonporay.com/) | Next.js, TypeScript, PostgreSQL, Redis, OpenRouter
 

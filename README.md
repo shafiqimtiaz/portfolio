@@ -19,11 +19,11 @@ AI and full-stack software engineer &nbsp;·&nbsp; AWS Certified AI Practitioner
 **Principal Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`Aug 2026 – Present` &nbsp;·&nbsp; Toronto, ON
 _B2B HR integration platform serving 2,500+ client configurations_
 
-- **Agentic integration builder**: main developer of a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours (99%)**.
+- **Agentic integration builder**: main developer of a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**.
 - **Cost-aware model routing**: each feature is scored for complexity and starts on the cheapest model, moving up only when needed.
 - **Data migration platform**: built most of it, from MVP to production hand-off, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.
 - **AI-assisted data mapping**: main developer, with inline AI recommendations, approval sign-off and an audit trail.
-- **LangChain and LangGraph agent server**: building it with the team, toward one system that covers the agent work end to end.
+- **LangChain and LangGraph agent server**: built with the team; it plans and validates process models in segments.
 - **Team tooling**: a Claude Code team plugin (agents, MCP servers, skills) and a one-command dev stack with a terminal UI, used by the whole team.
 
 ---
