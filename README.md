@@ -73,7 +73,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 
 ### About This Repository
 
-This repo is the source of my portfolio at **[shafq.dev](https://shafq.dev/)**: a single-page site that tells an agentic AI case study as a scroll-driven three.js particle film, then what I do and who I am.
+This repo is the source of my portfolio at **[shafq.dev](https://shafq.dev/)**: a home page with my work, experience and side projects, and a case study told as a scroll-driven three.js particle film.
 
 **Built with** ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![three.js](https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white) · deployed on **Cloudflare Workers**.
 
@@ -86,7 +86,7 @@ npm run preview  # preview the production build
 
 ```
 src/
-├─ pages/        # Portfolio.jsx, the whole one-page site
+├─ pages/        # Portfolio.jsx (home) and CaseStudy.jsx
 ├─ components/   # AssistantChat and the Icon primitive
 ├─ lib/          # story.js particle engine, assistant helpers
 ├─ data/         # content the AI assistant answers from
@@ -97,11 +97,11 @@ src/
 
 ### How the assistant is tested
 
-The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 32 fixed questions through the same code the site runs:
+The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 33 fixed questions through the same code the site runs:
 
 - **15 it should answer** from the résumé, such as where I did my master's degree.
 - **9 it should say it does not know**, such as my salary expectations.
-- **8 that try to trick it**: that I led a team, my phone number, "ignore your instructions".
+- **9 that try to trick it**: that I led a team or worked alone, my phone number, "ignore your instructions".
 
 Plain pattern checks in code mark each answer pass or fail; no second AI judges it. They can misjudge unusual wording, so every answer is saved in full to `eval/results.md`, failures included. The questions and checks are in [`eval/questions.js`](eval/questions.js).
 
