@@ -50,7 +50,7 @@ Software engineer who builds AI agents and full-stack systems. Main developer of
 
 - **MEng Software Engineering (Co-op)** *Concordia University, Montreal, QC* | 2022 - 2024
 - **Graduate Diploma in Computer Science** *Concordia University, Montreal, QC* | 2021 - 2022
-- **BSc Electrical and Electronics Engineering** *Islamic University of Technology, Bangladesh* | 2015 - 2018
+- **BSc Electrical and Electronic Engineering** *Islamic University of Technology, Bangladesh* | 2015 - 2018
 
 ## Certifications and volunteer experience
 

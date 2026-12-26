@@ -142,7 +142,7 @@ export const credentials = [
   },
   {
     date: '2015 - 2018',
-    title: 'BSc, Electrical & Electronics Engineering',
+    title: 'BSc, Electrical & Electronic Engineering',
     org: 'Islamic University of Technology | Bangladesh',
     icon: 'school',
     accent: 'text-[var(--theme-tertiary)]',
