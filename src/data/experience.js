@@ -99,7 +99,7 @@ export const timeline = [
     ],
   },
   {
-    date: 'MAY 2023 - MAY 2024',
+    date: 'MAY 2023 - APR 2024',
     title: 'Software Engineer Intern',
     org: 'Flexspring | Remote | Montreal, QC',
     orgUrl: 'https://www.flexspring.com/',
@@ -142,7 +142,7 @@ export const credentials = [
   },
   {
     date: '2015 - 2018',
-    title: 'BSc, Electrical & Electronics Engineering',
+    title: 'BSc, Electrical & Electronic Engineering',
     org: 'Islamic University of Technology | Bangladesh',
     icon: 'school',
     accent: 'text-[var(--theme-tertiary)]',

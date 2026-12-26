@@ -299,7 +299,7 @@ export default function Portfolio() {
                   <dd>
                     MEng Software Engineering, Concordia University, 2022 to 2024. Graduate Diploma
                     in Computer Science, Concordia University, 2021 to 2022. BSc Electrical and
-                    Electronics Engineering, Islamic University of Technology, Bangladesh.
+                    Electronic Engineering, Islamic University of Technology, Bangladesh.
                   </dd>
                 </div>
                 <div>
