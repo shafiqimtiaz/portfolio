@@ -119,9 +119,9 @@ const experience = [
   },
   {
     when: '2019 to 2021',
-    title: 'Full Stack Developer',
+    title: 'Assistant Executive, Raw Materials Procurement',
     where: 'BSRM, Chittagong',
-    text: 'Procurement dashboard with 89% more efficient planning, and a supplier platform for 40+ vendors.',
+    text: 'Purchasing with 40+ suppliers. Alongside the job, built a procurement dashboard in Excel and VBA that made planning 89% more efficient.',
   },
 ];
 
