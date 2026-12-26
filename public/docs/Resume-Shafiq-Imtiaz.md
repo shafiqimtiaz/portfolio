@@ -27,7 +27,7 @@ Software engineer who builds AI agents and full-stack systems. Main developer of
 - Main developer of Credentials Manager for **8,000+** active client integrations. Built version history with encrypted secrets.
 - Migrated **5** core microservices to newer Java and Spring Boot, improving API latency by **20%**. Runner-up (**$1,000**) at the internal hackathon with a RAG chatbot.
 
-### Flexspring | May 2023 - May 2024
+### Flexspring | May 2023 - Apr 2024
 *Software Engineer Intern | Remote | Montreal, QC*
 
 - Moved **3** legacy services to newer Java and Spring Boot; delivered **20+** reusable UI components, making rendering **40%** faster.

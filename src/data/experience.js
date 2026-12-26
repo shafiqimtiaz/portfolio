@@ -99,7 +99,7 @@ export const timeline = [
     ],
   },
   {
-    date: 'MAY 2023 - MAY 2024',
+    date: 'MAY 2023 - APR 2024',
     title: 'Software Engineer Intern',
     org: 'Flexspring | Remote | Montreal, QC',
     orgUrl: 'https://www.flexspring.com/',
