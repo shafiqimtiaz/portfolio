@@ -38,7 +38,7 @@ Software engineer who builds AI agents and full-stack systems. Main developer of
 
 - Shows which agents are working, which need you and how much AI quota is left. Has automated tests and outside contributors.
 
-### [KemonPoray - Searchable Professor Catalogue for Bangladesh](https://www.kemonporay.com/) | Next.js, TypeScript, PostgreSQL, Redis, OpenRouter
+### [Kemon Poray - Searchable Professor Catalogue for Bangladesh](https://www.kemonporay.com/) | Next.js, TypeScript, PostgreSQL, Redis, OpenRouter
 
 - **21,000+** professors at **180+** universities, with anonymous reviews. An LLM screens every written review before it publishes.
 

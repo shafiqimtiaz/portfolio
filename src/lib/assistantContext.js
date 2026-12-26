@@ -51,7 +51,7 @@ ${formatItems(timeline)}
 Case studies:
 ${formatItems(caseStudies)}
 
-Side projects (KemonPoray is closed-source; the rest are public repositories):
+Side projects (Kemon Poray is closed-source; the rest are public repositories):
 ${formatItems(publicRepositories)}
 
 Technical skills:

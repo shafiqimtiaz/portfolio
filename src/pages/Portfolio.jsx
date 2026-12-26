@@ -72,7 +72,7 @@ const projects = [
     go: 'GitHub',
   },
   {
-    title: 'KemonPoray',
+    title: 'Kemon Poray',
     stack: 'Next.js, PostgreSQL, OpenRouter',
     head: 'A searchable catalogue of professors in Bangladesh, with anonymous reviews.',
     text: 'An LLM screens every written review before it publishes.',
@@ -81,7 +81,7 @@ const projects = [
       ['180+', 'universities'],
     ],
     img: 'kemonporay',
-    alt: 'KemonPoray: the search box for a professor, department or university',
+    alt: 'Kemon Poray: the search box for a professor, department or university',
     href: 'https://www.kemonporay.com/',
     go: 'kemonporay.com',
   },

@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const GITHUB_USER = 'shafiqimtiaz';
-const WEB_PAGES = [{ title: 'KemonPoray website', url: 'https://www.kemonporay.com/' }];
+const WEB_PAGES = [{ title: 'Kemon Poray website', url: 'https://www.kemonporay.com/' }];
 const MAX_SOURCE_LENGTH = 6000;
 const MIN_PAGE_TEXT = 300;
 const OUTPUT = new URL('../src/data/knowledge.generated.md', import.meta.url);

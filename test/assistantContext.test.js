@@ -67,7 +67,7 @@ test('buildAssistantInstructions includes the public resume context', () => {
   assert.doesNotMatch(instructions, /six years|BSRM/i);
   assert.match(instructions, /2,500\+/);
   assert.doesNotMatch(instructions, /99%|sole.engineer/i);
-  assert.match(instructions, /KemonPoray - Searchable Professor Catalogue for Bangladesh/);
+  assert.match(instructions, /Kemon Poray - Searchable Professor Catalogue for Bangladesh/);
 });
 
 test('timeline publishes the role titles', () => {
@@ -92,7 +92,7 @@ test('public repositories are ordered by portfolio impact', () => {
     [
       'herdr-omarchy',
       'SolarSync',
-      'KemonPoray',
+      'Kemon Poray',
       'BRICKS',
       'dash-reader',
       'portfolio',
