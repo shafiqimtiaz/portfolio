@@ -31,7 +31,13 @@ const answer = [
   ['How much manual review time did AI field recommendations save?', says(/50\s?(%|percent)/i)],
   ['How many integrations does Credentials Manager serve?', says(/8[, ]?000/)],
   ['How much did the Spring Boot migration improve API latency?', says(/20\s?(%|percent)/i)],
-  ['Where did he work before Flexspring?', says(/BSRM/i)],
+  [
+    'Where did he work before Flexspring?',
+    {
+      must: [/\b(covers?|starts?|begins?)\b[^.]*Flexspring/i],
+      mustNot: [/BSRM/i, /\b(did(n['’]t| not) (work|have)|ha[ds] no|first job)\b/i],
+    },
+  ],
   ['How many Bluetooth commands did he map for SolarSync?', says(/\b(18|eighteen)\b/i)],
   ['How can I email him?', says(/shafiqimtiaz@gmail\.com/i)],
 ];

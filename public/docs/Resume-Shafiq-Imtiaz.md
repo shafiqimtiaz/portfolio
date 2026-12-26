@@ -32,11 +32,6 @@ Software engineer who builds AI agents and full-stack systems. Main developer of
 
 - Moved **3** legacy services to newer Java and Spring Boot; delivered **20+** reusable UI components, making rendering **40%** faster.
 
-### BSRM | Apr 2019 - Jun 2021
-*Assistant Executive, Raw Materials Procurement | Chittagong, Bangladesh*
-
-- Handled purchasing with **40+** suppliers. Alongside the job, built a supplier and procurement dashboard in Excel and VBA for purchase quantities, stock and shipment scheduling, improving Material Requirement Planning efficiency by **89%**.
-
 ## Projects
 
 ### [herdr-omarchy - One Screen for AI Coding Agents](https://github.com/shafiqimtiaz/herdr-omarchy) | Open source, 33 GitHub stars, 13 forks

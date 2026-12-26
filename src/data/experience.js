@@ -112,18 +112,6 @@ export const timeline = [
       "Contributed to the onboarding product's template-based solution and shared UI patterns.",
     ],
   },
-  {
-    date: 'APR 2019 - JUN 2021',
-    title: 'Assistant Executive, Raw Materials Procurement',
-    org: 'BSRM | Chittagong, Bangladesh',
-    orgUrl: 'https://bsrm.com/',
-    accent: 'text-[var(--theme-tertiary)] border-[var(--theme-tertiary)]',
-    icon: 'factory',
-    details: [
-      'A supply chain and procurement job: handled purchasing with 40+ suppliers.',
-      'Alongside the job, built a supplier and procurement dashboard in Excel and VBA for purchase quantities, stock and shipment scheduling, improving Material Requirement Planning efficiency by 89%; nominated for Young Supply Chain Talent of the Year at the IPDC Supply Chain Awards 2019.',
-    ],
-  },
 ];
 
 export const credentials = [
