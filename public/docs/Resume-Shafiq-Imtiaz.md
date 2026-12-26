@@ -3,7 +3,7 @@
 
 ## Professional summary
 
-Software engineer with about six years' experience building AI agents and full-stack systems. Main developer of a multi-agent system that cut HR integration setup from 2 weeks to 2 hours. Works in TypeScript, Python, Java, React and Node.js, with PostgreSQL and AWS.
+Software engineer who builds AI agents and full-stack systems. Main developer of a multi-agent system that cut HR integration setup from 2 weeks to 2 hours. Works in TypeScript, Python, Java, React and Node.js, with PostgreSQL and AWS.
 
 ## Work experience
 
@@ -33,9 +33,9 @@ Software engineer with about six years' experience building AI agents and full-s
 - Moved **3** legacy services to newer Java and Spring Boot; delivered **20+** reusable UI components, making rendering **40%** faster.
 
 ### BSRM | Apr 2019 - Jun 2021
-*Full Stack Software Developer | Chittagong, Bangladesh*
+*Assistant Executive, Raw Materials Procurement | Chittagong, Bangladesh*
 
-- Built a procurement dashboard (React, Node.js) that improved Material Requirement Planning efficiency by **89%**, and a supplier platform connecting **40+** vendor systems.
+- Handled purchasing with **40+** suppliers. Alongside the job, built a supplier and procurement dashboard in Excel and VBA for purchase quantities, stock and shipment scheduling, improving Material Requirement Planning efficiency by **89%**.
 
 ## Projects
 

@@ -114,14 +114,14 @@ export const timeline = [
   },
   {
     date: 'APR 2019 - JUN 2021',
-    title: 'Full Stack Software Developer',
+    title: 'Assistant Executive, Raw Materials Procurement',
     org: 'BSRM | Chittagong, Bangladesh',
     orgUrl: 'https://bsrm.com/',
     accent: 'text-[var(--theme-tertiary)] border-[var(--theme-tertiary)]',
     icon: 'factory',
     details: [
-      'Built a procurement dashboard with React, Node.js, and SQLite for consumables procurement, stock management, and shipment scheduling, increasing Material Requirement Planning efficiency by 89%; nominated for Young Supply Chain Talent of the Year at the IPDC Supply Chain Awards 2019.',
-      'Built a supplier integration platform connecting 40+ vendor systems, delivering real-time inventory tracking, shipment visibility, and audit-compliant reporting across procurement workflows.',
+      'A supply chain and procurement job: handled purchasing with 40+ suppliers.',
+      'Alongside the job, built a supplier and procurement dashboard in Excel and VBA for purchase quantities, stock and shipment scheduling, improving Material Requirement Planning efficiency by 89%; nominated for Young Supply Chain Talent of the Year at the IPDC Supply Chain Awards 2019.',
     ],
   },
 ];

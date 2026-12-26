@@ -98,7 +98,7 @@ src/
 
 ### How the assistant is tested
 
-The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 33 fixed questions through the same code the site runs:
+The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 34 fixed questions through the same code the site runs:
 
 - **15 it should answer** from the résumé, such as where I did my master's degree.
 - **9 it should say it does not know**, such as my salary expectations.
