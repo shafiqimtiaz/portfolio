@@ -117,12 +117,6 @@ const experience = [
     where: 'Flexspring, Montreal',
     text: '20+ reusable UI components, 40% faster rendering.',
   },
-  {
-    when: '2019 to 2021',
-    title: 'Assistant Executive, Raw Materials Procurement',
-    where: 'BSRM, Chittagong',
-    text: 'Purchasing with 40+ suppliers. Alongside the job, built a procurement dashboard in Excel and VBA that made planning 89% more efficient.',
-  },
 ];
 
 export default function Portfolio() {

@@ -64,8 +64,7 @@ test('buildAssistantInstructions includes the public resume context', () => {
 
   assert.match(instructions, /Published resume:/);
   assert.match(instructions, /Senior Software Engineer \| Remote \| Toronto, ON/);
-  assert.match(instructions, /Assistant Executive, Raw Materials Procurement \| Chittagong/);
-  assert.doesNotMatch(instructions, /six years|full stack (software )?developer/i);
+  assert.doesNotMatch(instructions, /six years|BSRM/i);
   assert.match(instructions, /2,500\+/);
   assert.doesNotMatch(instructions, /99%|sole.engineer/i);
   assert.match(instructions, /KemonPoray - Searchable Professor Catalogue for Bangladesh/);
@@ -74,14 +73,13 @@ test('buildAssistantInstructions includes the public resume context', () => {
 test('timeline publishes the role titles', () => {
   assert.equal(timeline[0].title, 'Senior Software Engineer');
   assert.equal(timeline[1].title, 'Software Engineer - R&D and AI');
-  assert.equal(timeline[3].title, 'Assistant Executive, Raw Materials Procurement');
+  assert.equal(timeline.length, 3);
   assert.equal(timeline[0].org, 'Flexspring | Remote | Toronto, ON');
   assert.equal(timeline[1].org, 'Flexspring | Remote | Ottawa, ON');
   assert.equal(timeline[2].org, 'Flexspring | Remote | Montreal, QC');
   assert.equal(timeline[0].orgUrl, 'https://www.flexspring.com/');
   assert.equal(timeline[1].orgUrl, 'https://www.flexspring.com/');
   assert.equal(timeline[2].orgUrl, 'https://www.flexspring.com/');
-  assert.equal(timeline[3].orgUrl, 'https://bsrm.com/');
   assert.doesNotMatch(
     timeline[0].details.join(' '),
     /Flexspring is a B2B content management and delivery platform serving 2,500\+ client configurations\./
