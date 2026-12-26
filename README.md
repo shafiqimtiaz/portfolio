@@ -16,7 +16,7 @@ AI and full-stack software engineer &nbsp;·&nbsp; AWS Certified AI Practitioner
 
 ### Current Role
 
-**Principal Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`Aug 2026 – Present` &nbsp;·&nbsp; Toronto, ON
+**Senior Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`Aug 2026 – Present` &nbsp;·&nbsp; Toronto, ON
 _B2B HR integration platform serving 2,500+ client configurations_
 
 - **Agentic integration builder**: main developer of a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**.

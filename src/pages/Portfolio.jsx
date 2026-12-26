@@ -101,7 +101,7 @@ const projects = [
 const experience = [
   {
     when: '2026 to now',
-    title: 'Principal Software Engineer',
+    title: 'Senior Software Engineer',
     where: 'Flexspring, Toronto',
     text: 'The AI agents that build integrations, the data migration platform and the team’s AI tools. I mentor interns.',
   },

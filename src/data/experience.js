@@ -60,13 +60,13 @@ export const techStack = [
 export const timeline = [
   {
     date: 'AUG 2026 - PRESENT',
-    title: 'Principal Software Engineer',
+    title: 'Senior Software Engineer',
     org: 'Flexspring | Remote | Toronto, ON',
     orgUrl: 'https://www.flexspring.com/',
     accent: 'text-[var(--theme-primary)] border-[var(--theme-primary)]',
     icon: 'workspace_premium',
     details: [
-      'Promoted to Principal Software Engineer in August 2026.',
+      'Promoted in August 2026.',
       "Main developer of an agentic integration builder: a multi-agent AI system that turns a client's documents into a working HR integration, cutting setup from 2 weeks to 2 hours. It provisions lookups, mapping tables and credentials itself.",
       'Built cost-aware model routing for it: each feature is scored for complexity and starts on the cheapest model, moving up only when needed. Fixed timeouts, dead ends and parse failures in AI-generated process models.',
       'Built most of a data migration platform, from MVP through staging to production hand-off: a Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, sandboxed custom code and an audit log, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.',
