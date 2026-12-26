@@ -120,7 +120,7 @@ export const timeline = [
     accent: 'text-[var(--theme-tertiary)] border-[var(--theme-tertiary)]',
     icon: 'factory',
     details: [
-      'A supply chain and procurement job. Alongside it, built a procurement dashboard for consumables procurement, stock management, and shipment scheduling, increasing Material Requirement Planning efficiency by 89%; nominated for Young Supply Chain Talent of the Year at the IPDC Supply Chain Awards 2019.',
+      'A supply chain and procurement job. Alongside it, built a procurement dashboard in Excel and VBA for consumables procurement, stock management, and shipment scheduling, increasing Material Requirement Planning efficiency by 89%; nominated for Young Supply Chain Talent of the Year at the IPDC Supply Chain Awards 2019.',
       'Also built a supplier integration platform connecting 40+ vendor systems, delivering real-time inventory tracking, shipment visibility, and audit-compliant reporting across procurement workflows.',
     ],
   },

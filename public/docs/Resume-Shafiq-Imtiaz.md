@@ -35,7 +35,7 @@ Software engineer who builds AI agents and full-stack systems. Main developer of
 ### BSRM | Apr 2019 - Jun 2021
 *Assistant Executive, Supply Chain and Procurement | Chittagong, Bangladesh*
 
-- Alongside the job, built a Material Requirement Planning dashboard that improved planning efficiency by **89%**, and a supplier platform connecting **40+** vendor systems.
+- Alongside the job, built a Material Requirement Planning dashboard in Excel and VBA that improved planning efficiency by **89%**, and a supplier platform connecting **40+** vendor systems.
 
 ## Projects
 

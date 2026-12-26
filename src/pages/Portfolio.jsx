@@ -121,7 +121,7 @@ const experience = [
     when: '2019 to 2021',
     title: 'Assistant Executive, Supply Chain and Procurement',
     where: 'BSRM, Chittagong',
-    text: 'Alongside the job, built a procurement dashboard with 89% more efficient planning and a supplier platform for 40+ vendors.',
+    text: 'Alongside the job, built a procurement dashboard in Excel and VBA with 89% more efficient planning and a supplier platform for 40+ vendors.',
   },
 ];
 
