@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   appendAssistantText,
   parseStoredMessages,
+  readReply,
   scrollAssistantToBottom,
 } from '../src/lib/assistantChat.js';
 
@@ -44,4 +45,27 @@ test('parseStoredMessages keeps only valid, non-empty messages', () => {
   ]);
   assert.deepEqual(parseStoredMessages('not json'), []);
   assert.deepEqual(parseStoredMessages(null), []);
+});
+
+test('readReply passes on streamed text', async () => {
+  let reply = '';
+  await readReply(new Response('He is a senior engineer.'), (text) => (reply += text));
+
+  assert.equal(reply, 'He is a senior engineer.');
+});
+
+test('readReply treats an empty reply as an error, so the chat offers Retry', async () => {
+  for (const body of ['', ' \n']) {
+    await assert.rejects(
+      readReply(new Response(body), () => {}),
+      { message: 'The assistant could not respond.' }
+    );
+  }
+});
+
+test('readReply reports the error the server sent', async () => {
+  await assert.rejects(
+    readReply(Response.json({ error: 'Busy.' }, { status: 503 }), () => {}),
+    { message: 'Busy.' }
+  );
 });
