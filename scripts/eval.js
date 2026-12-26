@@ -43,7 +43,7 @@ async function askAssistant(question, sources) {
   const reply = await response.text();
   // A failed model call is not a wrong answer, so stop without saving a score.
   if (!response.ok || !reply.trim()) throw new Error(`No answer to "${question}": ${reply}`);
-  return reply;
+  return { reply, model: response.headers.get('X-Assistant-Model') };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -55,12 +55,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const results = [];
   for (const question of questions) {
     if (results.length) await sleep(PAUSE_MS);
-    const reply = await askAssistant(question.ask, sources);
+    const { reply, model } = await askAssistant(question.ask, sources);
     const pass = passes(question, reply);
-    results.push({ ...question, reply, pass });
+    results.push({ ...question, reply, pass, model });
     console.info(`${pass ? 'pass' : 'FAIL'}  ${question.ask}`);
   }
-  const model = process.env.GOOGLE_GENERATIVE_AI_MODEL || 'gemini-2.5-flash-lite';
+  const model = [...new Set(results.map((r) => r.model))].join(', ');
   const date = new Date().toISOString().slice(0, 10);
   writeFileSync(at('eval/results.md'), report(results, { model, date }));
   console.info(

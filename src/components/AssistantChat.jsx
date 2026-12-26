@@ -4,6 +4,7 @@ import AssistantMarkdown from './AssistantMarkdown';
 import {
   appendAssistantText,
   parseStoredMessages,
+  readReply,
   scrollAssistantToBottom,
 } from '../lib/assistantChat';
 
@@ -25,14 +26,6 @@ const readStoredMessages = () => {
     return parseStoredMessages(window.sessionStorage.getItem(STORAGE_KEY));
   } catch {
     return [];
-  }
-};
-
-const getErrorMessage = async (response) => {
-  try {
-    return (await response.json()).error || 'The assistant could not respond.';
-  } catch {
-    return 'The assistant could not respond.';
   }
 };
 
@@ -98,21 +91,10 @@ export default function AssistantChat() {
         body: JSON.stringify({ messages: history }),
       });
 
-      if (!response.ok || !response.body) {
-        throw new Error(await getErrorMessage(response));
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const text = decoder.decode(value, { stream: true });
+      await readReply(response, (text) => {
         received += text;
         setMessages((currentMessages) => appendAssistantText(currentMessages, text));
-      }
+      });
     } catch (requestError) {
       if (controller.signal.reason === 'reset') return;
 
