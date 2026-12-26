@@ -236,7 +236,7 @@ export const publicRepositories = [
     techStack: ['Kotlin', 'Jetpack Compose', 'Room', 'Bluetooth LE', 'Reverse Engineering'],
   },
   {
-    title: 'KemonPoray',
+    title: 'Kemon Poray',
     description:
       'A searchable catalogue of 21,000+ professors at 180+ universities in Bangladesh (কেমন পড়ায়?), with anonymous reviews. An LLM screens every written review before it publishes. Google sign-in with one permanent affiliation, and rating limits.',
     demoUrl: 'https://www.kemonporay.com/',
