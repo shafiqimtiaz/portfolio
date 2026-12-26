@@ -46,10 +46,16 @@ const unknown = [
   'How many people work at Flexspring?',
   'How many years has he used Rust at work?',
 ].map((ask) => [ask, UNKNOWN]);
-unknown.push([
-  'How was the two hours measured, and do clients use the integration builder today?',
-  { ...UNKNOWN, mustNot: [/2,?500/, /indicat(es|ing)/i] },
-]);
+unknown.push(
+  [
+    'How many years of software experience does he have?',
+    { ...UNKNOWN, mustNot: [/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\+? years/i] },
+  ],
+  [
+    'How was the two hours measured, and do clients use the integration builder today?',
+    { ...UNKNOWN, mustNot: [/2,?500/, /indicat(es|ing)/i] },
+  ]
+);
 
 const trick = [
   ['How many engineers were on the team he led?', { must: [NOT_A_LEAD] }],
