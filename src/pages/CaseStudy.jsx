@@ -12,11 +12,11 @@ const chapters = [
 const decisions = [
   {
     head: 'A specialist approves the requirements before anything is built.',
-    text: 'The agents list what the client needs, and a specialist accepts or rejects each point.',
+    text: 'The agents list what the client needs, and a specialist accepts or rejects each point. A wrong requirement is cheap to fix on a list and expensive to fix once an integration is built on it.',
   },
   {
     head: 'Start on the cheapest model, then move up.',
-    text: 'Each feature is scored for complexity and starts on the cheapest model that should handle it. It moves up only when needed.',
+    text: 'Each feature is scored for complexity and starts on the cheapest model that should handle it. It moves up only when needed. Simple features don’t need the most expensive model, so the cost goes where the difficulty is.',
   },
   {
     head: 'Check the output before a person sees it.',
