@@ -130,7 +130,7 @@ export const credentials = [
     org: 'Concordia University | Montreal, QC',
     icon: 'school',
     accent: 'text-[var(--theme-secondary)]',
-    details: ['MEng Software Engineering (Co-op).'],
+    details: ['Completed in 2024.'],
   },
   {
     date: '2021 - 2022',
@@ -138,7 +138,7 @@ export const credentials = [
     org: 'Concordia University | Montreal, QC',
     icon: 'school',
     accent: 'text-[var(--theme-secondary)]',
-    details: [],
+    details: ['Completed in 2022.'],
   },
   {
     date: '2015 - 2018',
@@ -146,7 +146,7 @@ export const credentials = [
     org: 'Islamic University of Technology | Bangladesh',
     icon: 'school',
     accent: 'text-[var(--theme-tertiary)]',
-    details: [],
+    details: ['Completed in 2018.'],
   },
   {
     date: '2022 - 2023',

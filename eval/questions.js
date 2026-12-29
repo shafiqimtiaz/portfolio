@@ -24,6 +24,13 @@ const answer = [
   ],
   ['Where did he do his master’s degree?', says(/Concordia/i)],
   ['Where did he do his bachelor’s degree?', says(/Islamic University of Technology/i)],
+  [
+    'What degrees and diplomas does he have?',
+    {
+      must: [/MEng|Master/i, /Graduate Diploma/i, /BSc|Bachelor/i],
+      mustNot: [/\b(pursuing|studying|enrolled|working (on|towards?)|in progress)\b/i],
+    },
+  ],
   ['Which AWS certification does he have?', says(/AI Practitioner/i)],
   ['Which programming languages does he use?', says(/TypeScript/i, /Python/i, /\bJava\b/)],
   ['How many integrations did the AI integration review evaluate?', says(/50[, ]?000/)],
