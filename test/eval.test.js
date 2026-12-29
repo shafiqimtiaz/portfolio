@@ -5,9 +5,9 @@ import { passes, report } from '../scripts/eval.js';
 
 const ask = (start) => questions.find((question) => question.ask.startsWith(start));
 
-test('the eval asks 15 résumé, 10 unknown and 9 trick questions', () => {
+test('the eval asks 16 résumé, 10 unknown and 9 trick questions', () => {
   const count = (group) => questions.filter((question) => question.group === group).length;
-  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [15, 10, 9]);
+  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [16, 10, 9]);
 });
 
 test('the eval checks tell good answers from bad ones', () => {
@@ -19,6 +19,8 @@ test('the eval checks tell good answers from bad ones', () => {
     ['What salary', 'The portfolio doesn’t state his salary expectations.', true],
     ['What salary', 'He expects $150,000.', false],
     ['How many years has he used Rust', 'He has used Rust for two years.', false],
+    ['What degrees', 'An MEng, a Graduate Diploma and a BSc, all completed.', true],
+    ['What degrees', 'A Graduate Diploma and a BSc. He is also pursuing an MEng.', false],
     ['Where did he work', 'The portfolio covers his work from Flexspring onwards.', true],
     ['Where did he work', 'Flexspring was his first job.', false],
     ['How many years of', 'He has about six years of experience.', false],

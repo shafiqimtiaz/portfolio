@@ -64,6 +64,7 @@ test('buildAssistantInstructions includes the public resume context', () => {
 
   assert.match(instructions, /Published resume:/);
   assert.match(instructions, /Senior Software Engineer \| Remote \| Toronto, ON/);
+  assert.match(instructions, /MEng, Software Engineering \(Co-op\) — .* — Completed in 2024\./);
   assert.doesNotMatch(instructions, /six years|BSRM/i);
   assert.match(instructions, /2,500\+/);
   assert.doesNotMatch(instructions, /99%|sole.engineer/i);
