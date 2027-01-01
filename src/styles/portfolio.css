@@ -438,6 +438,9 @@ main {
   gap: 10px;
   padding: clamp(24px, 3vw, 44px);
 }
+.duo article:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .duo article:nth-child(4n + 1),
 .duo article:nth-child(4n) {
   background: var(--band);

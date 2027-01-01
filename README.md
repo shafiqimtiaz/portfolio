@@ -19,11 +19,11 @@ AI and full-stack software engineer &nbsp;·&nbsp; AWS Certified AI Practitioner
 **Senior Software Engineer · [Flexspring](https://flexspring.com)** &nbsp;`Aug 2026 – Present` &nbsp;·&nbsp; Toronto, ON
 _B2B HR integration platform serving 2,500+ client configurations_
 
-- **Agentic integration builder**: main developer of a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**.
+- **Agentic integration builder**: a multi-agent system that turns a client's documents into a working HR integration, cutting setup from **2 weeks to 2 hours**.
 - **Cost-aware model routing**: each feature is scored for complexity and starts on the cheapest model, moving up only when needed.
-- **Data migration platform**: built most of it, from MVP to production hand-off, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.
-- **AI-assisted data mapping**: main developer, with inline AI recommendations, approval sign-off and an audit trail.
-- **LangChain and LangGraph agent server**: built with the team; it plans and validates process models in segments.
+- **Data migration platform**: built from MVP to production hand-off, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.
+- **AI-assisted data mapping**: inline AI recommendations, approval sign-off and an audit trail.
+- **LangChain and LangGraph agent server**: plans and validates process models in segments.
 - **Team tooling**: a Claude Code team plugin (agents, MCP servers, skills) and a one-command dev stack with a terminal UI, used by the whole team.
 
 ---
@@ -46,7 +46,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 - **AI field recommendations**: embeddings and reranking with an LLM fallback, cutting manual review time by **50%**.
 - **AI integration review**: persona-based review on Amazon Bedrock that evaluated **50,000+** integrations and blocks sensitive data.
 - **Agent library**: the team's base library for AI agents; new-agent setup from days to hours.
-- **Platform services**: main developer of Credentials Manager for **8,000+** active integrations, and builder of File Manager, a multi-region file sync service on Node.js, PostgreSQL and AWS S3.
+- **Platform services**: Credentials Manager for **8,000+** active integrations, and File Manager, a multi-region file sync service on Node.js, PostgreSQL and AWS S3.
 - **Platform modernisation**: migrated 5 core microservices to newer Java and Spring Boot, improving API latency by **20%**.
 
 ---

@@ -22,10 +22,6 @@ const decisions = [
     head: 'Check the output before a person sees it.',
     text: 'AI-generated process models hit timeouts, dead ends and replies that could not be parsed, so the result is checked and repaired first.',
   },
-  {
-    head: 'My part.',
-    text: 'I am the main developer, with help from other developers and interns.',
-  },
 ];
 
 function Chips({ items }) {
@@ -75,9 +71,8 @@ export default function CaseStudy() {
             <div className="area" ref={area} data-word="2 WEEKS" />
             <div className="pitch">
               <p className="lead">
-                At Flexspring I am the main developer of a team of AI agents that sets up a new HR
-                and payroll integration in <strong>two hours instead of two weeks</strong>. Here is
-                how.
+                At Flexspring I built a team of AI agents that sets up a new HR and payroll
+                integration in <strong>two hours instead of two weeks</strong>. Here is how.
               </p>
               <a className="next" href="#s1">
                 Scroll to start ↓
