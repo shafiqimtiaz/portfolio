@@ -13,7 +13,7 @@ const links = [
 const work = [
   {
     title: 'Data migration platform',
-    text: 'Moves client data between systems, from first version to production. I built most of it: a Node.js service on PostgreSQL and S3 with a durable job queue, backup and restore, and an audit log. AI suggests field matches behind an off switch, and sensitive values are masked.',
+    text: 'Moves client data between systems, from first version to production. It is a Node.js service on PostgreSQL and S3 with a durable job queue, backup and restore, and an audit log. AI suggests field matches behind an off switch, and sensitive values are masked.',
   },
   {
     title: 'AI field recommendations',
@@ -229,7 +229,7 @@ export default function Portfolio() {
             </header>
             <div className="work">
               <article className="feat">
-                <p className="name">Agentic integration builder (I’m the main developer)</p>
+                <p className="name">Agentic integration builder</p>
                 <h3>AI agents that set up an HR integration in two hours instead of two weeks.</h3>
                 <ul>
                   <li>

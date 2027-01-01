@@ -56,6 +56,7 @@ test('buildAssistantInstructions corrects false claims and does not infer usage'
   const instructions = buildAssistantInstructions(sources);
 
   assert.match(instructions, /correct it first: say that Shafiq has not led a team/);
+  assert.match(instructions, /does not state how the work was divided/);
   assert.match(instructions, /Never work out usage, adoption or how something was measured/);
 });
 
@@ -65,7 +66,7 @@ test('buildAssistantInstructions includes the public resume context', () => {
   assert.match(instructions, /Published resume:/);
   assert.match(instructions, /Senior Software Engineer \| Remote \| Toronto, ON/);
   assert.match(instructions, /MEng, Software Engineering \(Co-op\) — .* — Completed in 2024\./);
-  assert.doesNotMatch(instructions, /six years|BSRM/i);
+  assert.doesNotMatch(instructions, /six years|BSRM|main developer|built most|with the team/i);
   assert.match(instructions, /2,500\+/);
   assert.doesNotMatch(instructions, /99%|sole.engineer/i);
   assert.match(instructions, /Kemon Poray - Searchable Professor Catalogue for Bangladesh/);

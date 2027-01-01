@@ -18,12 +18,11 @@ export const caseStudies = [
     highlights: 'Agentic Integration Builder',
     title: 'Agentic Integration Builder',
     description:
-      'Main developer of a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours. The platform it runs on serves 2,500+ client configurations.',
+      'Built a multi-agent AI system that reads everything a client shares, turns it into structured requirements that specialists accept or reject, then builds the credentials, data mappings and integration process. Integration setup went from 2 weeks to 2 hours. The platform it runs on serves 2,500+ client configurations.',
     details: [
       'Multi-agent system that plans, builds and checks its own work',
       'Integration setup from 2 weeks to 2 hours',
       'How the output is checked: a specialist approves the requirements first, then the result is checked and repaired before a person sees it',
-      'Built with help from other developers and interns',
     ],
     tags: ['Multi-Agent', 'LLM APIs', 'RAG', 'Cost Tracking'],
   },
@@ -47,7 +46,7 @@ export const caseStudies = [
     highlights: 'Data Migration Platform',
     title: 'Data Migration Platform',
     description:
-      'Built most of a data migration platform and the screens that run it, from MVP through staging to production hand-off. A Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code, an audit log, observability and security hardening.',
+      'Built a data migration platform and the screens that run it, from MVP through staging to production hand-off. A Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, a sandbox for custom code, an audit log, observability and security hardening.',
     details: [
       'AI auto-mapping of source fields, behind an AI kill-switch',
       'File-flow guardrails, masking of sensitive values, prompt-injection test cases with model evaluation',
@@ -75,7 +74,7 @@ export const caseStudies = [
     highlights: 'LangChain Agent Server',
     title: 'LangChain Agent Server',
     description:
-      'An agent server on LangChain and LangGraph, built with the team. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
+      'An agent server on LangChain and LangGraph. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
     details: [
       'Agent kit of model, tools and helpers',
       'Process models planned and validated in segments',
@@ -210,7 +209,7 @@ export const caseStudies = [
     highlights: 'Credentials Manager',
     title: 'Credentials Manager',
     description:
-      'Main developer of a credentials manager for 8,000+ active client integrations: API, connector integration, React UI, secure field handling, notifications and request lifecycle management.',
+      'Built a credentials manager for 8,000+ active client integrations: API, connector integration, React UI, secure field handling, notifications and request lifecycle management.',
     details: [
       'API, connector integration and React UI',
       'Secure field handling and notifications',
