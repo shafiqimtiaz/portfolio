@@ -74,7 +74,7 @@ export const caseStudies = [
     highlights: 'LangChain Agent Server',
     title: 'LangChain Agent Server',
     description:
-      'An agent server on LangChain and LangGraph. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
+      'Worked on an agent server on LangChain and LangGraph. A kit of model, tools and helpers plans and validates process models in segments and extracts lookups and data maps.',
     details: [
       'Agent kit of model, tools and helpers',
       'Process models planned and validated in segments',

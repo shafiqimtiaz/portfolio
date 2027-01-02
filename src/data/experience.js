@@ -71,7 +71,7 @@ export const timeline = [
       'Built cost-aware model routing for it: each feature is scored for complexity and starts on the cheapest model, moving up only when needed. Fixed timeouts, dead ends and parse failures in AI-generated process models.',
       'Built a data migration platform, from MVP through staging to production hand-off: a Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, sandboxed custom code and an audit log, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.',
       'Built AI-assisted data mapping: inline AI recommendations, approval sign-off with edit locks, an audit trail, drafts, and import and export that create lookups automatically.',
-      'LangChain and LangGraph agent server: plans and validates process models in segments.',
+      'Work on a LangChain and LangGraph agent server that plans and validates process models in segments.',
       'Built a Claude Code team plugin with team agents, an MCP server for staging logs, and skills for PR review and testing, plus a dev-stack CLI and terminal UI with saved profiles used by the whole team.',
       'Mentor interns.',
     ],

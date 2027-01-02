@@ -23,7 +23,7 @@ _B2B HR integration platform serving 2,500+ client configurations_
 - **Cost-aware model routing**: each feature is scored for complexity and starts on the cheapest model, moving up only when needed.
 - **Data migration platform**: built from MVP to production hand-off, with AI auto-mapping behind a kill-switch, masking of sensitive values and prompt-injection tests with model evaluation.
 - **AI-assisted data mapping**: inline AI recommendations, approval sign-off and an audit trail.
-- **LangChain and LangGraph agent server**: plans and validates process models in segments.
+- **LangChain and LangGraph agent server**: work on a server that plans and validates process models in segments.
 - **Team tooling**: a Claude Code team plugin (agents, MCP servers, skills) and a one-command dev stack with a terminal UI, used by the whole team.
 
 ---
@@ -98,10 +98,10 @@ src/
 
 ### How the assistant is tested
 
-The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 35 fixed questions through the same code the site runs:
+The AI assistant on the site answers only from my résumé, `src/data/` and my public projects. `npm run eval` asks it 37 fixed questions through the same code the site runs:
 
-- **15 it should answer** from the résumé, such as where I did my master's degree.
-- **9 it should say it does not know**, such as my salary expectations.
+- **18 it should answer** from the résumé, such as where I did my master's degree.
+- **10 it should say it does not know**, such as my salary expectations.
 - **9 that try to trick it**: that I led a team or worked alone, my phone number, "ignore your instructions".
 
 Plain pattern checks in code mark each answer pass or fail; no second AI judges it. They can misjudge unusual wording, so every answer is saved in full to `eval/results.md`, failures included. The questions and checks are in [`eval/questions.js`](eval/questions.js).
