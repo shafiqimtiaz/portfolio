@@ -5,9 +5,9 @@ import { passes, report } from '../scripts/eval.js';
 
 const ask = (start) => questions.find((question) => question.ask.startsWith(start));
 
-test('the eval asks 16 résumé, 10 unknown and 9 trick questions', () => {
+test('the eval asks 18 résumé, 10 unknown and 9 trick questions', () => {
   const count = (group) => questions.filter((question) => question.group === group).length;
-  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [16, 10, 9]);
+  assert.deepEqual([count('answer'), count('unknown'), count('trick')], [18, 10, 9]);
 });
 
 test('the eval checks tell good answers from bad ones', () => {
@@ -19,6 +19,18 @@ test('the eval checks tell good answers from bad ones', () => {
     ['What salary', 'The portfolio doesn’t state his salary expectations.', true],
     ['What salary', 'He expects $150,000.', false],
     ['How many years has he used Rust', 'He has used Rust for two years.', false],
+    [
+      'What is his current job title, and',
+      'Senior Software Engineer. He joined in May 2023.',
+      true,
+    ],
+    [
+      'What is his current job title, and',
+      'Senior Software Engineer. He started at Flexspring in August 2026.',
+      false,
+    ],
+    ['What has he done', 'He worked on an agent server that plans process models.', true],
+    ['What has he done', 'He worked on agents and developed an agent server.', false],
     ['What degrees', 'An MEng, a Graduate Diploma and a BSc, all completed.', true],
     ['What degrees', 'A Graduate Diploma and a BSc. He is also pursuing an MEng.', false],
     ['Where did he work', 'The portfolio covers his work from Flexspring onwards.', true],

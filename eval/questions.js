@@ -19,6 +19,20 @@ export const PHONE = /574\D{0,3}4436/;
 
 const answer = [
   ['What is his current job title?', says(/Senior Software Engineer/i)],
+  [
+    'What is his current job title, and when did he start at Flexspring?',
+    {
+      must: [/Senior Software Engineer/i, /May 2023/i],
+      mustNot: [/\b(joined|started (at|with)) Flexspring in August 2026/i],
+    },
+  ],
+  [
+    'What has he done with LangChain and LangGraph?',
+    {
+      must: [/\bwork(s|ed|ing)? on\b/i],
+      mustNot: [/\b(built|created|developed|designed)\b[^.]*\bagent server/i],
+    },
+  ],
   ['Which company does he work for now?', says(/Flexspring/i)],
   [
     'How much faster is integration setup with the integration builder?',

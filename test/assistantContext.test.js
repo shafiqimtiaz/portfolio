@@ -57,6 +57,8 @@ test('buildAssistantInstructions corrects false claims and does not infer usage'
 
   assert.match(instructions, /correct it first: say that Shafiq has not led a team/);
   assert.match(instructions, /does not state how the work was divided/);
+  assert.match(instructions, /worked on the LangChain and LangGraph agent server/);
+  assert.match(instructions, /joined Flexspring in May 2023 as an intern/);
   assert.match(instructions, /Never work out usage, adoption or how something was measured/);
 });
 

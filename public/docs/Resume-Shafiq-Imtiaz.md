@@ -14,7 +14,7 @@ Software engineer who builds AI agents and full-stack systems. Built a multi-age
 - Built **cost-aware model routing** for it: each feature is scored for complexity and starts on the cheapest model, moving up only when needed. Fixed timeouts, dead ends and parse failures in AI-generated process models.
 - Built a **data migration platform**, from MVP through staging to production hand-off: a Node.js service with PostgreSQL, S3 backup and restore, a durable job queue, sandboxed custom code and an audit log. AI auto-mapping runs behind a kill-switch, with masking of sensitive values and prompt-injection tests with model evaluation.
 - Built **AI-assisted data mapping**: inline AI recommendations, approval sign-off with edit locks, an audit trail, and import and export that create lookups automatically.
-- **LangChain and LangGraph agent server**: plans and validates process models in segments.
+- Work on a **LangChain and LangGraph agent server** that plans and validates process models in segments.
 - Built the team's developer tooling: a **Claude Code plugin** (team agents, an MCP server for staging logs, PR review and testing skills) and a **dev-stack CLI and terminal UI** with saved profiles, used by the whole team. Mentor interns.
 
 ### Flexspring | May 2024 - Aug 2026
